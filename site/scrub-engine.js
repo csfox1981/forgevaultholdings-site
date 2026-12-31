@@ -202,10 +202,11 @@ function mountScrollWorld(container, config) {
     read();
   }
 
-  function jumpTo(i) {
+  function jumpTo(i, restoring = false) {
+    if (!restoring) config.onSceneSelect?.(i);
     if (reduce) {
       copies[i].scrollIntoView();
-      copies[i].focus({preventScroll:true});
+      if (!restoring) copies[i].focus({preventScroll:true});
       return;
     }
     const seg = SECTIONS[i]._seg;
@@ -216,7 +217,7 @@ function mountScrollWorld(container, config) {
     // midpoint. Jumping there showed a half-faded hero over a mid-flight frame.
     const top = (i === 0) ? 0 : seg.start + (seg.end - seg.start) * 0.5;
     prepareJump(seg);
-    window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+    window.scrollTo({ top, behavior: restoring ? 'instant' : 'smooth' });
   }
 
   // A long navigation glide should fetch its destination, not every clip it crosses.
@@ -426,7 +427,7 @@ function mountScrollWorld(container, config) {
       copy.tabIndex = -1;
       copy.style.setProperty('--poster', 'url("' + SECTIONS[i]._seg.img.src + '")');
     });
-    return;
+    return { jumpTo };
   }
 
   // Particles are a per-frame cost we can't afford alongside video scrubbing on a phone.
@@ -450,7 +451,7 @@ function mountScrollWorld(container, config) {
   portraitMQ.addEventListener('change', onResize);
   window.addEventListener('load', layout);
   layout();
-  return { prepareJump };
+  return { prepareJump, jumpTo };
 
   // ---- helpers ----
   function el(tag, cls) { const n = document.createElement(tag); if (cls) n.className = cls; return n; }

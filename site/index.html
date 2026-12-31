@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Forge Vault Holdings — Forged from experience. Built to last.</title>
-  <meta name="description" content="Forge Vault Holdings is a founder-led software company. We build, own, and operate products we use ourselves, starting with BioPrint." />
+  <title>Forge Vault Holdings | Founder-led software company</title>
+  <meta name="description" content="Forge Vault Holdings builds and operates software for problems we know firsthand. Explore BioPrint and try its interactive health tracking demo." />
 
   <meta property="og:site_name" content="Forge Vault Holdings" />
-  <meta property="og:title" content="Forge Vault Holdings" />
-  <meta property="og:description" content="Forge Vault Holdings is a founder-led software company. We build, own, and operate products we use ourselves, starting with BioPrint." />
+  <meta property="og:title" content="Forge Vault Holdings | Founder-led software company" />
+  <meta property="og:description" content="Forge Vault Holdings builds and operates software for problems we know firsthand. Explore BioPrint and try its interactive health tracking demo." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://forgevaultholdings.com/" />
   <!-- Must be an absolute URL and must actually exist — most scrapers do not follow
@@ -19,9 +19,41 @@
   <meta property="og:image:alt" content="Forge Vault Holdings — an anvil under a forge hammer in a dark industrial vault." />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Forge Vault Holdings" />
-  <meta name="twitter:description" content="Forge Vault Holdings is a founder-led software company. We build, own, and operate products we use ourselves, starting with BioPrint." />
+  <meta name="twitter:title" content="Forge Vault Holdings | Founder-led software company" />
+  <meta name="twitter:description" content="Forge Vault Holdings builds and operates software for problems we know firsthand. Explore BioPrint and try its interactive health tracking demo." />
   <meta name="twitter:image" content="https://forgevaultholdings.com/assets/og-v2.jpg" />
+  <meta name="twitter:image:alt" content="A glowing anvil under a forge hammer in a dark industrial vault." />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://forgevaultholdings.com/#organization",
+        "name": "Forge Vault Holdings",
+        "legalName": "Forge Vault Holdings LLC",
+        "url": "https://forgevaultholdings.com/",
+        "logo": "https://forgevaultholdings.com/assets/icons/icon-512.png",
+        "email": "admin@forgevaultholdings.com"
+      },
+      {
+        "@type": "WebSite",
+        "name": "Forge Vault Holdings",
+        "url": "https://forgevaultholdings.com/",
+        "inLanguage": "en",
+        "publisher": {"@id": "https://forgevaultholdings.com/#organization"},
+        "about": {
+          "@type": "SoftwareApplication",
+          "name": "BioPrint",
+          "url": "https://bioprint.app/",
+          "applicationCategory": "HealthApplication",
+          "description": "Compare lab results with daily routines, sleep and activity.",
+          "publisher": {"@id": "https://forgevaultholdings.com/#organization"}
+        }
+      }
+    ]
+  }
+  </script>
   <meta name="theme-color" content="#010821" />
   <link rel="canonical" href="https://forgevaultholdings.com/" />
 
@@ -321,7 +353,7 @@
       .sw-hint { display: none; }
     }
   </style>
-  <link rel="stylesheet" href="portfolio.css?v=8d" />
+  <link rel="stylesheet" href="portfolio.css?v=8e" />
 </head>
 <body>
   <div id="top"></div>
@@ -334,7 +366,18 @@
 
   <a class="skip" href="#portfolio">Skip to portfolio</a>
   <a class="skip" id="reading-mode" href="?motion=off">Read without motion</a>
-  <main id="world"></main>
+  <main id="world">
+    <noscript>
+      <section style="padding:5vw;color:#eaf2ff;font-family:system-ui">
+        <h2>Forged from experience. Built to last.</h2>
+        <p>Forge Vault Holdings is a founder-led software company. We build tools we need ourselves,
+          including products that give us more control over who can see our data.</p>
+        <p>Explore <a style="color:#72e6ff" href="https://bioprint.app/">BioPrint</a> to compare lab results and daily routines.
+          Enable JavaScript for the cinematic walkthrough and interactive demo.</p>
+      </section>
+      <style>.demo-heading,.tour,.devices,.venture__outro,.fv-footer::before,.fv-footer__bar a[href="#about"],#view-mode{display:none}</style>
+    </noscript>
+  </main>
 
   <!-- Shared by Our mission, About us and the #about deep link. -->
   <dialog id="fv-about" class="fv-about" aria-labelledby="fv-about-title">
@@ -387,6 +430,7 @@
         <div class="demo-heading" id="interactive-demo" tabindex="-1">
           <strong>Interactive demo</strong>
           <span>Fictional data</span>
+          <button type="button" id="copy-demo" aria-live="polite">Copy demo link</button>
           <button type="button" id="reset-demo">Reset demo</button>
         </div>
         <section class="tour" aria-label="Guided BioPrint demo">
@@ -445,8 +489,8 @@
 
   <!-- Bump ?v= whenever scrub-engine.js changes. Without it, browsers and the
        Cloudflare edge keep serving the cached copy and the update never lands. -->
-  <script src="portfolio.js?v=8c"></script>
-  <script src="scrub-engine.js?v=12"></script>
+  <script src="portfolio.js?v=8e"></script>
+  <script src="scrub-engine.js?v=13"></script>
   <script>
     const readingMode = new URLSearchParams(location.search).get('motion') === 'off'
       || matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -497,8 +541,14 @@
         syncFilm();
       }).observe(film);
     }
+    if (location.hash) history.scrollRestoration = 'manual';
+    function setDestination(hash) {
+      if (location.hash !== hash) history.pushState(null, '', hash);
+    }
+    const sceneLinks = ['#top', '#why-we-build', '#bioprint', '#workshop', '#hall'];
     const cinema = mountScrollWorld(document.getElementById('world'), {
       readingMode,
+      onSceneSelect: index => setDestination(sceneLinks[index]),
       brand: { name: 'Forge Vault Holdings', href: '#top' },
       hint:  'scroll to enter the vault',
       nav: true,
@@ -655,19 +705,25 @@
       window.addEventListener(event, cancelGlide, { passive: true });
     }
     function toFooter(event) {
+      if (event.currentTarget.tagName === 'A' && (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)) return;
       event.preventDefault();
+      const hash = event.currentTarget.hash || '#portfolio';
+      setDestination(hash);
+      showShowcase(hash, event.currentTarget.classList.contains('skip'));
+    }
+    function showShowcase(hash, immediate, focus = true) {
       cancelGlide();
       const start = window.scrollY;
-      const focusTarget = event.currentTarget.hash === '#interactive-demo' ? demoHeading : ventureName;
+      const focusTarget = hash === '#interactive-demo' ? demoHeading : ventureName;
       const offset = focusTarget === demoHeading
         ? demoHeading.getBoundingClientRect().top - document.querySelector('.sw-topbar').offsetHeight - 8
         : portfolio.getBoundingClientRect().top;
       const target = Math.min(start + offset,
         document.documentElement.scrollHeight - window.innerHeight);
       const delta = target - start;
-      if (Math.abs(delta) < 4 || readingMode || event.currentTarget.classList.contains('skip')) {
+      if (Math.abs(delta) < 4 || readingMode || immediate) {
         window.scrollTo(0, target);
-        focusTarget.focus({ preventScroll: true });
+        if (focus) focusTarget.focus({ preventScroll: true });
         return;
       }
       cinema.prepareJump();
@@ -682,6 +738,40 @@
       glideFrame = requestAnimationFrame(step);
     }
 
+    // Direct visits and browser history use the same positions as the navigation.
+    function restoreDestination() {
+      cancelGlide();
+      const hash = location.hash;
+      const index = sceneLinks.indexOf(hash);
+      if (index >= 0 || !hash) {
+        cinema.jumpTo(Math.max(0, index), true);
+      } else if (hash === '#portfolio' || hash === '#interactive-demo') showShowcase(hash, true, false);
+      else if (hash === '#contact') document.getElementById('contact').scrollIntoView();
+    }
+    window.addEventListener('hashchange', restoreDestination);
+    if (location.hash) {
+      restoreDestination();
+      const entryHash = location.hash;
+      window.addEventListener('pageshow', () => {
+        if (location.hash === entryHash) requestAnimationFrame(restoreDestination);
+      }, {once:true});
+    }
+
+    const share = document.getElementById('copy-demo');
+    let feedback;
+    share.addEventListener('click', async () => {
+      const url = new URL('/#interactive-demo', location.origin).href;
+      try {
+        await navigator.clipboard.writeText(url);
+        document.dispatchEvent(new Event('fv-demo-copied'));
+        share.textContent = 'Link copied';
+        clearTimeout(feedback);
+        feedback = setTimeout(() => { share.textContent = 'Copy demo link'; }, 2400);
+      } catch {
+        window.prompt('Copy the BioPrint demo link', url);
+      }
+    });
+
     /* ---- About dialog wiring -------------------------------------------------
        The engine builds its CTA buttons as plain anchors, so the About buttons are
        links to #about that we intercept. Delegated from document because the engine
@@ -690,7 +780,9 @@
       const dlg = document.getElementById('fv-about');
       if (!dlg) return;
 
+      let previousHash = '';
       function open(e) {
+        previousHash = location.hash === '#about' ? '' : location.hash;
         if (e) e.preventDefault();
         if (typeof dlg.showModal === 'function') dlg.showModal();
         else dlg.setAttribute('open', '');           // very old browsers: inline fallback
@@ -700,7 +792,7 @@
       function close() {
         if (typeof dlg.close === 'function') dlg.close();
         else dlg.removeAttribute('open');
-        if (location.hash === '#about') history.replaceState(null, '', location.pathname + location.search);
+        if (location.hash === '#about') history.replaceState(null, '', location.pathname + location.search + previousHash);
       }
 
       document.addEventListener('click', (e) => {
@@ -727,7 +819,7 @@
         }
       });
       dlg.addEventListener('close', () => {
-        if (location.hash === '#about') history.replaceState(null, '', location.pathname + location.search);
+        if (location.hash === '#about') history.replaceState(null, '', location.pathname + location.search + previousHash);
       });
 
       // Handle both a fresh visit and a link opened from the current page.
@@ -739,5 +831,6 @@
       syncAbout();
     })();
   </script>
+  <script src="metrics.js?v=8e" defer></script>
 </body>
 </html>

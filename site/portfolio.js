@@ -194,7 +194,9 @@
 
   function showStep(index) {
     const starting=step===-1;
+    if (starting) document.dispatchEvent(new Event('fv-tour-start'));
     step=index;
+    if (index===steps.length-1) document.dispatchEvent(new Event('fv-tour-end'));
     const task=steps[step];
     if(task) {
       for(const root of screens) {

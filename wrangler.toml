@@ -10,9 +10,14 @@ compatibility_date = "2026-07-27"
 
 [assets]
 binding = "ASSETS"
-run_worker_first = ["/assets/vid/*"]
+run_worker_first = ["/assets/vid/*", "/events"]
 directory = "./site"
 
 # Deliberately NOT setting not_found_handling. The default 404s on missing paths.
 # "single-page-application" would serve index.html for any unmatched request, which
 # would turn a missing .mp4 into a silent HTML response instead of a clear 404.
+
+
+[[analytics_engine_datasets]]
+binding = "METRICS"
+dataset = "forge_vault_events"

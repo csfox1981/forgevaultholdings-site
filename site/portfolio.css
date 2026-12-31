@@ -99,7 +99,8 @@
 .demo-heading { display:flex; align-items:center; gap:14px; margin:26px 0 13px; border-top:1px solid var(--edge); padding-top:16px; scroll-margin-top:100px; }
 .demo-heading strong { font:600 1.08rem var(--sw-font-display); }
 .demo-heading span { color:#adcae2; font-size:.64rem; }
-#reset-demo { margin-left:auto; border:none; background:none; color:var(--ice); cursor:pointer; padding:8px 0; }
+#copy-demo { margin-left:auto; }
+#copy-demo,#reset-demo { min-height:44px; border:none; background:none; color:var(--ice); cursor:pointer; padding:8px 0; }
 .fv-footer :focus-visible { outline:2px solid var(--ice); outline-offset:2px; }
 .devices { display:grid; grid-template-columns:minmax(0,1fr) 325px; gap:30px; align-items:center; }
 .bp {
@@ -220,7 +221,10 @@
   .venture__copy { order:initial; }
   .venture__link { margin-left:0; }
   .demo-heading { flex-wrap:wrap; }
-  .demo-heading span { order:3; width:100%; }
+  .demo-heading span { margin-left:auto; }
+  .demo-heading strong { width:50%; }
+  #copy-demo { margin-left:0; }
+  #reset-demo { margin-left:auto; }
   .phone .bp-actions button { padding:7px 6px; }
   .sw-copy__cta .sw-btn { font-size:.81rem; padding:12px 9px; }
   .sw-copy__cta .sw-btn::after { margin-left:5px; }
