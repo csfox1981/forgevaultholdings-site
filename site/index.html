@@ -353,7 +353,7 @@
       .sw-hint { display: none; }
     }
   </style>
-  <link rel="stylesheet" href="portfolio.css?v=10b2" />
+  <link rel="stylesheet" href="portfolio.css?v=10c" />
 </head>
 <body>
   <div id="top"></div>
@@ -464,17 +464,22 @@
             <p>Save videos, articles, PDFs, and voice notes. Ask your library a question and jump to the moment or passage that answers it.</p>
             <div class="product__actions">
               <a class="sw-btn sw-btn--primary" href="mailto:admin@forgevaultholdings.com?subject=SendToNote%20beta%20request">Request beta access</a>
-              <details>
-                <summary class="product__more">See an example</summary>
-                <div class="product__example">
-                  <strong>Which pan did the chef use?</strong>
-                  <p>A 12-inch cast iron skillet. The chef preheats it in the oven before adding the dough.</p>
-                  <small>▶ &nbsp; 03:42 &nbsp;·&nbsp; Skillet pizza &nbsp;·&nbsp; Sample video</small>
-                </div>
-              </details>
+              <button class="product__more" type="button" id="note-toggle" aria-controls="note-panel" aria-expanded="false" hidden>Guided demo</button>
             </div>
             <small>Request an invitation through your email app.</small>
           </article>
+          <section id="note-panel" aria-label="SendToNote interactive demo" hidden>
+            <div class="demo-heading" id="sendtonote-demo" tabindex="-1">
+              <strong>SendToNote demo</strong><span>Fictional data</span>
+              <button type="button" id="note-reset">Reset demo</button>
+              <button type="button" class="close-demo">Close ×</button>
+            </div>
+            <div id="note-app">Loading demo…</div>
+            <div class="venture__outro">
+              <button type="button" class="close-demo">Back to portfolio ↑</button>
+              <a class="sw-btn sw-btn--primary" href="mailto:admin@forgevaultholdings.com?subject=SendToNote%20beta%20request">Request beta by email</a>
+            </div>
+          </section>
         </div>
       </section>
     </div>
@@ -708,29 +713,44 @@
     const portfolio = document.getElementById('portfolio');
     const portfolioTitle = document.getElementById('portfolio-title');
     const noteTitle = document.getElementById('sendtonote');
-    const demoHeading = document.getElementById('interactive-demo');
-    const demoPanel = document.getElementById('bio-panel');
-    const demoToggle = document.getElementById('demo-toggle');
-    demoToggle.hidden = false;
-    function expandDemo(open) {
-      demoPanel.hidden = !open;
-      demoToggle.setAttribute('aria-expanded', String(open));
-      demoToggle.textContent = open ? 'Hide demo' : 'Guided demo';
+    const demos = [
+      ['#interactive-demo', 'bio-panel', 'demo-toggle'],
+      ['#sendtonote-demo', 'note-panel', 'note-toggle']
+    ].map(([hash, panel, toggle]) => ({
+      hash, panel: document.getElementById(panel), toggle: document.getElementById(toggle)
+    }));
+    function expandDemo(hash) {
+      for (const {panel, toggle, hash: destination} of demos) {
+        const open = hash === destination;
+        panel.hidden = !open;
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.textContent = open ? 'Hide demo' : 'Guided demo';
+      }
+      if (hash === '#sendtonote-demo') {
+        import('./note-demo.js?v=10c3').then(module => module.mount()).catch(() => {
+          document.getElementById('note-app').textContent = 'Demo unavailable. Reload to retry.';
+        });
+      }
     }
-    function closeDemo() {
-      setDestination('#portfolio');
-      showShowcase('#portfolio', true, false);
-      demoToggle.focus({ preventScroll: true });
+    for (const {hash, panel, toggle} of demos) {
+      toggle.hidden = false;
+      function closeDemo() {
+        const target = hash === '#sendtonote-demo' && matchMedia('(max-width:860px)').matches
+          ? '#sendtonote' : '#portfolio';
+        setDestination(target);
+        showShowcase(target, true, false);
+        toggle.focus({ preventScroll: true });
+      }
+      toggle.addEventListener('click', () => {
+        if (!panel.hidden) return closeDemo();
+        setDestination(hash);
+        showShowcase(hash, true);
+      });
+      panel.querySelectorAll('.close-demo').forEach(button => button.addEventListener('click', closeDemo));
+      panel.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && !event.defaultPrevented) closeDemo();
+      });
     }
-    demoToggle.addEventListener('click', () => {
-      if (!demoPanel.hidden) return closeDemo();
-      setDestination('#interactive-demo');
-      showShowcase('#interactive-demo', true);
-    });
-    demoPanel.querySelectorAll('.close-demo').forEach(button => button.addEventListener('click', closeDemo));
-    demoPanel.addEventListener('keydown', event => {
-      if (event.key === 'Escape') closeDemo();
-    });
     const articles = document.querySelectorAll('.sw-copy');
     function updatePortfolioHeader() {
       if (readingMode) {
@@ -764,9 +784,9 @@
     }
     function showShowcase(hash, immediate, focus = true) {
       cancelGlide();
-      expandDemo(hash === '#interactive-demo');
+      expandDemo(hash);
       const start = window.scrollY;
-      const focusTarget = hash === '#interactive-demo' ? demoHeading
+      const focusTarget = demos.some(d => d.hash === hash) ? document.querySelector(hash)
         : hash === '#sendtonote' ? noteTitle : portfolioTitle;
       const destination = focusTarget === noteTitle ? noteTitle.parentElement : focusTarget;
       const offset = focusTarget === portfolioTitle ? portfolio.getBoundingClientRect().top
@@ -795,11 +815,11 @@
     function restoreDestination() {
       cancelGlide();
       const hash = location.hash;
-      if (hash !== '#interactive-demo') expandDemo(false);
+      if (!demos.some(d => d.hash === hash)) expandDemo(null);
       const index = sceneLinks.indexOf(hash);
       if (index >= 0 || !hash) {
         cinema.jumpTo(Math.max(0, index), true);
-      } else if (hash === '#portfolio' || hash === '#sendtonote' || hash === '#interactive-demo') showShowcase(hash, true, false);
+      } else if (hash === '#portfolio' || hash === '#sendtonote' || demos.some(d => d.hash === hash)) showShowcase(hash, true, false);
       else if (hash === '#contact') document.getElementById('contact').scrollIntoView();
     }
     window.addEventListener('hashchange', restoreDestination);
