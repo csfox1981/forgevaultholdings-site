@@ -15,11 +15,11 @@ tooling is lazy — the downstream legs literally begin on a frame that no longe
 the chain. Legs *before* the insertion point are untouched and cost nothing.
 
 ```
-forge → vault → bioprint → igniteregen → workshop → hall
-                                ▲
-                     insert aiprint here
-                     ├── forge, vault, bioprint, igniteregen   unchanged, free
-                     └── aiprint, workshop, hall               must re-render
+forge → vault → bioprint → workshop → hall
+                    ▲
+         insert aiprint here
+         ├── forge, vault, bioprint      unchanged, free
+         └── aiprint, workshop, hall     must re-render
 ```
 
 ### Cost by insertion point
@@ -43,7 +43,7 @@ Putting a shipped product *after* "What's Next" saves ~75 credits and reads wron
 In `build/10_render.sh`:
 
 ```bash
-NAMES="forge vault bioprint igniteregen aiprint workshop hall"
+NAMES="forge vault bioprint aiprint workshop hall"
 ```
 
 ### 2. Write the two prompt files
@@ -63,8 +63,8 @@ Rules that matter for the prompt:
 - **Centre the focal subject.** The page renders every clip `object-fit: cover`, so
   anything at the far edges is cropped on narrower viewports.
 - **Keep `empty and unoccupied, no people, no figures`** (it's already in `$PREAMBLE`).
-  It suppresses Seedance's NSFW false-positives on interiors and keeps the RUO discipline
-  IgniteRegen's brief requires.
+  It suppresses Seedance's NSFW false-positives on interiors and keeps every room reading
+  as architecture rather than a staged set.
 - **Never remove the two bolded motion clauses** in the leg template ("Continue the same
   slow, steady forward glide" / "In the final second, settle back into..."). They are the
   handoff contract; without them a leg can end mid-motion and poison the next one.
@@ -76,14 +76,14 @@ bash build/10_render.sh stills from=aiprint
 ```
 
 Look at `build/still_aiprint.png` before spending on video — it must sit convincingly
-beside the other five. If it drifts in palette or light, re-roll it (optionally passing an
+beside the other four. If it drifts in palette or light, re-roll it (optionally passing an
 approved scene as `--image` to lock the style).
 
 ```bash
 TIER=standard bash build/10_render.sh legs from=aiprint
 ```
 
-This re-chains `aiprint → workshop → hall`, starting from `build/last_igniteregen.png`,
+This re-chains `aiprint → workshop → hall`, starting from `build/last_bioprint.png`,
 which already exists. It runs sequentially and takes ~5 min per leg.
 
 ### 4. Verify the seams
@@ -150,7 +150,7 @@ reading `video.style.opacity` will mislead you.
 
 ## When the scene count grows past ~8
 
-Each 8s 1080p leg is ~13–15 MB. At six scenes the page carries 83 MB of video. Two levers
+Each 8s 1080p leg is ~13–15 MB. At five scenes the page carries ~46 MB of video. Two levers
 before adding many more:
 
 - Re-encode at `crf 23` (~10 MB/clip, ~35% lighter, near-invisible difference on footage

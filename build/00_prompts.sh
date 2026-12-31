@@ -22,15 +22,11 @@ leg vault 'sweeping in a slow half-orbit around the open vault door, keeping it 
 still bioprint 'A tall dark data hall with curved walls of floor-to-ceiling armored glass panels displaying luminous cyan line graphs and layered biometric waveforms, a vast fingerprint pattern etched in glowing light across the far wall, a single machined steel console island at the centre of the room.'
 leg bioprint 'tracking low and level alongside the glowing data panels, the foreground console edges sliding past in parallax' 'the data hall' 'the great glowing fingerprint on the far wall' 'a narrow lit passage at the far end of the hall'
 
-# ---- 4. IGNITEREGEN --------------------------------------------------------
-still igniteregen 'A precision analytical instrument bay, rows of sealed empty glass vials seated in machined steel racks under cold blue light, a large chromatograph trace glowing on a dark glass readout panel, calibration instruments and a lit spectrometer bench, clinical, exact and unoccupied.'
-leg igniteregen 'tracking low and level along the racks of sealed vials, the glowing chromatograph readout sliding past on the left in parallax' 'the instrument bay' 'the illuminated racks of sealed vials at the centre' 'a dim doorway at the back of the bay'
-
-# ---- 5. THE WORKSHOP -------------------------------------------------------
+# ---- 4. THE WORKSHOP -------------------------------------------------------
 still workshop 'A dim workshop bay of large machines shrouded under heavy canvas covers, glowing blueprint schematics projected above a steel drafting table, machined prototype parts and tool racks along the walls, a single work lamp throwing warm orange light across the covered shapes.'
 leg workshop 'rising smoothly as the full scale of the workshop bay reveals below' 'the workshop bay' 'the glowing blueprint table among the shrouded machines' 'a tall lit gallery entrance ahead'
 
-# ---- 6. THE VAULT HALL (finale) -------------------------------------------
+# ---- 5. THE VAULT HALL (finale) -------------------------------------------
 still hall 'A grand vaulted gallery with a row of illuminated alcoves along both walls, each alcove holding a tall monolithic obelisk of armored glass lit from within, the row converging on a single raised emblem plinth at the far end, warm orange uplight and blue circuit tracery running through the floor.'
 leg hall 'rising smoothly as the full length of the gallery reveals, the lit alcoves passing by on both sides' 'the vaulted gallery' 'the raised emblem plinth at the far end' 'the glowing plinth as it fills the frame'
 

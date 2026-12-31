@@ -19,7 +19,7 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance
 
 HERE = Path(__file__).parent
-NAMES = "forge vault bioprint igniteregen workshop hall".split()
+NAMES = "forge vault bioprint workshop hall".split()
 SCALE = 0.26
 
 

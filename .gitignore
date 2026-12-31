@@ -9,6 +9,7 @@ build/*.png
 build/*.json
 build/*.err
 build/draft720/
+build/_backup_*/
 build/poster_*.png
 
 # ---- Source imagery ---------------------------------------------------------

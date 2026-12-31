@@ -1,8 +1,8 @@
 # Forge Vault Holdings — scroll-through world
 
 The landing page for **forgevaultholdings.com**. Scroll drives a camera through a
-continuous flight: forge → vault → BioPrint → IgniteRegen → workshop → portfolio hall,
-with no cuts between scenes.
+continuous flight: forge → vault → BioPrint → workshop → portfolio hall, with no cuts
+between scenes.
 
 Not part of the FoxSpringer / peptide platform monorepo.
 
@@ -36,7 +36,7 @@ npx wrangler@3 versions upload     # returns a preview URL, live domain untouche
 npx wrangler@3 versions deploy     # promote once it looks right
 ```
 
-Limits: 16 files, ~58 MB total, largest 10 MB (Workers allows 20,000 files, 25 MiB each).
+Limits: 21 files, ~47 MB total, largest 10 MB (Workers allows 20,000 files, 25 MiB each).
 
 ## Layout
 
@@ -47,7 +47,7 @@ site/                     ← everything that gets served
 └── assets/
     ├── *.webp            scene posters (each clip's own first frame)
     ├── logo-*.webp       portfolio logos
-    └── vid/*.mp4         the six camera legs, 1080p
+    └── vid/*.mp4         the five camera legs, 1080p
 
 build/                    ← source of truth for regenerating the film (not served)
 ├── 00_prompts.sh         writes every Higgsfield prompt; edit here, not the .txt files
@@ -115,7 +115,7 @@ python3 build/30_seamsheet.py             # verify seams visually
 CRF=23 bash build/10_render.sh encode
 ```
 
-A full six-scene render is roughly 480 credits at 1080p (~7/still, ~72/leg).
+A full five-scene render is roughly 400 credits at 1080p (~7/still, ~72/leg).
 
 ## Local preview
 

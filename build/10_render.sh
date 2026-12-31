@@ -31,7 +31,7 @@ mkdir -p "$ASSETS/vid"
 
 # The scene order. To add a scene, insert its id here and write build/still_<id>.txt
 # and build/leg_<id>.txt (see ADDING-A-SCENE.md), then run with from=<id>.
-NAMES="forge vault bioprint igniteregen workshop hall"
+NAMES="forge vault bioprint workshop hall"
 
 # --- optional `from=<name>` -------------------------------------------------
 # Splits NAMES into everything before the marker (kept) and the marker onward (rendered).

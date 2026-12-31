@@ -3,7 +3,7 @@
 # rendered frame. Low rms = the model honoured the start image = invisible seam.
 cd "$(dirname "$0")"
 export PATH="$PATH:/opt/homebrew/bin"
-NAMES="forge vault bioprint igniteregen workshop hall"
+NAMES="forge vault bioprint workshop hall"
 prev=""
 for n in $NAMES; do
   if [ -n "$prev" ] && [ -f "leg_$n.mp4" ]; then

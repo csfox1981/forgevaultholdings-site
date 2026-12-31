@@ -13,7 +13,7 @@
   <meta property="og:url" content="https://forgevaultholdings.com/" />
   <!-- Must be an absolute URL and must actually exist — most scrapers do not follow
        relative paths, and a 404 here means links unfurl with no preview at all. -->
-  <meta property="og:image" content="https://forgevaultholdings.com/assets/og.jpg" />
+  <meta property="og:image" content="https://forgevaultholdings.com/assets/og-v2.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Forge Vault Holdings — an anvil under a forge hammer in a dark industrial vault." />
@@ -21,7 +21,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Forge Vault Holdings" />
   <meta name="twitter:description" content="A holding company that builds and operates its own software." />
-  <meta name="twitter:image" content="https://forgevaultholdings.com/assets/og.jpg" />
+  <meta name="twitter:image" content="https://forgevaultholdings.com/assets/og-v2.jpg" />
   <meta name="theme-color" content="#010821" />
   <link rel="canonical" href="https://forgevaultholdings.com/" />
 
@@ -188,9 +188,13 @@
       font-size: .78rem; font-weight: 700; letter-spacing: .18em;
       text-transform: uppercase; color: #F08430;
     }
+    /* Capped rather than 1fr: auto-fit with a 1fr max stretches a lone card across the
+       full 1080px inner width, which reads as a banner rather than a portfolio tile.
+       The 340px ceiling keeps cards a consistent size and simply fills left-to-right as
+       more ventures are added. */
     .fv-portfolio {
       list-style: none; margin: 0 0 56px; padding: 0;
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); gap: 20px;
     }
     .fv-portfolio a {
       display: flex; flex-direction: column; align-items: flex-start; gap: 6px;
@@ -249,9 +253,7 @@
       them for everyone else with the same problem.</p>
 
     <p><strong>BioPrint</strong> began as a way to track our own protocols — bloodwork,
-      dosing, training, sleep — because nothing on the market connected those dots.
-      <strong>IgniteRegen</strong> came from wanting a research supply catalog where the
-      certificate of analysis mattered more than the marketing copy.</p>
+      dosing, training, sleep — because nothing on the market connected those dots.</p>
 
     <p>Every product we own started the same way: a problem we actually had, solved
       properly, then opened up. That order matters. We are our own first users, so the
@@ -275,19 +277,12 @@
       <ul class="fv-portfolio">
         <li>
           <a href="https://bioprint.app" target="_blank" rel="noopener noreferrer">
-            <!-- NOT loading="lazy": the footer is ~11,700px down, so a lazy fetch only
+            <!-- NOT loading="lazy": the footer is far down the page, so a lazy fetch only
                  starts as the visitor arrives and shows a broken icon until it lands.
-                 These are 37 KB and 24 KB — cheaper to just load them up front. -->
+                 At 37 KB it is cheaper to just load it up front. -->
             <img src="assets/logo-bioprint.webp" alt="BioPrint" width="512" height="512" decoding="async" />
             <span class="fv-portfolio__name">BioPrint</span>
             <span class="fv-portfolio__meta">bioprint.app &middot; Live</span>
-          </a>
-        </li>
-        <li>
-          <a href="https://igniteregen.com" target="_blank" rel="noopener noreferrer">
-            <img src="assets/logo-igniteregen.webp" alt="IgniteRegen" width="620" height="208" decoding="async" />
-            <span class="fv-portfolio__name">IgniteRegen</span>
-            <span class="fv-portfolio__meta">igniteregen.com &middot; Research supply</span>
           </a>
         </li>
       </ul>
@@ -355,17 +350,6 @@
           tags: ['bioprint.app', 'iOS · Android · Web'],
         },
         {
-          id: 'igniteregen', label: 'IgniteRegen',
-          still: 'assets/igniteregen.webp',
-          clip:  'assets/vid/igniteregen.mp4',
-          accent: '#4B9E8C',
-          scroll: 1.6, linger: 0.4,
-          eyebrow: 'Portfolio — in development',
-          title: 'Purity you can verify.',
-          body: 'A research-supply catalog where the certificate of analysis is the product page — lot-tied purity data instead of marketing.',
-          tags: ['Lot-tied COA', 'Research use only'],
-        },
-        {
           id: 'workshop', label: "What's Next",
           still: 'assets/workshop.webp',
           clip:  'assets/vid/workshop.mp4',
@@ -386,10 +370,9 @@
           body: 'We own and operate everything we build — and we intend to keep it that way.',
           tags: [],
           cta: {
-            // newTab so the portfolio links don't discard the visitor's scroll position
-            primary:   { label: 'Explore BioPrint',  href: 'https://bioprint.app',    newTab: true },
-            secondary: { label: 'Visit IgniteRegen', href: 'https://igniteregen.com', newTab: true },
-            tertiary:  { label: 'About us',          href: '#about' },
+            // newTab so the portfolio link doesn't discard the visitor's scroll position
+            primary:   { label: 'Explore BioPrint', href: 'https://bioprint.app', newTab: true },
+            secondary: { label: 'About us',         href: '#about' },
           },
         },
       ],
