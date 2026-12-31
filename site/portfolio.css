@@ -58,7 +58,6 @@
 .demo-heading strong { font:600 1.08rem var(--sw-font-display); }
 .demo-heading span { color:#adcae2; font-size:.64rem; }
 #reset-demo { margin-left:auto; border:none; background:none; color:var(--ice); cursor:pointer; padding:8px 0; }
-.demo-note { font-size:.88rem; color:#adcae2; text-align:center; line-height:1.5; margin:18px 0; }
 .fv-footer :focus-visible { outline:2px solid var(--ice); outline-offset:2px; }
 .devices { display:grid; grid-template-columns:minmax(0,1fr) 325px; gap:30px; align-items:center; }
 .bp {
@@ -202,4 +201,63 @@
   .phone[data-page=labs] .graph { margin:4px 0; }
   .phone[data-page=labs] .graph .plot { height:77px; }
   .phone[data-page=labs] .bp-row { padding-top:6px; }
+}
+
+/* Venture details and the optional walkthrough sit outside the product UI. */
+.venture__status {
+  display:inline-flex; align-items:center; gap:6px; margin-left:10px;
+  color:#75e2be; letter-spacing:.09em;
+}
+.venture__status::before { content:''; width:6px; height:6px; border-radius:50%; background:currentColor; }
+.tour,.venture__outro { display:flex; align-items:center; justify-content:space-between; gap:12px 24px; }
+.tour {
+  scroll-margin-top:104px;
+  margin:0 0 24px; padding:15px 20px; border:1px solid var(--edge); border-radius:14px;
+  background:linear-gradient(110deg,#113953b5,#0a1934d9);
+}
+.tour__copy strong { font:700 1.05rem var(--sw-font-display); color:var(--ice); }
+.tour p,.venture__outro p { margin:4px 0 0; color:#d3e3f6; font-size:.94rem; line-height:1.5; }
+.tour__controls { display:flex; align-items:center; gap:8px; flex-shrink:0; flex-wrap:wrap; }
+.tour button,.tour a {
+  font:600 .9rem var(--sw-font-display); color:#ebf7ff; cursor:pointer;
+  border:1px solid #95c6ec66; border-radius:10px; padding:0 15px;
+  line-height:42px; background:transparent; text-decoration:none;
+}
+.tour button:hover { background:#ffffff12; }
+#tour-next:not(.tour-skip),#tour-open { background:var(--ice); border-color:transparent; color:#031427; }
+#tour-next:not(.tour-skip):hover,#tour-open:hover { background:#a9f3ff; }
+#tour-next:not(.tour-skip)::after { content:' →' / ''; margin-left:6px; }
+#tour-exit { border:none; color:#c6daee; padding:0 6px; }
+.bp .tour-target { outline:2px solid var(--ice); outline-offset:2px; box-shadow:0 0 12px #38bdf84d; }
+.bp .tour-target:focus-visible { outline-color:var(--fv-bright); }
+.venture__outro { margin:32px 0 10px; }
+.venture__outro p { font:600 1.15rem var(--sw-font-display); color:#eef6ff; }
+.venture__outro span { display:block; margin-top:5px; font:400 .9rem/1.5 var(--sw-font-body); color:#adcae2; }
+.venture__outro .venture__link { margin:0; }
+@media (max-width:860px) {
+  .tour,.venture__outro { flex-wrap:wrap; }
+  .tour { padding:14px; gap:10px; margin-bottom:20px; scroll-margin-top:80px; }
+  .tour p { font-size:.9rem; }
+  .tour button,.tour a { padding-inline:11px; font-size:.86rem; }
+  .tour__controls { flex-shrink:1; gap:6px; }
+  .venture__outro { justify-content:center; text-align:center; }
+  .tour:has(#tour-exit:not([hidden])) + .devices .phone { height:clamp(445px, calc(100dvh - 292px), 600px); }
+}
+@media (max-width:380px) {
+  .tour { padding:12px; }
+  .tour__controls { gap:4px; }
+  .tour button,.tour a { padding-inline:8px; font-size:.81rem; }
+}
+
+.bp .point.tour-target { border-radius:50%; }
+@media (max-width:860px) and (max-height:640px) {
+  .tour { padding:10px 12px; gap:6px; margin-bottom:14px; }
+  .tour p { line-height:1.35; }
+  .tour__copy strong { font-size:.95rem; }
+  .tour:has(#tour-exit:not([hidden])) + .devices .phone .bp-main { padding:8px 10px; }
+  .tour:has(#tour-exit:not([hidden])) + .devices .phone[data-page=labs] .bp-main>p { display:none; }
+  .tour + .devices .phone h3 { font-size:18px; margin-bottom:6px; }
+}
+@media (max-height:520px) {
+  .tour { scroll-margin-top:64px; }
 }

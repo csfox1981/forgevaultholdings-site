@@ -321,7 +321,7 @@
       .sw-hint { display: none; }
     }
   </style>
-  <link rel="stylesheet" href="portfolio.css" />
+  <link rel="stylesheet" href="portfolio.css?v=8c" />
 </head>
 <body>
   <div id="top"></div>
@@ -375,12 +375,12 @@
       <section class="venture" aria-labelledby="venture-name">
         <header class="venture__intro">
           <div>
-            <p class="venture__label">Featured venture</p>
+            <p class="venture__label">Health tracking <span class="venture__status">Live</span></p>
             <h2 id="venture-name" tabindex="-1"><img src="assets/bioprint-icon.png" alt="" width="64" height="64" />BioPrint</h2>
           </div>
           <div class="venture__copy">
-            <h3>See the bigger picture.</h3>
-            <p>Compare lab results with your protocol timeline and explore patterns in your daily habits.</p>
+            <h3>What changed between lab visits?</h3>
+            <p>See lab results alongside your daily routines, then compare dates and explore patterns in sleep and activity.</p>
           </div>
           <a class="venture__link sw-btn sw-btn--primary" href="https://bioprint.app" target="_blank" rel="noopener noreferrer">Explore BioPrint</a>
         </header>
@@ -389,11 +389,26 @@
           <span>Fictional data</span>
           <button type="button" id="reset-demo">Reset demo</button>
         </div>
+        <section class="tour" aria-label="Guided BioPrint demo">
+          <div class="tour__copy" aria-live="polite" aria-atomic="true">
+            <strong id="tour-title"></strong>
+            <p id="tour-tip"></p>
+          </div>
+          <div class="tour__controls">
+            <button type="button" id="tour-exit" hidden>Exit tour</button>
+            <button type="button" id="tour-back" hidden>Back</button>
+            <button type="button" id="tour-next">Start tour</button>
+            <a id="tour-open" href="https://bioprint.app" target="_blank" rel="noopener noreferrer" hidden>Explore BioPrint ↗</a>
+          </div>
+        </section>
         <div class="devices">
           <section class="bp desktop" aria-label="BioPrint desktop demo"></section>
           <section class="bp phone" aria-label="BioPrint mobile demo"></section>
         </div>
-        <p class="demo-note">Try logging a sample dose on Home, then compare draws in Labs. Changes stay in this preview.</p>
+        <div class="venture__outro">
+          <p>Ready to explore BioPrint? <span>Your demo changes stay in this preview.</span></p>
+          <a class="venture__link sw-btn sw-btn--primary" href="https://bioprint.app" target="_blank" rel="noopener noreferrer">Explore BioPrint</a>
+        </div>
       </section>
       <nav class="fv-footer__bar" aria-label="Footer">
         <a href="#top" class="fv-footer__home"><img src="assets/icons/favicon.svg" width="26" height="26" alt="" />Forge Vault Holdings</a>
@@ -408,7 +423,7 @@
 
   <!-- Bump ?v= whenever scrub-engine.js changes. Without it, browsers and the
        Cloudflare edge keep serving the cached copy and the update never lands. -->
-  <script src="portfolio.js"></script>
+  <script src="portfolio.js?v=8c"></script>
   <script src="scrub-engine.js?v=12"></script>
   <script>
     const readingMode = new URLSearchParams(location.search).get('motion') === 'off'

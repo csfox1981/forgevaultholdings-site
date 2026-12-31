@@ -123,18 +123,105 @@
       case 'overlay': s.overlay=el.checked; break;
       case 'log':
         log[key]=log[key]===value?'':value;
-        screens.filter(other=>other!==root).forEach(other=>render(other));
         break;
     }
+    for(const other of screens) {
+      if(other===root) continue;
+      if(step>=0) Object.assign(state.get(other),s);
+      if(step>=0 || action==='log') render(other);
+    }
     render(root,el.dataset.do);
+    if(step>=0) updateGuide();
   }
+  // Both previews follow the same tour. Outside it, each can explore independently.
+  const tour = document.querySelector('.tour');
+  const title = document.getElementById('tour-title');
+  const tip = document.getElementById('tour-tip');
+  const next = document.getElementById('tour-next');
+  const back = document.getElementById('tour-back');
+  const exit = document.getElementById('tour-exit');
+  const open = document.getElementById('tour-open');
+  const steps = [
+    {
+      name:'Track a dose', page:'home', target:'log:1:Taken',
+      prompt:'Choose Taken beside Omega-3 to update Alex’s daily log.',
+      result:'Omega-3 is logged. The same entry now appears in Schedule.',
+      done:()=>log[1]==='Taken'
+    },
+    {
+      name:'Compare lab results', page:'labs', target:'point:0',
+      prompt:'Select January on the chart to compare it with June.',
+      result:'Alex’s Vitamin D result was 27 ng/mL in January and 39 ng/mL in June.',
+      done:s=>s.marker===0 && s.draw===0
+    },
+    {
+      name:'Explore a pattern', page:'insights', target:'filter:1',
+      prompt:'Choose Watch to see how Alex’s sleep varied after late workouts.',
+      result:'Alex slept 6.4 hours after late workouts versus 7.3 on other nights. Other factors may play a role.',
+      done:s=>s.filter===1
+    },
+    {
+      name:'Explore BioPrint', page:'insights',
+      prompt:'Open BioPrint in a new tab or finish the tour to keep exploring the fictional data.'
+    }
+  ];
+  let step = -1;
+
+  function updateGuide() {
+    const task=steps[step];
+    const last=step===steps.length-1;
+    const s=state.get(screens[0]);
+    const complete=task && task.page===s.page && task.done?.(s);
+    title.textContent=task ? (step+1)+' / '+steps.length+' · '+task.name : 'Take a guided tour';
+    tip.textContent=task ? (complete ? task.result : task.prompt) :
+      'Log a sample dose, compare lab results and explore a pattern. Or try the controls yourself.';
+    next.textContent=!task ? 'Start tour' : last ? 'Finish' : complete ? 'Next' : 'Skip step';
+    next.classList.toggle('tour-skip',!!task && !last && !complete);
+    back.hidden=step<1;
+    exit.hidden=!task || last;
+    open.hidden=!last;
+    for(const root of screens) {
+      root.querySelectorAll('.tour-target').forEach(el=>el.classList.remove('tour-target'));
+      if(!task?.target || complete) continue;
+      let key=task.target;
+      if(s.page!==task.page) key='page:'+task.page;
+      else if(task.page==='labs' && s.marker!==0) key='marker:0';
+      root.querySelector('[data-do="'+key+'"]')?.classList.add('tour-target');
+    }
+    if(task && !last && s.page!==task.page) tip.textContent='Choose '+pages[task.page]+' to return to this step.';
+    else if(task?.page==='labs' && s.marker!==0) tip.textContent='Choose Vitamin D to return to the comparison.';
+  }
+
+  function showStep(index) {
+    const starting=step===-1;
+    step=index;
+    const task=steps[step];
+    if(task) {
+      for(const root of screens) {
+        const s=state.get(root);
+        if(starting) Object.assign(s,{draw:2,filter:-1,overlay:true});
+        s.page=task.page;
+        if(task.page==='labs') s.marker=0;
+        delete root.dataset.page;
+        render(root);
+      }
+    }
+    updateGuide();
+    next.focus({preventScroll:true});
+    tour.scrollIntoView({block:'start',behavior:'instant'});
+  }
+  next.addEventListener('click',()=>showStep(step===steps.length-1 ? -1 : step+1));
+  back.addEventListener('click',()=>showStep(step-1));
+  exit.addEventListener('click',()=>showStep(-1));
   function reset() {
+    step=-1;
     log.splice(0,log.length,...protocols.map(p=>p.initial));
     screens.forEach(root=>{
       delete root.dataset.page;
       state.set(root,{page:root.classList.contains('phone')?'home':'labs',marker:0,draw:2,overlay:true,filter:-1});
       render(root);
     });
+    updateGuide();
   }
   screens.forEach(root=>{root.addEventListener('click',act);root.addEventListener('change',act)});
   document.getElementById('reset-demo').addEventListener('click',reset);
