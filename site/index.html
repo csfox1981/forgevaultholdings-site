@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Forge Vault Holdings | Founder-led software company</title>
-  <meta name="description" content="Forge Vault Holdings builds and operates software for problems we know firsthand. Explore BioPrint and try its interactive health tracking demo." />
+  <meta name="description" content="Forge Vault Holdings builds and operates software for problems we know firsthand. Explore BioPrint for health tracking and SendToNote for finding details in saved videos and articles." />
 
   <meta property="og:site_name" content="Forge Vault Holdings" />
   <meta property="og:title" content="Forge Vault Holdings | Founder-led software company" />
-  <meta property="og:description" content="Forge Vault Holdings builds and operates software for problems we know firsthand. Explore BioPrint and try its interactive health tracking demo." />
+  <meta property="og:description" content="Forge Vault Holdings builds and operates software for problems we know firsthand. Explore BioPrint for health tracking and SendToNote for finding details in saved videos and articles." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://forgevaultholdings.com/" />
   <!-- Must be an absolute URL and must actually exist — most scrapers do not follow
@@ -20,7 +20,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Forge Vault Holdings | Founder-led software company" />
-  <meta name="twitter:description" content="Forge Vault Holdings builds and operates software for problems we know firsthand. Explore BioPrint and try its interactive health tracking demo." />
+  <meta name="twitter:description" content="Forge Vault Holdings builds and operates software for problems we know firsthand. Explore BioPrint for health tracking and SendToNote for finding details in saved videos and articles." />
   <meta name="twitter:image" content="https://forgevaultholdings.com/assets/og-v2.jpg" />
   <meta name="twitter:image:alt" content="A glowing anvil under a forge hammer in a dark industrial vault." />
   <script type="application/ld+json">
@@ -108,7 +108,13 @@
       background: color-mix(in srgb, #0B1B3A 78%, transparent);
       border: 1px solid color-mix(in srgb, #2F8FBF 26%, transparent);
     }
-    .sw-nav__item { color: #BECFE4; }
+    .sw-nav__item { color:#BECFE4; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; gap:7px; }
+    .sw-nav__badge { font:600 .66rem var(--sw-font-body); background:#173a3b; color:#93ecda; border-radius:20px; padding:3px 7px; }
+    .sw-nav__item[href="#sendtonote"].is-active { background:#79d8c7; color:#010821; }
+    @media (min-width:861px) and (max-width:1040px) {
+      .sw-nav__item { padding-inline:8px; }
+      .sw-topbar { padding-inline:2.5vw; }
+    }
     .sw-nav__item:hover { color: #EAF2FF; }
     /* active pill: white-on-orange is ~2.6:1. Dark navy on orange is ~8:1. */
     .sw-nav__item.is-active { color: #010821; background: #F08430; }
@@ -133,9 +139,9 @@
         background: #07162bf7; box-shadow: 0 18px 42px #0008;
         max-height: calc(100dvh - 100px); overflow-y: auto;
       }
-      .sw-nav__item { min-height: 46px; text-align: left; font-size: 1rem; border-radius: 10px; }
+      .sw-nav__item { justify-content:flex-start; min-height: 46px; text-align: left; font-size: 1rem; border-radius: 10px; }
       .sw-nav__item:hover:not(.is-active) { background: #ffffff12; }
-      .sw-nav__item.is-active::after { content: '●' / ''; float: right; font-size: .7em; line-height: 1.7; }
+      .sw-nav__item.is-active::after { content: '●' / ''; margin-left:auto; font-size: .7em; line-height: 1.7; }
     }
 
     /* Scene typography and controls */
@@ -353,7 +359,7 @@
       .sw-hint { display: none; }
     }
   </style>
-  <link rel="stylesheet" href="portfolio.css?v=10c" />
+  <link rel="stylesheet" href="portfolio.css?v=10d" />
 </head>
 <body>
   <div id="top"></div>
@@ -432,7 +438,7 @@
             <div class="demo-heading" id="interactive-demo" tabindex="-1">
               <strong>BioPrint demo</strong>
               <span>Fictional data</span>
-              <button type="button" id="copy-demo" aria-live="polite">Copy demo link</button>
+              <button type="button" id="copy-demo" class="copy-demo" aria-live="polite">Copy demo link</button>
               <button type="button" id="reset-demo">Reset demo</button>
               <button type="button" class="close-demo" aria-label="Close BioPrint demo">Close ×</button>
             </div>
@@ -458,9 +464,9 @@
               <a class="venture__link sw-btn sw-btn--primary" href="https://bioprint.app" target="_blank" rel="noopener noreferrer">Explore BioPrint</a>
             </div>
           </section>
-          <article class="product product--note" aria-labelledby="sendtonote">
+          <article class="product product--note" aria-labelledby="sendtonote-card">
             <p class="venture__label">Personal knowledge <span class="venture__status">Private beta</span></p>
-            <h3 id="sendtonote" tabindex="-1"><img src="assets/sendtonote.svg" alt="" width="56" height="56" />SendToNote</h3>
+            <h3 id="sendtonote-card" tabindex="-1"><img src="assets/sendtonote.svg" alt="" width="56" height="56" />SendToNote</h3>
             <p>Save videos, articles, PDFs, and voice notes. Ask your library a question and jump to the moment or passage that answers it.</p>
             <div class="product__actions">
               <a class="sw-btn sw-btn--primary" href="mailto:admin@forgevaultholdings.com?subject=SendToNote%20beta%20request">Request beta access</a>
@@ -471,6 +477,7 @@
           <section id="note-panel" aria-label="SendToNote interactive demo" hidden>
             <div class="demo-heading" id="sendtonote-demo" tabindex="-1">
               <strong>SendToNote demo</strong><span>Fictional data</span>
+              <button type="button" class="copy-demo" aria-live="polite">Copy demo link</button>
               <button type="button" id="note-reset">Reset demo</button>
               <button type="button" class="close-demo">Close ×</button>
             </div>
@@ -519,7 +526,7 @@
   <!-- Bump ?v= whenever scrub-engine.js changes. Without it, browsers and the
        Cloudflare edge keep serving the cached copy and the update never lands. -->
   <script src="portfolio.js?v=8e"></script>
-  <script src="scrub-engine.js?v=14"></script>
+  <script src="scrub-engine.js?v=15"></script>
   <script>
     const readingMode = new URLSearchParams(location.search).get('motion') === 'off'
       || matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -574,9 +581,10 @@
     function setDestination(hash) {
       if (location.hash !== hash) history.pushState(null, '', hash);
     }
-    const sceneLinks = ['#top', '#why-we-build', '#bioprint', '#workshop', '#hall'];
+    const sceneLinks = ['#top', '#why-we-build', '#bioprint', '#sendtonote', '#hall'];
     const cinema = mountScrollWorld(document.getElementById('world'), {
       readingMode,
+      navLinks: [...sceneLinks.slice(0, -1), '#portfolio'],
       onSceneSelect: index => setDestination(sceneLinks[index]),
       brand: { name: 'Forge Vault Holdings', href: '#top' },
       hint:  'scroll to enter the vault',
@@ -640,7 +648,7 @@
           },
         },
         {
-          id: 'workshop', label: "What’s next",
+          id: 'workshop', label: 'SendToNote', badge: 'Private beta',
           still: 'assets/workshop.webp',
           readingStill: 'assets/reading/workshop.jpg',
           clip:  'assets/vid/workshop.mp4?v=63e393c5b1712a60',
@@ -652,7 +660,7 @@
           title: 'Where did I see that?',
           body: 'We’d save a video or article, then spend ages looking for one detail. We built SendToNote to take us back to the exact moment or passage.',
           cta: {
-            primary: { label: 'Explore SendToNote', href: '#sendtonote' },
+            primary: { label: 'Try the demo', href: '#sendtonote-demo' },
             secondary: { label: 'Request beta by email', href: 'mailto:admin@forgevaultholdings.com?subject=SendToNote%20beta%20request' },
           },
         },
@@ -712,7 +720,7 @@
     // Scene dots still visit the hall so its own actions remain reachable.
     const portfolio = document.getElementById('portfolio');
     const portfolioTitle = document.getElementById('portfolio-title');
-    const noteTitle = document.getElementById('sendtonote');
+    const noteTitle = document.getElementById('sendtonote-card');
     const demos = [
       ['#interactive-demo', 'bio-panel', 'demo-toggle'],
       ['#sendtonote-demo', 'note-panel', 'note-toggle']
@@ -736,7 +744,7 @@
       toggle.hidden = false;
       function closeDemo() {
         const target = hash === '#sendtonote-demo' && matchMedia('(max-width:860px)').matches
-          ? '#sendtonote' : '#portfolio';
+          ? '#sendtonote-card' : '#portfolio';
         setDestination(target);
         showShowcase(target, true, false);
         toggle.focus({ preventScroll: true });
@@ -769,7 +777,10 @@
     window.addEventListener('scroll', updatePortfolioHeader, { passive: true });
     window.addEventListener('resize', updatePortfolioHeader);
     updatePortfolioHeader();
-    document.querySelectorAll('a[href="#portfolio"], a[href="#interactive-demo"], a[href="#sendtonote"]').forEach(link => link.addEventListener('click', toFooter));
+    const showcaseLinks = ['#portfolio', '#sendtonote-card', ...demos.map(d => d.hash)];
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+      if (!mainNav.contains(link) && showcaseLinks.includes(link.hash)) link.addEventListener('click', toFooter);
+    });
     let glideFrame;
     function cancelGlide() { cancelAnimationFrame(glideFrame); }
     for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'resize']) {
@@ -787,7 +798,7 @@
       expandDemo(hash);
       const start = window.scrollY;
       const focusTarget = demos.some(d => d.hash === hash) ? document.querySelector(hash)
-        : hash === '#sendtonote' ? noteTitle : portfolioTitle;
+        : hash === '#sendtonote-card' ? noteTitle : portfolioTitle;
       const destination = focusTarget === noteTitle ? noteTitle.parentElement : focusTarget;
       const offset = focusTarget === portfolioTitle ? portfolio.getBoundingClientRect().top
         : destination.getBoundingClientRect().top - document.querySelector('.sw-topbar').offsetHeight - 8;
@@ -816,10 +827,10 @@
       cancelGlide();
       const hash = location.hash;
       if (!demos.some(d => d.hash === hash)) expandDemo(null);
-      const index = sceneLinks.indexOf(hash);
+      const index = sceneLinks.indexOf(hash === '#workshop' ? '#sendtonote' : hash);
       if (index >= 0 || !hash) {
         cinema.jumpTo(Math.max(0, index), true);
-      } else if (hash === '#portfolio' || hash === '#sendtonote' || demos.some(d => d.hash === hash)) showShowcase(hash, true, false);
+      } else if (showcaseLinks.includes(hash)) showShowcase(hash, true, false);
       else if (hash === '#contact') document.getElementById('contact').scrollIntoView();
     }
     window.addEventListener('hashchange', restoreDestination);
@@ -831,20 +842,22 @@
       }, {once:true});
     }
 
-    const share = document.getElementById('copy-demo');
-    let feedback;
-    share.addEventListener('click', async () => {
-      const url = new URL('/#interactive-demo', location.origin).href;
-      try {
-        await navigator.clipboard.writeText(url);
-        document.dispatchEvent(new Event('fv-demo-copied'));
-        share.textContent = 'Link copied';
-        clearTimeout(feedback);
-        feedback = setTimeout(() => { share.textContent = 'Copy demo link'; }, 2400);
-      } catch {
-        window.prompt('Copy the BioPrint demo link', url);
-      }
-    });
+    for (const {hash, panel} of demos) {
+      const share = panel.querySelector('.copy-demo');
+      let feedback;
+      share.addEventListener('click', async () => {
+        const url = new URL('/' + hash, location.origin).href;
+        try {
+          await navigator.clipboard.writeText(url);
+          document.dispatchEvent(new Event('fv-demo-copied'));
+          share.textContent = 'Link copied';
+          clearTimeout(feedback);
+          feedback = setTimeout(() => { share.textContent = 'Copy demo link'; }, 2400);
+        } catch {
+          window.prompt('Copy the ' + panel.getAttribute('aria-label') + ' link', url);
+        }
+      });
+    }
 
     /* ---- About dialog wiring -------------------------------------------------
        The engine builds its CTA buttons as plain anchors, so the About buttons are

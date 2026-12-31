@@ -17,6 +17,14 @@ assert(page.includes('href="/privacy"'));
 assert(read('sitemap.xml').includes('<loc>'+canonical+'privacy</loc>'));
 assert(read('privacy.html').includes('rel="canonical" href="'+canonical+'privacy"'));
 assert(!read('privacy.html').includes('<script'));
+// Both cinematic calls to action and copy buttons must reach existing panels.
+for (const hash of ['interactive-demo', 'sendtonote-demo']) {
+  assert(page.includes("href: '#"+hash+"'"));
+  assert(page.includes('class="demo-heading" id="'+hash+'"'));
+  assert(page.includes("['#"+hash+"',"));
+}
+assert.equal(page.match(/class="copy-demo"/g)?.length,2);
+assert(page.includes("hash === '#workshop' ? '#sendtonote' : hash"));
 for (const m of page.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Function(m[1]);
 
 // Stub the binding so these requests never leave this process.

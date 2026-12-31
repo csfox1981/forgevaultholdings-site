@@ -172,8 +172,22 @@ function mountScrollWorld(container, config) {
     dot.addEventListener('click', () => jumpTo(i)); route.appendChild(dot); dots.push(dot);
 
     if (config.nav !== false) {
-      const b = el('button', 'sw-nav__item'); b.textContent = s.label || '';
-      b.addEventListener('click', s.onNavigate || (() => jumpTo(i))); nav.appendChild(b);
+      const href = config.navLinks?.[i];
+      const b = el(href ? 'a' : 'button', 'sw-nav__item');
+      b.textContent = s.label || '';
+      if (href) b.href = href;
+      if (s.badge) {
+        const badge = el('span', 'sw-nav__badge');
+        badge.textContent = s.badge;
+        b.appendChild(badge);
+      }
+      b.addEventListener('click', event => {
+        if (href && (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)) return;
+        if (href) event.preventDefault();
+        if (s.onNavigate) s.onNavigate(event);
+        else jumpTo(i);
+      });
+      nav.appendChild(b);
     }
   });
 
