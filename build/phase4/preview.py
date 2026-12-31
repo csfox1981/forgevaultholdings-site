@@ -15,6 +15,8 @@ with tempfile.TemporaryDirectory(prefix="forge-review-") as tmp:
     shutil.copyfile(here.parent / "phase4_bioprint_web.mp4", film / "assets/vid/test.mp4")
     shutil.copyfile(here.parent / "phase4_bioprint_hybrid.mp4", film / "assets/vid/hybrid.mp4")
     page = (film / "index.html").read_text()
+    # The comparison uses the full-resolution cuts at every viewport width.
+    page = page.replace("assets/vid/mobile/", "assets/vid/")
     # All cuts use the same timing. Leave the adjacent scenes available for seam checks.
     for name, clip in [("original", "bioprint"), ("test", "test"), ("hybrid", "hybrid")]:
         variant = page.replace("assets/vid/bioprint.mp4", f"assets/vid/{clip}.mp4")

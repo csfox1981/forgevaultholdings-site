@@ -66,10 +66,8 @@
    ========================================================================== */
 
 function mountScrollWorld(container, config) {
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Phone detection. `coarse` is captured once (input type doesn't change mid-session);
-  // the ≤860px query is read live via isMobile() so a desktop resize/DevTools toggle
-  // switches sources and seek behaviour without a reload.
+  const reduce = config.readingMode || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Choose the variant at first fetch and retain buffered clips across rotations.
   const coarse = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   const smallMQ = window.matchMedia('(max-width: 860px)');
   const isMobile = () => coarse || smallMQ.matches;
@@ -122,7 +120,9 @@ function mountScrollWorld(container, config) {
     const nm = el('span', 'sw-brand__name'); nm.textContent = config.brand.name || ''; brand.appendChild(nm);
     topbar.appendChild(brand);
   }
-  const nav = el('nav', 'sw-nav'); if (config.nav !== false) topbar.appendChild(nav);
+  const nav = el('nav', 'sw-nav');
+  nav.setAttribute('aria-label', 'Main');
+  if (config.nav !== false) topbar.appendChild(nav);
   if (config.cta && config.cta.label) {
     const c = el('a', 'sw-topcta'); c.href = config.cta.href || '#'; c.textContent = config.cta.label;
     topbar.appendChild(c);
@@ -144,7 +144,9 @@ function mountScrollWorld(container, config) {
     const scene = el('div', 'sw-scene'); scene.style.setProperty('--sw-accent', s.accent || '');
     const img = el('img', 'sw-scene__still'); img.alt = ''; img.decoding = 'async'; img.loading = 'eager';
     const poster = (isMobile() && s.stillM) ? s.stillM : s.still;
-    if (poster) img.src = poster;
+    if (s === SEGMENTS[0]) img.fetchPriority = 'high';
+    if (reduce && s.kind === 'dive' && SECTIONS[s.si].readingStill) img.src = SECTIONS[s.si].readingStill;
+    else if (poster) img.src = poster;
     scene.appendChild(img); stage.appendChild(scene);
     s.el = scene; s.img = img; s.video = null; s.hasClip = false;
     s.loading = false; s.ready = false; s.cur = 0; s.target = 0; s.visible = false;
@@ -195,6 +197,11 @@ function mountScrollWorld(container, config) {
   }
 
   function jumpTo(i) {
+    if (reduce) {
+      copies[i].scrollIntoView();
+      copies[i].focus({preventScroll:true});
+      return;
+    }
     const seg = SECTIONS[i]._seg;
     // FORGEVAULT PATCH: land section 0 at the very top, not its midpoint.
     // Every other section's copy peaks mid-segment, which is why the midpoint is the
@@ -206,13 +213,16 @@ function mountScrollWorld(container, config) {
   }
 
   function loadClip(s) {
-    // Under prefers-reduced-motion we never load the clips at all — the stills stay up
-    // and simply cross-dissolve as you scroll. No scrubbed video motion, no decode cost.
     if (reduce || s.loading || !s.clip) return;
     s.loading = true;
-    // Serve the lighter mobile encode on phones when one was provided.
     const url = (isMobile() && s.clipM) ? s.clipM : s.clip;
-    fetch(url).then(r => r.ok ? r.blob() : Promise.reject(new Error('404')))
+    const download = async src => {
+      const response = await fetch(src);
+      if (!response.ok) throw Error(response.statusText);
+      return response.blob();
+    };
+    const file = url === s.clip ? download(url) : download(url).catch(() => download(s.clip));
+    file
       .then(blob => {
         const v = document.createElement('video');
         v.className = 'sw-scene__video';
@@ -223,6 +233,7 @@ function mountScrollWorld(container, config) {
         v.muted = true; v.playsInline = true; v.preload = 'auto';
         v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
         v.src = URL.createObjectURL(blob);
+        v.addEventListener('seeked', scheduleScrub);
         v.addEventListener('loadedmetadata', () => { s.ready = true; read(); });
         // Keep the poster behind the video, including during seeks and decoder errors.
         v.addEventListener('loadeddata', () => {
@@ -234,7 +245,7 @@ function mountScrollWorld(container, config) {
           s.el.classList.remove('has-clip');
         });
         s.el.appendChild(v); s.video = v; s.hasClip = true;
-      }).catch(() => { s.loading = false; });
+      }).catch(() => { /* Keep the poster. Avoid retrying on every scroll event. */ });
   }
 
   function read() {
@@ -245,7 +256,8 @@ function mountScrollWorld(container, config) {
 
     for (let i = 0; i < NSEG; i++) {
       const s = SEGMENTS[i];
-      if (y > s.start - 1.6 * vh && y < s.end + 1.6 * vh) loadClip(s);
+      // Load the next shot as the user approaches it, not on initial paint.
+      if (y > s.start - vh && y < s.end + vh) loadClip(s);
       const local = clamp((y - s.start) / (s.end - s.start), 0, 1);
       const time = s.linger ? lingerEase(local, s.linger) : local;
       // Shift the featured frame while keeping both ends locked to their neighbours.
@@ -300,9 +312,16 @@ function mountScrollWorld(container, config) {
     hint.style.opacity = clamp(1 - y / (0.5 * vh));
     if (particles) particles.style.transform = `translate3d(0, ${-y * 0.05}px, 0)`;
     ticking = false;
+    scheduleScrub();
+  }
+
+  let scrubFrame = 0;
+  function scheduleScrub() {
+    if (!scrubFrame) scrubFrame = requestAnimationFrame(raf);
   }
 
   function raf() {
+    scrubFrame = 0;
     const eps = isMobile() ? 0.02 : 0.008;   // coarser seek step on phones = fewer decodes
     for (let i = 0; i < NSEG; i++) {
       const s = SEGMENTS[i];
@@ -311,13 +330,17 @@ function mountScrollWorld(container, config) {
       // On phones a fast flick would otherwise pile up seeks and freeze the clip;
       // cur keeps lerping, so we snap to the latest target the moment it's free.
       if (s.video.seeking) continue;
-      if (!s.visible && Math.abs(s.cur - s.target) < 0.002) continue;
-      s.cur += (s.target - s.cur) * (reduce ? 1 : 0.18);
+      const delta = s.target - s.cur;
+      // Snap offscreen clips to their boundary and stop scheduling once settled.
+      if (!s.visible || Math.abs(delta) < 0.002) s.cur = s.target;
+      else {
+        s.cur += delta * 0.18;
+        scheduleScrub();
+      }
       const dur = s.video.duration || 1;
       const t = clamp(s.cur, 0, 0.999) * dur;
       if (Math.abs(s.video.currentTime - t) > eps) { try { s.video.currentTime = t; } catch (e) {} }
     }
-    requestAnimationFrame(raf);
   }
 
   // iOS needs a user gesture before a muted video will decode/paint reliably. On the
@@ -338,6 +361,16 @@ function mountScrollWorld(container, config) {
   window.addEventListener('pointerdown', onFirstGesture, { once: true, passive: true });
   window.addEventListener('touchstart', onFirstGesture, { once: true, passive: true });
 
+  // Reading mode exposes all five articles in document order with no scroll traps.
+  if (reduce) {
+    container.classList.add('sw-reading');
+    copies.forEach((copy,i) => {
+      copy.tabIndex = -1;
+      copy.style.setProperty('--poster', 'url("' + SECTIONS[i]._seg.img.src + '")');
+    });
+    return;
+  }
+
   // Particles are a per-frame cost we can't afford alongside video scrubbing on a phone.
   seedParticles(particles, reduce || coarse);
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(read); } }, { passive: true });
@@ -354,7 +387,6 @@ function mountScrollWorld(container, config) {
   window.addEventListener('orientationchange', layout);
   window.addEventListener('load', layout);
   layout();
-  requestAnimationFrame(raf);
 
   // ---- helpers ----
   function el(tag, cls) { const n = document.createElement(tag); if (cls) n.className = cls; return n; }
