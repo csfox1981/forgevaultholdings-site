@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Forge Vault Holdings — we build what we'd want to use</title>
-  <meta name="description" content="Forge Vault Holdings designs, builds, and operates its own software. Scroll to fly through the vault." />
+  <title>Forge Vault Holdings — Forged from experience. Built to last.</title>
+  <meta name="description" content="Forge Vault Holdings is a founder-led software company. We build, own, and operate products we use ourselves, starting with BioPrint." />
 
   <meta property="og:site_name" content="Forge Vault Holdings" />
   <meta property="og:title" content="Forge Vault Holdings" />
-  <meta property="og:description" content="A holding company that builds and operates its own software. Scroll to fly through the vault." />
+  <meta property="og:description" content="Forge Vault Holdings is a founder-led software company. We build, own, and operate products we use ourselves, starting with BioPrint." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://forgevaultholdings.com/" />
   <!-- Must be an absolute URL and must actually exist — most scrapers do not follow
@@ -20,7 +20,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Forge Vault Holdings" />
-  <meta name="twitter:description" content="A holding company that builds and operates its own software." />
+  <meta name="twitter:description" content="Forge Vault Holdings is a founder-led software company. We build, own, and operate products we use ourselves, starting with BioPrint." />
   <meta name="twitter:image" content="https://forgevaultholdings.com/assets/og-v2.jpg" />
   <meta name="theme-color" content="#010821" />
   <link rel="canonical" href="https://forgevaultholdings.com/" />
@@ -33,7 +33,14 @@
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" sizes="180x180" />
   <link rel="manifest" href="site.webmanifest" />
 
+  <link rel="preload" href="assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin />
   <style>
+    @font-face {
+      font-family: 'Space Grotesk';
+      src: url('assets/fonts/space-grotesk.woff2') format('woff2');
+      font-weight: 300 700;
+      font-display: swap;
+    }
     /* ---- ForgeVault brand tokens, sampled from the company logo ----------
        void #010821  vault #0B1B3A  circuit #2F8FBF
        arc  #3FDFFF  forge #F08430  ember  #FCC048
@@ -43,8 +50,8 @@
       --sw-ink:      #EAF2FF;
       --sw-ink-soft: #8FA6C4;
       --sw-accent:   #F08430;   /* per-section accents override this at runtime */
-      --sw-font-display: 'Söhne', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
-      --sw-font-body:    'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --sw-font-display: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --sw-font-body:    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     }
     html { background: #010821; }
     body { margin: 0; background: #010821; }
@@ -69,14 +76,11 @@
       background: color-mix(in srgb, #0B1B3A 78%, transparent);
       border: 1px solid color-mix(in srgb, #2F8FBF 26%, transparent);
     }
-    .sw-nav__item { color: #8FA6C4; }
+    .sw-nav__item { color: #BECFE4; }
     .sw-nav__item:hover { color: #EAF2FF; }
     /* active pill: white-on-orange is ~2.6:1. Dark navy on orange is ~8:1. */
     .sw-nav__item.is-active { color: #010821; background: #F08430; }
 
-    /* both were color:#fff on background:var(--sw-ink) → white on near-white */
-    .sw-topcta,
-    .sw-btn--primary { color: #010821; background: #F08430; }
     .sw-topcta:hover,
     .sw-btn--primary:hover { background: #FCC048; }
 
@@ -86,11 +90,70 @@
        navigation a phone has — do not remove it without replacing it. */
     @media (min-width: 861px) { .sw-topcta { display: none; } }
 
-    /* tag pills mixed the accent into #fff — a light chip on a dark scene */
+    /* Scene typography and controls */
+    :root {
+      --fv-action: #F08430;
+      --fv-bright: #FFAA60;
+      --fv-radius: 10px;
+      --fv-meta: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+    }
+    .sw-brand__name { letter-spacing: -.035em; }
+    .sw-copy { width: min(44vw, 620px); }
+    .sw-copy__num, .sw-copy__eyebrow, .fv-about .fv-about__eyebrow, .fv-footer__label {
+      font: 600 .75rem/1.4 var(--fv-meta);
+      letter-spacing: .12em; vertical-align: middle;
+      text-transform: uppercase;
+    }
+    .sw-copy__num { color: #C3D2E8; letter-spacing: .04em; }
+    .sw-copy__eyebrow {
+      display: inline-flex; align-items: center; gap: 12px; margin: 0 0 0 12px;
+      color: color-mix(in srgb, var(--sw-accent) 72%, white);
+    }
+    .sw-copy__eyebrow::before { content: ''; width: 32px; height: 1px; background: currentColor; }
+    .sw-copy__title {
+      font-size: clamp(2.75rem, 5.1vw, 5rem);
+      line-height: 1.02; letter-spacing: -.055em;
+      margin: 20px 0 0; color: #F7FAFF; text-wrap: balance;
+    }
+    .sw-copy__emphasis { display: block; color: var(--fv-bright); }
+    .sw-copy__body {
+      color: #DFE9F7; max-width: 39ch; margin: 22px 0 0;
+      font-size: clamp(1.05rem, 1.42vw, 1.25rem); line-height: 1.55; text-wrap: pretty;
+      text-shadow: 0 1px 8px #010821;
+    }
     .sw-copy__tags li {
-      color: #FCC048;
-      background: color-mix(in srgb, #0B1B3A 72%, transparent);
-      border: 1px solid color-mix(in srgb, #F08430 34%, transparent);
+      border: 0; border-radius: 0; padding: 0; background: none;
+      color: #DAE7F7; font-size: .87rem; font-weight: 500;
+    }
+    .sw-copy__tags li + li::before { content: '·'; margin-right: 8px; color: var(--sw-accent); }
+    .sw-btn, .sw-topcta, .fv-about .fv-about__btn {
+      font-family: var(--sw-font-display); font-weight: 700; border-radius: var(--fv-radius);
+    }
+    .sw-btn--primary, .sw-topcta, .fv-about .fv-about__btn--primary { background: var(--fv-action); color: var(--sw-bg); }
+    .sw-btn--primary::after { content: '→' / ''; margin-left: 16px; }
+    .sw-btn[target="_blank"]::after { content: '↗' / ''; }
+    .sw-btn--ghost { background: #01082188; border-color: #A0B5CE88; }
+    .sw-btn--ghost:hover { background: #0B1B3A; }
+    .sw-copylayer::before {
+      width: 72vw;
+      background: linear-gradient(90deg, #010821ED, #010821A8 46%, transparent);
+    }
+    @media (max-width: 860px) {
+      .sw-copy { width: auto; }
+      .sw-copylayer::before {
+        width: 100%; height: 78%;
+        background: linear-gradient(0deg, #010821 4%, #010821C9 42%, transparent);
+      }
+      .sw-copy__title { font-size: clamp(2rem, 8.9vw, 3.3rem); margin-top: 14px; }
+      .sw-copy__body { font-size: clamp(1rem, 3.5vw, 1.125rem); margin-top: 14px; }
+      .sw-copy__num, .sw-copy__eyebrow { font-size: .68rem; }
+      .sw-copy__eyebrow::before { width: 20px; }
+      .sw-copy__cta { margin-top: 20px; gap: 10px; }
+      .sw-btn { padding: 13px 16px; font-size: .9rem; }
+    }
+    @media (max-width: 370px) {
+      .sw-btn { padding-inline: 12px; }
+      .sw-btn--primary::after { margin-left: 6px; }
     }
 
     /* rail label was a near-white pill carrying light ink */
@@ -252,21 +315,17 @@
   <dialog id="fv-about" class="fv-about" aria-labelledby="fv-about-title">
     <button class="fv-about__close" data-fv-close aria-label="Close">&times;</button>
     <p class="fv-about__eyebrow">About us</p>
-    <h2 id="fv-about-title" class="fv-about__title">We build what we needed first.</h2>
+    <h2 id="fv-about-title" class="fv-about__title">We’re our own first users.</h2>
 
-    <p>Forge Vault Holdings started from a simple frustration: the tools we wanted either
-      didn't exist, or existed badly. So we built them for ourselves — and then published
-      them for everyone else with the same problem.</p>
+    <p>Our mission is to make software that solves problems we know firsthand.
+      We start by using it ourselves, then open it up to people who share the same problem.</p>
 
-    <p><strong>BioPrint</strong> began as a way to track our own protocols — bloodwork,
-      dosing, training, sleep — because nothing on the market connected those dots.</p>
+    <p>That’s how <strong>BioPrint</strong> started. We wanted to see our bloodwork,
+      medication schedules, sleep, and training side by side. With BioPrint,
+      we can trace what changed between lab visits.</p>
 
-    <p>Every product we own started the same way: a problem we actually had, solved
-      properly, then opened up. That order matters. We are our own first users, so the
-      things that would annoy you have already annoyed us.</p>
-
-    <p class="fv-about__closing">We own and operate what we build. We don't flip
-      companies, and we don't ship anything we wouldn't run ourselves.</p>
+    <p class="fv-about__closing">We own and operate the products we build.
+      We keep using them, and that shapes what we improve next.</p>
 
     <div class="fv-about__actions">
       <a class="fv-about__btn fv-about__btn--primary" href="mailto:admin@forgevaultholdings.com">Get in touch</a>
@@ -302,7 +361,7 @@
 
   <!-- Bump ?v= whenever scrub-engine.js changes. Without it, browsers and the
        Cloudflare edge keep serving the cached copy and the update never lands. -->
-  <script src="scrub-engine.js?v=8"></script>
+  <script src="scrub-engine.js?v=9"></script>
   <script>
     mountScrollWorld(document.getElementById('world'), {
       brand: { name: 'Forge Vault Holdings', href: '#top' },
@@ -328,9 +387,9 @@
           accent: '#F08430',
           scroll: 1.5, linger: 0.35,
           eyebrow: 'Forge Vault Holdings',
-          title: "We build what we'd want to use.",
-          body: 'A holding company that designs, builds, and operates its own software — not a fund that writes checks.',
-          tags: ['Founder-operated', 'Built in-house'],
+          title: 'Forged from experience.',
+          emphasis: 'Built to last.',
+          body: 'We’re a founder-led holding company. We build, own, and operate software we use ourselves.',
           // href="#about" is intercepted below and opens the mission dialog
           cta: { primary: { label: 'Our mission', href: '#about' } },
         },
@@ -339,10 +398,9 @@
           still: 'assets/vault.webp',
           clip:  'assets/vid/vault.mp4',
           accent: '#2F8FBF',
-          eyebrow: 'The holding company',
-          title: 'Everything starts here.',
-          body: 'Shared infrastructure, a common design system, and the same engineering discipline behind every product we ship.',
-          tags: ['Shared platform', 'One standard'],
+          eyebrow: 'How we work',
+          title: 'One team, from day one.',
+          body: 'We design each product in-house. The same team that builds it stays with it after launch, fixing rough edges and deciding what comes next.',
         },
         {
           id: 'bioprint', label: 'BioPrint',
@@ -350,20 +408,19 @@
           clip:  'assets/vid/bioprint.mp4',
           accent: '#3FDFFF',
           scroll: 1.75, linger: 0.45,
-          eyebrow: 'Portfolio — live',
-          title: 'BioPrint finds your correlation.',
-          body: 'Log peptide, hormone, and medication protocols alongside bloodwork, vitals, and training — then see what actually moves your numbers.',
-          tags: ['bioprint.app', 'iOS · Android · Web'],
+          eyebrow: 'BioPrint',
+          title: 'See your lab results in context.',
+          body: 'BioPrint puts lab results alongside medication, sleep, and training logs so you can see what changed between tests.',
+          tags: ['iOS', 'Android', 'Web'],
         },
         {
           id: 'workshop', label: "What's Next",
           still: 'assets/workshop.webp',
           clip:  'assets/vid/workshop.mp4',
           accent: '#FCC048',
-          eyebrow: "What's next",
-          title: 'More on the anvil.',
-          body: 'Additional ventures are in active development. We announce them when they ship, not before.',
-          tags: ['In development'],
+          eyebrow: 'In the workshop',
+          title: 'What do we keep doing by hand?',
+          body: 'That’s one question we ask when choosing what to build next. We try a solution in our own routines before we share it.',
         },
         {
           id: 'hall', label: 'The Portfolio', onNavigate: toFooter,
@@ -371,10 +428,9 @@
           clip:  'assets/vid/hall.mp4',
           accent: '#F08430',
           scroll: 1.7, linger: 0.5,
-          eyebrow: 'Forge Vault Holdings, LLC',
-          title: 'One vault. Every venture.',
-          body: 'We own and operate everything we build — and we intend to keep it that way.',
-          tags: [],
+          eyebrow: 'Our portfolio',
+          title: 'Meet BioPrint.',
+          body: 'We wanted to see how our daily routines lined up with changes in our bloodwork. That’s why we built BioPrint.',
           cta: {
             // newTab so the portfolio link doesn't discard the visitor's scroll position
             primary:   { label: 'Explore BioPrint', href: 'https://bioprint.app', newTab: true },
