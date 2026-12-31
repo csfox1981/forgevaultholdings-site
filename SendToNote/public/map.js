@@ -94,6 +94,9 @@ const fit = document.querySelector('#map-fit');
 const level = document.querySelector('#map-scale');
 let scale = 1;
 let fitting = true;
+const compactMap = matchMedia('(max-width: 679px), (max-width: 960px) and (max-height: 500px)');
+const expandedTopics = { mobile: new Set(), desktop: new Set(branches) };
+const openTopics = () => expandedTopics[compactMap.matches ? 'mobile' : 'desktop'];
 
 // Only deliberate drags pan a zoomed map. Wheel scrolling stays with the page.
 let pan = null;
@@ -139,6 +142,8 @@ viewport.addEventListener('click', event => {
 }, true);
 
 function layout(requested = scale, recenter = false) {
+  // On phones the full-width outline grows with its contents, so the page owns scrolling.
+  if (compactMap.matches) return;
   const width = viewport.clientWidth;
   tree.style.width = width + 'px';
   const height = tree.offsetHeight;
@@ -182,19 +187,27 @@ function update() {
   toggleAll.textContent = visible.some(b => b.querySelector('ul').hidden) ? 'Expand all' : 'Collapse all';
   layout();
 }
+function setTopic(branch, open) {
+  if (!query.value.trim()) {
+    if (open) openTopics().add(branch);
+    else openTopics().delete(branch);
+  }
+  expand(branch, open);
+}
+
 for (const branch of branches) {
   branch.querySelector('button').onclick = () => {
-    expand(branch, branch.querySelector('ul').hidden);
+    setTopic(branch, branch.querySelector('ul').hidden);
     update();
   };
 }
 toggleAll.onclick = () => {
   const open = toggleAll.textContent === 'Expand all';
-  branches.filter(b => !b.hidden).forEach(b => expand(b,open));
+  branches.filter(b => !b.hidden).forEach(b => setTopic(b,open));
   update();
 };
 
-query.oninput = () => {
+function filterTopics() {
   const term = query.value.trim().toLowerCase();
   const matches = node => node.textContent.toLowerCase().includes(term);
   let total = 0;
@@ -206,16 +219,35 @@ query.oninput = () => {
       if (!leaf.hidden) total++;
     }
     branch.hidden = leaves.every(li => li.hidden);
-    expand(branch,true);
+    expand(branch, Boolean(term) || openTopics().has(branch));
   }
   tree.hidden = !total;
   count.textContent = !term ? '' : total ? `Showing ${total} of ${detailCount} details` : 'No matches. Try “walnut” or “landing”.';
   update();
-};
+}
+query.oninput = filterTopics;
+
+function syncMapMode() {
+  fitting = true;
+  scale = 1;
+  viewport.classList.remove('pannable', 'panning');
+  viewport.scrollTo(0, 0);
+  viewport.style.maxHeight = '';
+  for (const el of [stage, tree]) el.removeAttribute('style');
+  if (compactMap.matches) {
+    // Put the introduction first for both touch and keyboard navigation.
+    tree.insertBefore(backstory, tree.querySelector('.branches'));
+    wires.replaceChildren();
+  } else {
+    tree.append(backstory);
+  }
+  filterTopics();
+}
+compactMap.addEventListener('change', syncMapMode);
 const observer = new ResizeObserver(() => layout());
 observer.observe(tree);
 observer.observe(atlas.querySelector('.map-top'));
 observer.observe(viewport);
 window.addEventListener('resize', () => layout());
 document.fonts.ready.then(() => layout());
-update();
+syncMapMode();
