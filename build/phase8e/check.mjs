@@ -13,6 +13,10 @@ assert(page.includes('rel="canonical" href="'+canonical+'"'));
 assert(page.includes('property="og:url" content="'+canonical+'"'));
 assert(read('robots.txt').includes('Sitemap: '+canonical+'sitemap.xml'));
 assert(read('sitemap.xml').includes('<loc>'+canonical+'</loc>'));
+assert(page.includes('href="/privacy"'));
+assert(read('sitemap.xml').includes('<loc>'+canonical+'privacy</loc>'));
+assert(read('privacy.html').includes('rel="canonical" href="'+canonical+'privacy"'));
+assert(!read('privacy.html').includes('<script'));
 for (const m of page.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Function(m[1]);
 
 // Stub the binding so these requests never leave this process.

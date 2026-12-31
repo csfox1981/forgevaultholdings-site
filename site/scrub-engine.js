@@ -227,7 +227,6 @@ function mountScrollWorld(container, config) {
     settleTimer = setTimeout(() => { jumping = false; read(); }, 140);
   }
   function prepareJump(destination) {
-    if (!isMobile()) return;
     jumping = true;
     settle();
     if (destination) loadClip(destination);

@@ -481,6 +481,7 @@
       </nav>
       <div class="fv-footer__lower">
         <p class="fv-footer__copy">&copy; 2026 Forge Vault Holdings LLC. All rights reserved.</p>
+        <a href="/privacy">Privacy</a>
         <a id="view-mode" href="?motion=off">Read without motion</a>
         <a href="#top">Back to top ↑</a>
       </div>
@@ -490,7 +491,7 @@
   <!-- Bump ?v= whenever scrub-engine.js changes. Without it, browsers and the
        Cloudflare edge keep serving the cached copy and the update never lands. -->
   <script src="portfolio.js?v=8e"></script>
-  <script src="scrub-engine.js?v=13"></script>
+  <script src="scrub-engine.js?v=14"></script>
   <script>
     const readingMode = new URLSearchParams(location.search).get('motion') === 'off'
       || matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -620,8 +621,11 @@
           accent: '#FCC048',
           copyHold: 0.14,
           eyebrow: 'In the workshop',
-          title: 'What do we keep doing by hand?',
-          body: 'That’s one question we ask when choosing what to build next. We try a solution in our own routines before we share it.',
+          title: 'More in the making.',
+          body: 'We’re building new tools for the way people work, communicate, and manage their lives. Each starts with a problem we’ve experienced ourselves.',
+          cta: {
+            primary: { label: 'Get in touch', href: 'mailto:admin@forgevaultholdings.com' },
+          },
         },
         {
           id: 'hall', label: 'Portfolio', onNavigate: toFooter,
