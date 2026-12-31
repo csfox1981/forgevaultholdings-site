@@ -1,0 +1,62 @@
+{
+  "/assets/vid/forge.mp4": {
+    "size": 10289807,
+    "version": "47b7e7039c93ba95"
+  },
+  "/assets/vid/mobile/forge.mp4": {
+    "size": 4848384,
+    "version": "0eea164c6e85445f"
+  },
+  "/assets/vid/portrait/forge.mp4": {
+    "size": 2134819,
+    "version": "3d797f96fbaf7605"
+  },
+  "/assets/vid/vault.mp4": {
+    "size": 8752490,
+    "version": "929afdb262c7db0a"
+  },
+  "/assets/vid/mobile/vault.mp4": {
+    "size": 4258133,
+    "version": "0f3874b534b090a9"
+  },
+  "/assets/vid/portrait/vault.mp4": {
+    "size": 2283896,
+    "version": "05621def361d2cd6"
+  },
+  "/assets/vid/bioprint.mp4": {
+    "size": 10165721,
+    "version": "73298cd00850c8fd"
+  },
+  "/assets/vid/mobile/bioprint.mp4": {
+    "size": 4854456,
+    "version": "4ae95f18d2fb6782"
+  },
+  "/assets/vid/portrait/bioprint.mp4": {
+    "size": 2099466,
+    "version": "920db435104f4c20"
+  },
+  "/assets/vid/workshop.mp4": {
+    "size": 8399792,
+    "version": "63e393c5b1712a60"
+  },
+  "/assets/vid/mobile/workshop.mp4": {
+    "size": 4047675,
+    "version": "87418e08ec01ab55"
+  },
+  "/assets/vid/portrait/workshop.mp4": {
+    "size": 1826525,
+    "version": "1ec7ed7997486a62"
+  },
+  "/assets/vid/hall.mp4": {
+    "size": 8819865,
+    "version": "4944d4e80a9eb552"
+  },
+  "/assets/vid/mobile/hall.mp4": {
+    "size": 4325587,
+    "version": "19a88015b05e1b1a"
+  },
+  "/assets/vid/portrait/hall.mp4": {
+    "size": 2171209,
+    "version": "18c560feb57507e5"
+  }
+}

@@ -362,7 +362,7 @@
   <!-- Bump ?v= whenever scrub-engine.js changes. Without it, browsers and the
        Cloudflare edge keep serving the cached copy and the update never lands. -->
   <script src="portfolio.js"></script>
-  <script src="scrub-engine.js?v=11"></script>
+  <script src="scrub-engine.js?v=12"></script>
   <script>
     const readingMode = new URLSearchParams(location.search).get('motion') === 'off'
       || matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -377,7 +377,7 @@
         viewMode.textContent = 'View cinematic version';
       }
     }
-    mountScrollWorld(document.getElementById('world'), {
+    const cinema = mountScrollWorld(document.getElementById('world'), {
       readingMode,
       brand: { name: 'Forge Vault Holdings', href: '#top' },
       // Kept, but CSS shows it ONLY below 860px. The engine hides .sw-nav entirely at
@@ -398,8 +398,9 @@
         {
           id: 'forge', label: 'The Forge',
           still: 'assets/forge.webp',
-          clip:  'assets/vid/forge.mp4',
-          clipMobile: 'assets/vid/mobile/forge.mp4',
+          clip:  'assets/vid/forge.mp4?v=47b7e7039c93ba95',
+          clipMobile: 'assets/vid/mobile/forge.mp4?v=0eea164c6e85445f',
+          clipPortrait: 'assets/vid/portrait/forge.mp4?v=3d797f96fbaf7605',
           accent: '#F08430',
           scroll: 1.5, linger: 0.35,
           eyebrow: 'Forge Vault Holdings',
@@ -413,8 +414,9 @@
           id: 'vault', label: 'The Vault',
           still: 'assets/vault.webp',
           readingStill: 'assets/reading/vault.jpg',
-          clip:  'assets/vid/vault.mp4',
-          clipMobile: 'assets/vid/mobile/vault.mp4',
+          clip:  'assets/vid/vault.mp4?v=929afdb262c7db0a',
+          clipMobile: 'assets/vid/mobile/vault.mp4?v=0f3874b534b090a9',
+          clipPortrait: 'assets/vid/portrait/vault.mp4?v=05621def361d2cd6',
           accent: '#2F8FBF',
           copyHold: 0.14,
           eyebrow: 'How we work',
@@ -425,8 +427,9 @@
           id: 'bioprint', label: 'BioPrint',
           still: 'assets/bioprint.webp',
           readingStill: 'assets/reading/bioprint.jpg',
-          clip:  'assets/vid/bioprint.mp4',
-          clipMobile: 'assets/vid/mobile/bioprint.mp4',
+          clip:  'assets/vid/bioprint.mp4?v=73298cd00850c8fd',
+          clipMobile: 'assets/vid/mobile/bioprint.mp4?v=4ae95f18d2fb6782',
+          clipPortrait: 'assets/vid/portrait/bioprint.mp4?v=920db435104f4c20',
           accent: '#3FDFFF',
           // Center the readable interval on the illuminated fingerprint, around 5s.
           scroll: 1.75, linger: 0.45, focusFrame: 0.625, copyHold: 0.26,
@@ -444,8 +447,9 @@
           id: 'workshop', label: "What's Next",
           still: 'assets/workshop.webp',
           readingStill: 'assets/reading/workshop.jpg',
-          clip:  'assets/vid/workshop.mp4',
-          clipMobile: 'assets/vid/mobile/workshop.mp4',
+          clip:  'assets/vid/workshop.mp4?v=63e393c5b1712a60',
+          clipMobile: 'assets/vid/mobile/workshop.mp4?v=87418e08ec01ab55',
+          clipPortrait: 'assets/vid/portrait/workshop.mp4?v=1ec7ed7997486a62',
           accent: '#FCC048',
           copyHold: 0.14,
           eyebrow: 'In the workshop',
@@ -456,8 +460,9 @@
           id: 'hall', label: 'The Portfolio', onNavigate: toFooter,
           still: 'assets/hall.webp',
           readingStill: 'assets/reading/hall.jpg',
-          clip:  'assets/vid/hall.mp4',
-          clipMobile: 'assets/vid/mobile/hall.mp4',
+          clip:  'assets/vid/hall.mp4?v=4944d4e80a9eb552',
+          clipMobile: 'assets/vid/mobile/hall.mp4?v=19a88015b05e1b1a',
+          clipPortrait: 'assets/vid/portrait/hall.mp4?v=18c560feb57507e5',
           accent: '#F08430',
           scroll: 1.7, linger: 0.5,
           eyebrow: 'Our portfolio',
@@ -507,6 +512,7 @@
         focusTarget.focus({ preventScroll: true });
         return;
       }
+      cinema.prepareJump();
       const duration = Math.min(2000, 450 + Math.abs(delta) * 0.24);
       const begin = performance.now();
       function step(now) {

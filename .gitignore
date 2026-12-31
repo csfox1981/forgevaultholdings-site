@@ -29,3 +29,6 @@ Images/
 node_modules/
 package.json
 package-lock.json
+
+# Local Cloudflare simulator state and generated bundles
+.wrangler/

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forge Vault · Mobile comparison</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0c0e12;color:#f2f2f4;font:14px system-ui;text-align:center}
+main{margin:auto;max-width:1120px;padding:12px}
+header,nav,section,footer,figcaption{display:flex;justify-content:center;align-items:center;gap:10px}
+header{justify-content:space-between;max-width:850px;margin:auto}
+h1{font-size:18px;letter-spacing:-.4px;margin:0}
+nav{margin:10px auto;flex-wrap:wrap;gap:6px}
+button{background:#1a1f26;border:1px solid #343944;border-radius:18px;color:inherit;font:inherit;font-size:12px;padding:7px 11px;cursor:pointer}
+button:hover,button:focus-visible,button[aria-pressed=true]{color:#ffab66;border-color:#ef8844}
+figure{margin:0}
+figcaption{justify-content:space-between;font-size:12px;padding:0 0 7px;flex-wrap:wrap;gap:3px}
+strong{font-weight:600}
+span,footer{color:#abb6c6;font-size:12px}
+figure+figure strong{color:#ffab66}
+.window{overflow:hidden;background:#080809;outline:1px solid #343944;border-radius:12px}
+iframe{border:0;display:block;transform-origin:0 0}
+footer{margin-top:12px}
+input{accent-color:#f08430;width:min(60vw,540px)}
+p{font-size:12px;color:#a5acb9;margin:8px 0}
+@media(max-width:610px){header{gap:4px}h1{font-size:15px}figcaption{flex-direction:column}button{padding:6px 8px}}
+</style>
+<main>
+<header><h1>Forge Vault · Mobile comparison</h1><button id="rotate">Rotate both</button></header>
+<nav aria-label="Jump to scene"></nav>
+<section>
+<figure><figcaption><strong>Production · REVISION</strong><span></span></figcaption><div class="window"><iframe title="Production" width="390" height="844" src="/production/"></iframe></div></figure>
+<figure><figcaption><strong>Phase 7 · Development</strong><span></span></figcaption><div class="window"><iframe title="Development" width="390" height="844" src="/development/"></iframe></div></figure>
+</section>
+<footer>Scroll<input aria-label="Synchronized scroll" type="range" min="0" max="1000" value="0"><button id="play">Play both</button></footer>
+<p>Scroll either preview or drag the slider. Sizes show video data loaded since opening this page.</p>
+</main>
+<script>
+const frames=[...document.querySelectorAll('iframe')], slider=document.querySelector('input');
+let wide=false, position=0, playback, syncing=false;
+function fit(){
+  const w=wide?844:390,h=wide?390:844;
+  const scale=Math.min(1,(innerWidth-40)/(2*w),Math.max(250,innerHeight-215)/h);
+  for(const f of frames){
+    f.width=w;f.height=h;f.style.transform='scale('+scale+')';
+    Object.assign(f.parentElement.style,{width:w*scale+'px',height:h*scale+'px'});
+  }
+}
+fit();
+const doc=f=>f.contentDocument;
+const lengthOf=f=>doc(f).querySelector('.sw-track').offsetHeight-f.contentWindow.innerHeight;
+function move(p,source){
+  position=Math.min(1,Math.max(0,p));
+  slider.value=position*1000;
+  for(const f of frames) if(f!==source && doc(f).querySelector('.sw-track')){
+    const y=Math.round(position*lengthOf(f));
+    if(Math.abs(f.contentWindow.scrollY-y)>1)f.contentWindow.scrollTo(0,y);
+  }
+}
+function stop(){cancelAnimationFrame(playback);playback=0;play.textContent='Play both'}
+slider.oninput=()=>{stop();move(slider.value/1000)};
+play.onclick=()=>{
+  if(playback)return stop();
+  const start=performance.now(),from=position>=.999?0:position;
+  play.textContent='Pause';
+  function tick(now){move(from+(now-start)/40000);if(position<1)playback=requestAnimationFrame(tick);else stop()}
+  playback=requestAnimationFrame(tick)
+};
+rotate.onclick=()=>{
+  stop();syncing=true;wide=!wide;fit();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{move(position);syncing=false}))
+};
+window.onresize=fit;
+window.onload=()=>{
+  const weights=[1.5,1.35,1.75,1.35,1.7],total=weights.reduce((a,b)=>a+b);
+  ['Forge','Vault','BioPrint','Workshop','Portfolio'].forEach((name,i)=>{
+    const b=document.createElement('button');b.textContent=name;
+    const p=i?(weights.slice(0,i).reduce((a,b)=>a+b)+weights[i]/2)/total:0;
+    b.onclick=()=>{stop();move(p)};
+    document.querySelector('nav').append(b)
+  });
+  for(const f of frames){
+    const win=f.contentWindow;
+    win.addEventListener('scroll',()=>{
+      if(syncing||playback||win.scrollY>lengthOf(f)+1)return;
+      if(Math.abs(position*lengthOf(f)-win.scrollY)>1)move(win.scrollY/lengthOf(f),f)
+    });
+    const label=f.closest('figure').querySelector('span');
+    setInterval(()=>{
+      const bytes=win.performance.getEntriesByType('resource').filter(r=>r.name.includes('.mp4')).reduce((n,r)=>n+r.encodedBodySize,0);
+      label.textContent=(bytes/1e6).toFixed(2)+' MB';
+    },400)
+  }
+};
+</script></html>

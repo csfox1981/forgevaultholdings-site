@@ -67,7 +67,7 @@
 
 function mountScrollWorld(container, config) {
   const reduce = config.readingMode || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // Choose the variant at first fetch and retain buffered clips across rotations.
+  const portraitMQ = window.matchMedia('(max-aspect-ratio: 3/4)');
   const coarse = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
   const smallMQ = window.matchMedia('(max-width: 860px)');
   const isMobile = () => coarse || smallMQ.matches;
@@ -86,7 +86,7 @@ function mountScrollWorld(container, config) {
   // ---- build the interleaved segment chain: dive0, conn0, dive1, … diveN-1 ----
   const SEGMENTS = [];
   SECTIONS.forEach((s, i) => {
-    const dive = { kind: 'dive', si: i, clip: s.clip, clipM: s.clipMobile, still: s.still, stillM: s.stillMobile,
+    const dive = { kind: 'dive', si: i, clip: s.clip, clipM: s.clipMobile, clipP: s.clipPortrait, still: s.still, stillM: s.stillMobile,
                    accent: s.accent, w: s.scroll || DIVE_W, linger: s.linger || 0,
                    focusFrame: s.focusFrame ?? 0.5, copyHold: s.copyHold || 0 };
     SEGMENTS.push(dive);
@@ -146,10 +146,11 @@ function mountScrollWorld(container, config) {
     const poster = (isMobile() && s.stillM) ? s.stillM : s.still;
     if (s === SEGMENTS[0]) img.fetchPriority = 'high';
     if (reduce && s.kind === 'dive' && SECTIONS[s.si].readingStill) img.src = SECTIONS[s.si].readingStill;
-    else if (poster) img.src = poster;
+    else if (poster && (reduce || s === SEGMENTS[0])) img.src = poster;
+    s.poster = poster;
     scene.appendChild(img); stage.appendChild(scene);
     s.el = scene; s.img = img; s.video = null; s.hasClip = false;
-    s.loading = false; s.ready = false; s.cur = 0; s.target = 0; s.visible = false;
+    s.ready = false; s.cur = 0; s.target = 0; s.visible = false;
   });
 
   // per-section copy / route / nav
@@ -186,13 +187,18 @@ function mountScrollWorld(container, config) {
   let vh = window.innerHeight, totalW = 0, activeIndex = -1, ticking = false;
   let laidOutW = window.innerWidth;   // width the current layout was computed at (see onResize)
 
-  function layout() {
+  function layout(progress) {
     vh = window.innerHeight;
     laidOutW = window.innerWidth;
     let off = 0;
     SEGMENTS.forEach(s => { s.start = off * vh; off += s.w; s.end = off * vh; });
     totalW = off;
-    track.style.height = (totalW * vh + vh) + 'px';   // +1vh so the last flight completes
+    track.style.height = (totalW * vh + vh) + 'px';
+    // Set the new document height first so rotation can't clamp a late scene.
+    if (typeof progress === 'number') {
+      window.scrollTo(0, progress * vh);
+      lastY = window.scrollY;
+    }
     read();
   }
 
@@ -209,55 +215,107 @@ function mountScrollWorld(container, config) {
     // smooth(1 - pr/0.62), so it peaks at pr=0 and is down to ~10% opacity by the
     // midpoint. Jumping there showed a half-faded hero over a mid-flight frame.
     const top = (i === 0) ? 0 : seg.start + (seg.end - seg.start) * 0.5;
+    prepareJump(seg);
     window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
   }
 
+  // A long navigation glide should fetch its destination, not every clip it crosses.
+  let jumping = false, settleTimer, lastY = window.scrollY, direction = 1;
+  function settle() {
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(() => { jumping = false; read(); }, 140);
+  }
+  function prepareJump(destination) {
+    if (!isMobile()) return;
+    jumping = true;
+    settle();
+    if (destination) loadClip(destination);
+  }
+
+  function showPoster(s) {
+    if (s.poster && !s.img.hasAttribute('src')) s.img.src = s.poster;
+  }
+
   function loadClip(s) {
-    if (reduce || s.loading || !s.clip) return;
-    s.loading = true;
-    const url = (isMobile() && s.clipM) ? s.clipM : s.clip;
+    showPoster(s);
+    if (!s.clip) return;
+    const mobile = isMobile() && s.clipM;
+    const url = mobile && s.clipP && portraitMQ.matches ? s.clipP : mobile || s.clip;
+    if (s.requested === url) return;
+    s.controller?.abort();
+    const controller = s.controller = new AbortController();
+    s.requested = url;
     const download = async src => {
-      const response = await fetch(src);
+      const response = await fetch(src, { signal: controller.signal });
       if (!response.ok) throw Error(response.statusText);
       return response.blob();
     };
-    const file = url === s.clip ? download(url) : download(url).catch(() => download(s.clip));
-    file
-      .then(blob => {
-        const v = document.createElement('video');
-        v.className = 'sw-scene__video';
-        // FORGEVAULT PATCH: these clips are purely decorative — the copy layer carries
-        // all the meaning. Without aria-hidden a screen reader announces each one as an
-        // unlabelled media element while the visitor scrolls.
-        v.setAttribute('aria-hidden', 'true');
-        v.muted = true; v.playsInline = true; v.preload = 'auto';
-        v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-        v.src = URL.createObjectURL(blob);
-        v.addEventListener('seeked', scheduleScrub);
-        v.addEventListener('loadedmetadata', () => { s.ready = true; read(); });
-        // Keep the poster behind the video, including during seeks and decoder errors.
-        v.addEventListener('loadeddata', () => {
-          s.el.classList.add('has-clip');
-          if (userReady) primeVideo(v);
-        });
-        v.addEventListener('error', () => {
+    const file = download(url).catch(error => {
+      if (controller.signal.aborted || url === s.clip) throw error;
+      return download(url === s.clipP ? s.clipM : s.clip);
+    });
+    file.then(blob => {
+      if (controller.signal.aborted) return;
+      const v = document.createElement('video');
+      v.className = 'sw-scene__video';
+      v.setAttribute('aria-hidden', 'true');
+      v.muted = true; v.playsInline = true; v.preload = 'auto';
+      v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      const objectURL = URL.createObjectURL(blob);
+      function discard() {
+        v.remove();
+        v.removeAttribute('src');
+        v.load();
+        URL.revokeObjectURL(objectURL);
+      }
+      controller.signal.addEventListener('abort', discard, {once:true});
+      v.addEventListener('seeked', scheduleScrub);
+      v.addEventListener('loadedmetadata', () => {
+        if (!controller.signal.aborted) v.currentTime = clamp(s.target, 0, 0.999) * v.duration;
+      });
+      // Keep the previous frame during rotation until the replacement is decoded.
+      v.addEventListener('loadeddata', () => {
+        if (controller.signal.aborted) return;
+        controller.signal.removeEventListener('abort', discard);
+        s.dispose?.();
+        s.dispose = discard;
+        s.el.appendChild(v);
+        s.video = v; s.hasClip = true; s.ready = true; s.cur = s.target;
+        s.el.classList.add('has-clip');
+        if (userReady) primeVideo(v);
+        scheduleScrub();
+      }, {once:true});
+      v.addEventListener('error', () => {
+        if (s.video === v) {
           s.ready = false;
           s.el.classList.remove('has-clip');
-        });
-        s.el.appendChild(v); s.video = v; s.hasClip = true;
-      }).catch(() => { /* Keep the poster. Avoid retrying on every scroll event. */ });
+        }
+        discard();
+      }, {once:true});
+      v.src = objectURL;
+    }).catch(() => { /* Keep the poster or previous clip on network failure. */ });
   }
 
   function read() {
     const y = window.scrollY || window.pageYOffset;
     const fade = CROSSFADE * vh;
+    const deltaY = y - lastY;
+    if (deltaY) direction = Math.sign(deltaY);
+    lastY = y;
+    if (isMobile() && Math.abs(deltaY) > vh * 0.13) jumping = true;
+    if (jumping && deltaY) settle();
     let ci = 0;
     for (let i = 0; i < NSEG; i++) if (y >= SEGMENTS[i].start) ci = i;
 
     for (let i = 0; i < NSEG; i++) {
       const s = SEGMENTS[i];
-      // Load the next shot as the user approaches it, not on initial paint.
-      if (y > s.start - vh && y < s.end + vh) loadClip(s);
+      // All scenes are fixed-position, so native lazy loading can't tell them apart.
+      const nearby = y > s.start - vh && y < s.end + vh;
+      const visible = y >= s.start - fade && y <= s.end + fade;
+      if (nearby) showPoster(s);
+      const distance = direction > 0 ? s.start - y : y - s.end;
+      const ahead = distance > 0 && distance < 0.65 * vh;
+      if (!jumping && (visible || (nearby && (ahead || !isMobile())))) loadClip(s);
       const local = clamp((y - s.start) / (s.end - s.start), 0, 1);
       const time = s.linger ? lingerEase(local, s.linger) : local;
       // Shift the featured frame while keeping both ends locked to their neighbours.
@@ -377,16 +435,22 @@ function mountScrollWorld(container, config) {
   // Mobile browsers fire `resize` every time the URL bar slides in/out. Re-running
   // layout() there rebuilds the track height and yanks the scroll position, so on
   // touch we ignore height-only changes and only relayout when the width actually
-  // changes (rotation still comes through orientationchange). layout() records the
+  // changes or the crop breakpoint is crossed. layout() records the
   // width it laid out at.
   function onResize() {
-    if (coarse && window.innerWidth === laidOutW) return;
-    layout();
+    if (coarse && window.innerWidth === laidOutW && portraitMQ.matches === wasPortrait) return;
+    const progress = window.scrollY / vh;
+    const rotated = wasPortrait !== portraitMQ.matches;
+    wasPortrait = portraitMQ.matches;
+    const preserve = rotated && progress <= totalW && (isMobile() || laidOutW <= 860);
+    layout(preserve ? progress : undefined);
   }
   window.addEventListener('resize', onResize);
-  window.addEventListener('orientationchange', layout);
+  let wasPortrait = portraitMQ.matches;
+  portraitMQ.addEventListener('change', onResize);
   window.addEventListener('load', layout);
   layout();
+  return { prepareJump };
 
   // ---- helpers ----
   function el(tag, cls) { const n = document.createElement(tag); if (cls) n.className = cls; return n; }
