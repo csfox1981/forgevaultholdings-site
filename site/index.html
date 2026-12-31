@@ -321,7 +321,7 @@
       .sw-hint { display: none; }
     }
   </style>
-  <link rel="stylesheet" href="portfolio.css?v=8c" />
+  <link rel="stylesheet" href="portfolio.css?v=8d" />
 </head>
 <body>
   <div id="top"></div>
@@ -370,7 +370,7 @@
     </div>
   </dialog>
 
-  <footer class="fv-footer" id="portfolio">
+  <div class="fv-footer" id="portfolio">
     <div class="fv-footer__inner">
       <section class="venture" aria-labelledby="venture-name">
         <header class="venture__intro">
@@ -410,16 +410,38 @@
           <a class="venture__link sw-btn sw-btn--primary" href="https://bioprint.app" target="_blank" rel="noopener noreferrer">Explore BioPrint</a>
         </div>
       </section>
+    </div>
+
+    <section class="closing" id="contact" aria-labelledby="closing-title">
+      <div class="closing__film">
+        <video muted loop playsinline preload="none" poster="assets/forge.webp" aria-hidden="true"></video>
+      </div>
+      <div class="closing__inner">
+        <div class="closing__copy">
+          <h2 id="closing-title">Built with purpose.<br><span>Owned for the long term.</span></h2>
+          <p>We build software we use ourselves and keep improving it long after launch.</p>
+          <a class="sw-btn sw-btn--primary" href="mailto:admin@forgevaultholdings.com">Get in touch</a>
+        </div>
+        <button class="closing__motion" type="button" hidden aria-label="Pause closing video">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 3h3v14H5zm7 0h3v14h-3z"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <footer class="fv-footer__inner">
       <nav class="fv-footer__bar" aria-label="Footer">
-        <a href="#top" class="fv-footer__home"><img src="assets/icons/favicon.svg" width="26" height="26" alt="" />Forge Vault Holdings</a>
+        <a href="#top" class="fv-footer__home"><img src="assets/icons/favicon.svg" width="30" height="30" alt="" />Forge Vault Holdings</a>
         <a href="#about">About us</a>
+        <a href="#portfolio">Portfolio</a>
         <a href="mailto:admin@forgevaultholdings.com">admin@forgevaultholdings.com</a>
+      </nav>
+      <div class="fv-footer__lower">
+        <p class="fv-footer__copy">&copy; 2026 Forge Vault Holdings LLC. All rights reserved.</p>
         <a id="view-mode" href="?motion=off">Read without motion</a>
         <a href="#top">Back to top ↑</a>
-      </nav>
-      <p class="fv-footer__copy">&copy; 2026 Forge Vault Holdings LLC. All rights reserved.</p>
-    </div>
-  </footer>
+      </div>
+    </footer>
+  </div>
 
   <!-- Bump ?v= whenever scrub-engine.js changes. Without it, browsers and the
        Cloudflare edge keep serving the cached copy and the update never lands. -->
@@ -438,6 +460,42 @@
         viewMode.href = location.pathname;
         viewMode.textContent = 'View cinematic version';
       }
+    }
+    // Keep the final shot independent of the scroll-scrub player and its preload budget.
+    if (!readingMode && 'IntersectionObserver' in window) {
+      const film = document.querySelector('.closing video');
+      const motion = document.querySelector('.closing__motion');
+      const preference = matchMedia('(prefers-reduced-motion: reduce)');
+      let visible = false, paused = false;
+      function syncFilm() {
+        if (!visible || document.hidden || paused || preference.matches) {
+          film.pause();
+          return;
+        }
+        if (!film.hasAttribute('src')) {
+          film.src = matchMedia('(max-width: 760px)').matches
+            ? 'assets/vid/mobile/closing.mp4?v=8e79aab4b0ebacbb'
+            : 'assets/vid/closing.mp4?v=4471a9e4b121a6ab';
+        }
+        film.play().catch(error => {
+          if (error.name === 'NotAllowedError') showMotionControl();
+        });
+      }
+      function showMotionControl() {
+        motion.hidden = false;
+        motion.setAttribute('aria-label', film.paused ? 'Play closing video' : 'Pause closing video');
+        motion.querySelector('path').setAttribute('d', film.paused ? 'M5 2v16l12-8z' : 'M5 3h3v14H5zm7 0h3v14h-3z');
+      }
+      motion.addEventListener('click', () => { paused = !film.paused; syncFilm(); });
+      film.addEventListener('playing', showMotionControl);
+      film.addEventListener('pause', showMotionControl);
+      film.addEventListener('error', () => { motion.hidden = true; film.style.visibility = 'hidden'; });
+      document.addEventListener('visibilitychange', syncFilm);
+      preference.addEventListener('change', syncFilm);
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        syncFilm();
+      }).observe(film);
     }
     const cinema = mountScrollWorld(document.getElementById('world'), {
       readingMode,
@@ -470,7 +528,7 @@
           },
         },
         {
-          id: 'vault', label: 'How we work',
+          id: 'vault', label: 'Why we build',
           still: 'assets/vault.webp',
           readingStill: 'assets/reading/vault.jpg',
           clip:  'assets/vid/vault.mp4?v=929afdb262c7db0a',
@@ -478,9 +536,9 @@
           clipPortrait: 'assets/vid/portrait/vault.mp4?v=05621def361d2cd6',
           accent: '#2F8FBF',
           copyHold: 0.14,
-          eyebrow: 'How we work',
-          title: 'One team, from day one.',
-          body: 'We design each product in-house. The same team that builds it stays with it after launch, fixing rough edges and deciding what comes next.',
+          eyebrow: 'Why we build',
+          title: 'We built what we needed.',
+          body: 'Sometimes the app we needed didn’t exist. Other times, we wanted more control over who could see our data. So we built our own.',
         },
         {
           id: 'bioprint', label: 'BioPrint',

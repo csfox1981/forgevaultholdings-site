@@ -5,7 +5,7 @@ const read = path => readFileSync(new URL(path, import.meta.url));
 const videos = JSON.parse(read('videos.json'));
 const page = read('../../site/index.html').toString();
 const origin = 'http://127.0.0.1:4325';
-assert.equal(Object.keys(videos).length, 15);
+assert.equal(Object.keys(videos).length, 17);
 for (const [path, {size,version}] of Object.entries(videos)) {
   const bytes = read('../../site' + path);
   assert.equal(size, bytes.length);
