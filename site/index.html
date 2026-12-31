@@ -81,14 +81,30 @@
     /* active pill: white-on-orange is ~2.6:1. Dark navy on orange is ~8:1. */
     .sw-nav__item.is-active { color: #010821; background: #F08430; }
 
-    .sw-topcta:hover,
     .sw-btn--primary:hover { background: #FCC048; }
-
-    /* One Portfolio control per viewport. Above 860px the nav's own "The Portfolio"
-       item handles it, so the top-right button is redundant and hidden. At 860px and
-       below the engine sets .sw-nav{display:none}, so this button is the ONLY
-       navigation a phone has — do not remove it without replacing it. */
-    @media (min-width: 861px) { .sw-topcta { display: none; } }
+    .fv-menu { display: none; }
+    @media (max-width: 860px) {
+      .fv-menu {
+        display: inline-flex; gap: 10px; align-items: center; justify-content: center;
+        min-height: 44px; padding: 0 13px; border: 1px solid #91add766; border-radius: 12px;
+        font: 600 .9rem var(--sw-font-display); color: #f7faff; background: #061530e6;
+      }
+      .fv-menu::after { content: ''; width: 16px; height: 5px; border-block: 2px solid var(--fv-bright); }
+      .fv-menu[aria-expanded=true]::after {
+        height: 16px; border: 0;
+        background: linear-gradient(45deg, transparent 45%, currentColor 46% 54%, transparent 55%),
+                    linear-gradient(-45deg, transparent 45%, currentColor 46% 54%, transparent 55%);
+      }
+      .fv-menu[aria-expanded=true] + .sw-nav {
+        position: absolute; top: calc(100% - 2px); right: clamp(14px, 5vw, 43px);
+        display: grid; width: min(270px, 90vw); padding: 8px; border-radius: 18px;
+        background: #07162bf7; box-shadow: 0 18px 42px #0008;
+        max-height: calc(100dvh - 100px); overflow-y: auto;
+      }
+      .sw-nav__item { min-height: 46px; text-align: left; font-size: 1rem; border-radius: 10px; }
+      .sw-nav__item:hover:not(.is-active) { background: #ffffff12; }
+      .sw-nav__item.is-active::after { content: '●' / ''; float: right; font-size: .7em; line-height: 1.7; }
+    }
 
     /* Scene typography and controls */
     :root {
@@ -126,10 +142,10 @@
       color: #DAE7F7; font-size: .87rem; font-weight: 500;
     }
     .sw-copy__tags li + li::before { content: '·'; margin-right: 8px; color: var(--sw-accent); }
-    .sw-btn, .sw-topcta, .fv-about .fv-about__btn {
+    .sw-btn, .fv-about .fv-about__btn {
       font-family: var(--sw-font-display); font-weight: 700; border-radius: var(--fv-radius);
     }
-    .sw-btn--primary, .sw-topcta, .fv-about .fv-about__btn--primary { background: var(--fv-action); color: var(--sw-bg); }
+    .sw-btn--primary, .fv-about .fv-about__btn--primary { background: var(--fv-action); color: var(--sw-bg); }
     .sw-btn--primary::after { content: '→' / ''; margin-left: 16px; }
     .sw-btn[target="_blank"]::after { content: '↗' / ''; }
     .sw-btn--ghost { background: #01082188; border-color: #A0B5CE88; }
@@ -154,6 +170,11 @@
     @media (max-width: 370px) {
       .sw-btn { padding-inline: 12px; }
       .sw-btn--primary::after { margin-left: 6px; }
+      .sw-copy__eyebrow { margin-left: 6px; gap: 6px; letter-spacing: .08em; }
+      .sw-copy__eyebrow::before { width: 14px; }
+    }
+    @media (max-width: 345px) {
+      .sw-copy:first-child .sw-btn { width: 100%; justify-content: center; }
     }
 
     /* rail label was a near-white pill carrying light ink */
@@ -380,11 +401,6 @@
     const cinema = mountScrollWorld(document.getElementById('world'), {
       readingMode,
       brand: { name: 'Forge Vault Holdings', href: '#top' },
-      // Kept, but CSS shows it ONLY below 860px. The engine hides .sw-nav entirely at
-      // that width, so without this a phone would have no navigation at all. Above
-      // 860px the nav's own "The Portfolio" item does the job and this stays hidden —
-      // one control at any given viewport, never two.
-      cta:   { label: 'Portfolio', href: '#portfolio' },
       hint:  'scroll to enter the vault',
       nav: true,
       atmosphere: true,
@@ -396,7 +412,7 @@
 
       sections: [
         {
-          id: 'forge', label: 'The Forge',
+          id: 'forge', label: 'Home',
           still: 'assets/forge.webp',
           clip:  'assets/vid/forge.mp4?v=47b7e7039c93ba95',
           clipMobile: 'assets/vid/mobile/forge.mp4?v=0eea164c6e85445f',
@@ -406,12 +422,14 @@
           eyebrow: 'Forge Vault Holdings',
           title: 'Forged from experience.',
           emphasis: 'Built to last.',
-          body: 'We’re a founder-led holding company. We build, own, and operate software we use ourselves.',
-          // href="#about" is intercepted below and opens the mission dialog
-          cta: { primary: { label: 'Our mission', href: '#about' } },
+          body: 'Forge Vault Holdings is a founder-led software holding company. We build, own, and operate products that solve problems we know firsthand.',
+          cta: {
+            primary: { label: 'Explore our portfolio', href: '#portfolio' },
+            secondary: { label: 'Our mission', href: '#about' },
+          },
         },
         {
-          id: 'vault', label: 'The Vault',
+          id: 'vault', label: 'How we work',
           still: 'assets/vault.webp',
           readingStill: 'assets/reading/vault.jpg',
           clip:  'assets/vid/vault.mp4?v=929afdb262c7db0a',
@@ -444,7 +462,7 @@
           },
         },
         {
-          id: 'workshop', label: "What's Next",
+          id: 'workshop', label: "What’s next",
           still: 'assets/workshop.webp',
           readingStill: 'assets/reading/workshop.jpg',
           clip:  'assets/vid/workshop.mp4?v=63e393c5b1712a60',
@@ -457,7 +475,7 @@
           body: 'That’s one question we ask when choosing what to build next. We try a solution in our own routines before we share it.',
         },
         {
-          id: 'hall', label: 'The Portfolio', onNavigate: toFooter,
+          id: 'hall', label: 'Portfolio', onNavigate: toFooter,
           still: 'assets/hall.webp',
           readingStill: 'assets/reading/hall.jpg',
           clip:  'assets/vid/hall.mp4?v=4944d4e80a9eb552',
@@ -479,12 +497,53 @@
       connectors: [],
     });
 
+    // Reuse the scene navigation on narrow screens, including reading mode.
+    const mainNav = document.querySelector('.sw-nav');
+    mainNav.id = 'main-nav';
+    const menu = document.createElement('button');
+    menu.type = 'button';
+    menu.className = 'fv-menu';
+    menu.textContent = 'Menu';
+    menu.setAttribute('aria-controls', mainNav.id);
+    menu.setAttribute('aria-expanded', 'false');
+    mainNav.before(menu);
+    function closeMenu() {
+      if (menu.getAttribute('aria-expanded') !== 'true') return;
+      menu.setAttribute('aria-expanded', 'false');
+      if (mainNav.contains(document.activeElement)) menu.focus({ preventScroll: true });
+    }
+    menu.addEventListener('click', () => {
+      menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') !== 'true'));
+    });
+    mainNav.addEventListener('click', closeMenu);
+    for (const type of ['pointerdown', 'focusin']) {
+      document.addEventListener(type, event => {
+        if (!menu.contains(event.target) && !mainNav.contains(event.target)) closeMenu();
+      });
+    }
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') closeMenu();
+    });
+    matchMedia('(max-width: 860px)').addEventListener('change', closeMenu);
+
     // Desktop, compact navigation and preview links land at the start of the showcase.
     // Scene dots still visit the hall so its own actions remain reachable.
     const portfolio = document.getElementById('portfolio');
     const ventureName = document.getElementById('venture-name');
     const demoHeading = document.getElementById('interactive-demo');
+    const articles = document.querySelectorAll('.sw-copy');
     function updatePortfolioHeader() {
+      if (readingMode) {
+        let current = 0;
+        articles.forEach((article, i) => {
+          if (article.getBoundingClientRect().top <= innerHeight * 0.35) current = i;
+        });
+        [...mainNav.children].forEach((item, i) => {
+          item.classList.toggle('is-active', i === current);
+          if (i === current) item.setAttribute('aria-current', 'step');
+          else item.removeAttribute('aria-current');
+        });
+      }
       document.body.classList.toggle('in-portfolio', portfolio.getBoundingClientRect().top < 96);
     }
     window.addEventListener('scroll', updatePortfolioHeader, { passive: true });
