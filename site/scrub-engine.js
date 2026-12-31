@@ -21,6 +21,8 @@
            linger: 0.5,   // optional 0..1 — remaps time so the camera settles mid-scene
                           // (exactly where the copy peaks) and moves quicker at the
                           // edges. 0 = linear (default). Keep ≤ 0.6; 1 = full pause.
+           focusFrame: 0.5, // fraction of the clip shown at the scene midpoint (0.25–0.75)
+           copyHold: 0,    // fraction of an interior scene with full-strength copy
            eyebrow, title, body, tags:[…],
            cta:{ primary:{label,href}, secondary:{label,href} } }, // last section only
          …
@@ -87,7 +89,8 @@ function mountScrollWorld(container, config) {
   const SEGMENTS = [];
   SECTIONS.forEach((s, i) => {
     const dive = { kind: 'dive', si: i, clip: s.clip, clipM: s.clipMobile, still: s.still, stillM: s.stillMobile,
-                   accent: s.accent, w: s.scroll || DIVE_W, linger: s.linger || 0 };
+                   accent: s.accent, w: s.scroll || DIVE_W, linger: s.linger || 0,
+                   focusFrame: s.focusFrame ?? 0.5, copyHold: s.copyHold || 0 };
     SEGMENTS.push(dive);
     s._seg = dive;
     // A connector is optional: if connectors[i] is falsy, the two dives simply
@@ -244,7 +247,11 @@ function mountScrollWorld(container, config) {
       const s = SEGMENTS[i];
       if (y > s.start - 1.6 * vh && y < s.end + 1.6 * vh) loadClip(s);
       const local = clamp((y - s.start) / (s.end - s.start), 0, 1);
-      s.target = s.linger ? lingerEase(local, s.linger) : local;
+      const time = s.linger ? lingerEase(local, s.linger) : local;
+      // Shift the featured frame while keeping both ends locked to their neighbours.
+      // Limiting the bias to ±1 keeps the playhead monotonic in either direction.
+      const bias = clamp(4 * ((s.focusFrame ?? 0.5) - 0.5), -1, 1);
+      s.target = time + bias * time * (1 - time);
       // Later scenes paint above earlier ones. Dissolve only the incoming layer
       // over an opaque frame, in either scroll direction. Hold the hall under the footer.
       const past = i < NSEG - 1 && y >= s.end + fade;
@@ -262,7 +269,10 @@ function mountScrollWorld(container, config) {
       let cop;
       if (i === 0) cop = after ? 0 : smooth(1 - pr / 0.62);            // greets on landing
       else if (i === N - 1) cop = before ? 0 : smooth(pr / 0.4);       // holds CTA at the end
-      else cop = (before || after) ? 0 : smooth(1 - Math.abs(pr - 0.5) / 0.5);
+      else {
+        const ramp = (1 - clamp(seg.copyHold, 0, 0.8)) / 2;
+        cop = smooth(Math.min(pr, 1 - pr) / ramp);
+      }
       // Fade the final controls before the footer covers them.
       if (i === N - 1) cop *= 1 - smooth((y - seg.end) / (0.12 * vh));
       const c = copies[i];

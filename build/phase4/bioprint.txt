@@ -1,0 +1,6 @@
+One continuous eight-second forward camera move between the supplied frames. Match the opening and closing architecture exactly. Keep the camera level, centered, moving smoothly on a straight dolly. No cuts, zoom, orbit or backward motion.
+0–2 seconds: pass through the open circular vault. Warm amber reflections skim the brushed steel as the foreground door rim slips out of frame.
+2–4 seconds: the warmth gives way to deep navy glass. A single thin cyan pulse travels along the floor conduits and up the far wall, lighting the etched ridges of one giant fingerprint in sequence. Keep the fingerprint in the central third, readable in a portrait crop.
+4–6 seconds: hold the fully lit fingerprint in sharp focus while the camera glides slowly forward. Subtle cyan reflections move across the console. Keep the left third dark and quiet for a separate text overlay.
+6–8 seconds: gently pass over the console, letting the pulse settle to the exact illumination and composition of the supplied closing frame. Maintain forward momentum.
+Photoreal architectural lighting, deep shadows, fine volumetric haze. No typography, letters, numbers, screens with readable content, floating interfaces, logos, people, strobing or audio.

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BioPrint · Film review</title>
+<style>
+@font-face{font-family:Space;src:url(film/assets/fonts/space-grotesk.woff2)}
+*{box-sizing:border-box}
+body{margin:0;background:#040b1b;color:#edf4ff;font:16px Space,system-ui,sans-serif}
+main{max-width:1720px;margin:auto;padding:clamp(16px,4vw,64px)}
+header,.row,figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #24324b;padding-bottom:20px}
+h1{font-size:clamp(26px,4vw,50px);letter-spacing:-.05em;line-height:1;margin:10px 0 0}
+small,output{font:12px ui-monospace,monospace;color:#a8bdd6}
+small{letter-spacing:.14em;color:#ffa764;text-transform:uppercase}
+section{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:24px 0}
+figure{margin:0;min-width:0}
+figcaption{margin-bottom:10px;font-weight:600}
+video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#091829;border-radius:12px;border:1px solid #263a54}
+a{font-size:14px;color:#86dcff;text-decoration:none}
+a:hover{text-decoration:underline}
+button,select{cursor:pointer;color:inherit;border:1px solid #354860;border-radius:9px;background:#101c32;padding:10px 16px;font:600 14px Space}
+button:hover,button[aria-pressed=true]{border-color:#67dfff;background:#123753}
+button:disabled{opacity:.5;cursor:wait}
+#play{background:#ff9b50;color:#081025;border:0;min-width:82px}
+input{accent-color:#ff9b50;min-width:90px;flex:1}
+.controls{flex-wrap:nowrap;margin:20px 0}
+#status{color:#abc1da;font-size:14px}
+.portrait video{aspect-ratio:9/16;max-height:60vh;width:auto;max-width:100%;margin:auto;object-position:center 44%}
+@media(max-width:760px){section:not(.portrait){grid-template-columns:1fr;gap:12px}section:not(.portrait) video{max-height:28vh;object-fit:contain}section{margin:14px 0;gap:10px}figcaption{font-size:14px;gap:6px}button,select{padding:8px 9px}select{font-size:13px}a{font-size:12px}.controls{gap:6px}output{font-size:11px}}
+</style>
+<main>
+<header><div><small>Forge Vault · Scene 03</small><h1>BioPrint film review</h1></div><button id="crop" aria-pressed="false">Phone crop</button></header>
+<section>
+<figure><figcaption><select id="source" aria-label="Compare hybrid with"><option value="original">A · Original</option><option value="test">B · Higgsfield test</option></select> <a href="film/original.html" target="_blank" rel="noopener">View in site ↗</a></figcaption><video muted playsinline preload="auto" aria-label="Original BioPrint scene"></video></figure>
+<figure><figcaption> C · Hybrid <a href="film/hybrid.html" target="_blank" rel="noopener">View in site ↗</a></figcaption><video muted playsinline preload="auto" aria-label="Hybrid BioPrint scene"></video></figure>
+</section>
+<div class="row controls"><button id="play" disabled>Play</button><input id="time" type="range" min="0" max="1" step=".001" value=".625" aria-label="Film position"><output id="clock"></output></div>
+<div class="row" id="cues"><button data-cue="0">Entrance</button><button data-cue=".5">Reveal</button><button data-cue=".625">Headline</button><button data-cue=".8">Exit</button></div>
+<p id="status" role="status">Loading both clips…</p>
+</main>
+<script>
+const [a,b]=document.querySelectorAll('video'), clips=[a,b];
+const $=id=>document.getElementById(id);
+let ready=false, playing=false;
+function display(t){
+  $('time').value=t;
+  $('clock').textContent=(8*t).toFixed(2)+' / 8s';
+}
+function pause(){
+  playing=false;
+  clips.forEach(v=>v.pause());
+  $('play').textContent='Play';
+}
+function seek(t){
+  pause(); display(t);
+  if(ready) clips.forEach(v=>v.currentTime=Math.min(t*v.duration,v.duration-.015));
+}
+function sync(){
+  if(!playing)return;
+  const t=a.currentTime/a.duration;
+  display(t);
+  if(Math.abs(b.currentTime-t*b.duration)>.065 && !b.seeking)b.currentTime=t*b.duration;
+  requestAnimationFrame(sync);
+}
+$('play').onclick=async()=>{
+  if(playing)return pause();
+  if(+ $('time').value>.995)seek(0);
+  playing=true;
+  $('play').textContent='Pause';
+  b.playbackRate=b.duration/a.duration;
+  try{await Promise.all(clips.map(v=>v.play()));sync()}
+  catch{pause();$('status').textContent='Playback interrupted. Press Play to retry.'}
+};
+a.onended=()=>seek(1);
+$('time').oninput=e=>seek(+e.target.value);
+document.querySelectorAll('[data-cue]').forEach(btn=>btn.onclick=()=>seek(+btn.dataset.cue));
+$('crop').onclick=()=> $('crop').setAttribute('aria-pressed',document.querySelector('section').classList.toggle('portrait'));
+async function load(v,name){
+  const response=await fetch('film/assets/vid/'+name+'.mp4');
+  if(!response.ok)throw Error(name);
+  const blob=await response.blob();
+  await new Promise((resolve,reject)=>{
+    v.onloadeddata=resolve;v.onerror=reject;if(v.src.startsWith("blob:"))URL.revokeObjectURL(v.src);v.src=URL.createObjectURL(blob);
+  });
+}
+$('source').disabled=true;
+$('source').onchange=async()=>{
+  const name=$('source').value;
+  pause(); ready=false; $('source').disabled=$('play').disabled=true;
+  try {
+    await load(a,name==='original'?'bioprint':'test');
+    a.setAttribute('aria-label',name==='original'?'Original BioPrint scene':'Higgsfield test');
+    document.querySelector('figure a').href='film/'+name+'.html';
+    ready=true; seek(+$('time').value); $('play').disabled=false;
+  } catch { $('status').textContent='Could not switch sources. Refresh to retry.'; }
+  finally { $('source').disabled=false; }
+};
+Promise.all([load(a,'bioprint'),load(b,'hybrid')]).then(()=>{
+  ready=true;seek(+$('time').value);$('source').disabled=$('play').disabled=false;
+  $('status').textContent='Select A or B to compare with the hybrid. Choose Entrance and press Play to watch from the start.';
+}).catch(()=> $('status').textContent='Unable to load the comparison. Refresh to retry.');
+</script>
+</html>
