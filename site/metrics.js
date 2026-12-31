@@ -18,7 +18,7 @@
       referrerPolicy:'no-referrer', mode:'same-origin' }).catch(() => {});
   }
 
-  const sections = [...document.querySelectorAll('.sw-copy'), document.querySelector('.venture__intro'),
+  const sections = [...document.querySelectorAll('.sw-copy'), document.querySelector('.venture__intro .product'),
     document.querySelector('.tour'), document.querySelector('.closing')];
   const names = ['home','why','bioprint','workshop','hall','portfolio','demo','contact'];
   let timer;
@@ -32,7 +32,7 @@
         if (!section || section.inert || seen.has(names[i])) return;
         const rect = section.getBoundingClientRect();
         const visible = Math.min(innerHeight,rect.bottom) - Math.max(0,rect.top);
-        if (visible >= Math.min(innerHeight,rect.height) * .5) count(names[i]);
+        if (rect.height > 0 && visible >= Math.min(innerHeight,rect.height) * .5) count(names[i]);
       });
     }, 600);
   }
