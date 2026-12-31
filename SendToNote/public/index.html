@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SendToNote — Find the moment you saved it for</title>
+<meta name="description" content="Save videos, articles, PDFs and voice notes. Ask your library a question, jump to the source and share a link with its summary in Groups.">
+<link rel="canonical" href="https://sendtonote.com/">
+<link rel="icon" href="/connected-s.svg" type="image/svg+xml" sizes="any">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/map.js"></script>
+<script defer src="/site.js"></script>
+<script defer src="/chat.js"></script>
+</head>
+<body>
+<header><nav class="wrap" aria-label="Primary">
+<a class="brand" href="/"><img src="/connected-s.svg" alt="" width="28" height="28">SendToNote</a>
+<a href="#how">How it works</a><a href="#chat">Chat</a><a href="#mind-map">Mind map</a><a href="#groups">Groups</a><a href="#privacy">Privacy</a>
+<a class="open" href="https://sendtonote.app/">Open app ↗</a>
+</nav></header>
+<main>
+<section class="wrap hero">
+<div><h1>Where did I<br><em>see that?</em></h1>
+<p class="pitch">Save articles, PDFs, videos and voice notes. Ask a question later and go straight to the passage or moment you need.</p>
+<div class="actions"><a class="button" href="#beta">Request beta access <span>→</span></a><a href="#how">How it works ↓</a></div>
+</div>
+<div class="demo">
+<span class="photo media"><a class="video-cover" href="https://www.youtube.com/watch?v=RvjrodC-EMo&amp;t=47s"><img class="thumb" src="/img/RvjrodC-EMo.jpg" width="480" height="270" fetchpriority="high" alt="Watch Jamie Oliver’s roast potato tip at 47 seconds"></a></span>
+<div class="ask panel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>How does Jamie get his roast potatoes so crispy?</div>
+<div class="answer panel"><small>✦ &nbsp; From your library</small><p>He lets the potatoes steam in a colander after draining them. The <mark>fluffy edges crisp up</mark> in the oven.</p>
+<a class="citation" href="https://www.youtube.com/watch?v=RvjrodC-EMo&amp;t=47s"><span>▶ &nbsp;0:47</span> Perfect Roast Potato Recipes &amp; Ideas | Jamie Oliver</a></div>
+</div>
+</section>
+<div class="wrap types">
+<span><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9v6l5-3Z"/></svg>YouTube</span>
+<span><svg viewBox="0 0 24 24"><path d="M5 4h16v14q0 3-3 3H5q-3 0-3-3V8h3v10M9 9h8m-8 4h8m-8 4h4"/></svg>Articles</span>
+<span><svg viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6m-6 4h5"/></svg>PDFs</span>
+<span><svg viewBox="0 0 24 24"><path d="M3 10v4m4-9v14m5-17v20m5-15v10m4-7v4"/></svg>Recordings</span>
+<span><svg viewBox="0 0 24 24"><path d="M13 4H4v17h16v-9M9 16l1-4L20 2l3 3-10 10Z"/></svg>Notes</span>
+</div>
+<section id="how"><div class="wrap section">
+<small>How it works</small><h2>Pick up where you left off.</h2>
+<div class="steps">
+<article>
+<a class="media source-preview" href="https://www.thisoldhouse.com/garages/read-this-before-you-organize-your-garage" data-summary="garage-summary" aria-haspopup="dialog"><img class="thumb" src="/img/garage.jpg" width="1200" height="630" loading="lazy" alt="Wall-mounted tools in an organized garage"><span>Read summary · This Old House</span></a>
+<div><small>01 &nbsp; Save</small><h3>Keep the article.</h3><p>Save this garage organization guide from This Old House. Add a note about what to try in your own garage.</p>
+<details><summary>See the saved note</summary><p>“Try this on the workbench. Find labels I can move when I rearrange the drawers.”</p></details></div>
+</article>
+<article>
+<span class="media"><a class="video-cover" href="https://www.youtube.com/watch?v=DD67yJbQZtU&amp;t=198s"><img class="thumb" src="/img/DD67yJbQZtU.jpg" alt="What do 3D Printing Businesses Actually Sell?" loading="lazy"></a></span>
+<div><small>02 &nbsp; Ask</small><h3>Ask your library.</h3><p>“What were those removable labels I saw?” Find the magnetic toolbox labels in a video you saved.</p>
+<a class="teal" href="https://www.youtube.com/watch?v=DD67yJbQZtU&amp;t=198s">Play at 3:18 ▶</a></div>
+</article>
+<article>
+<section class="plan" aria-label="Workbench PDF">
+<a class="media source-preview" id="plan-cover" href="https://craft.camp/wp-content/uploads/2024/Free%20plans/Free-6x4%20Folding-Workbench-Plans_WORKB12.pdf" aria-label="Open workbench plans on this page"><img class="thumb" src="/img/workbench.png" width="510" height="720" loading="lazy" alt="First page of Craftcamp’s folding workbench plan"><span>PDF</span></a>
+<dialog id="reader" aria-label="Craftcamp folding workbench plans">
+<button id="previous-page" aria-label="Previous page">‹</button>
+<img id="plan-page" alt="">
+<button id="next-page" aria-label="Next page">›</button>
+<button id="close-plan" aria-label="Close plans">×</button>
+<output id="page-number" aria-live="polite"></output>
+<button id="expand-plan">Enlarge</button>
+</dialog>
+</section>
+<div><small>03 &nbsp; Check</small><h3>Check the plans.</h3><p>“Will this folding workbench fit in a six-foot space?” Check the measurements in Craftcamp’s PDF.</p>
+<details id="plan-answer"><summary>See the answer</summary><p>No. The open workbench measures 6 feet 6¼ inches across. That’s 6¼ inches too wide.</p><a class="teal" id="dimensions" href="https://craft.camp/wp-content/uploads/2024/Free%20plans/Free-6x4%20Folding-Workbench-Plans_WORKB12.pdf#page=4">View dimensions on page 4</a></details></div>
+</article>
+</div></div></section>
+<section id="chat" class="wrap section" aria-labelledby="chat-head">
+<div class="chat-intro">
+<small>Interactive chat demo</small>
+<h2 id="chat-head">Ask one item.<br><em>Ask your library.</em></h2>
+<p>Choose a PDF, video or article to ask about one save. Switch to your entire library to connect ideas across all three.</p>
+<p class="fine">Try the sample questions. This demo uses prepared answers from the three saves above.</p>
+</div>
+<div class="panel chat-box">
+<div class="chat-switch" role="group" aria-label="Chat scope">
+<button aria-pressed="true" data-scope="pdf">PDF</button>
+<button aria-pressed="false" data-scope="video">Video</button>
+<button aria-pressed="false" data-scope="article">Article</button>
+<button aria-pressed="false" data-scope="library">Entire library</button>
+</div>
+<div class="chat-context"><span id="chat-covers"></span><strong id="chat-context"></strong><button id="chat-reset">Restart</button></div>
+<div id="chat-thread" role="log" aria-label="Sample conversation" tabindex="0"></div>
+<div class="chat-options"><small id="chat-prompt">Ask a follow-up</small><div id="chat-questions"></div></div>
+</div>
+</section>
+<section class="wrap section" id="mind-map" aria-labelledby="map-head">
+<small>Interactive mind map</small>
+<h2 id="map-head">See the video <em>at a glance.</em></h2>
+<p>Explore a branch or search for a detail. Select a timestamp to play that moment right here.</p>
+<div class="atlas">
+<div class="map-top">
+<h3 class="map-source"><span class="map-cover media"><a class="video-cover" href="https://www.youtube.com/watch?v=hFZFjoX2cGg"><img class="thumb" src="/img/hFZFjoX2cGg.jpg" width="480" height="270" loading="lazy" alt="A squirrel leaping across a backyard obstacle course"></a></span>
+<a href="https://www.youtube.com/watch?v=hFZFjoX2cGg"><small>Mark Rober · Video</small>Backyard Squirrel Maze 1.0 – Ninja Warrior Course</a></h3>
+<div class="map-tools">
+<input id="map-query" type="search" aria-label="Find in map" placeholder="Find in map">
+<div class="map-zoom" role="group" aria-label="Map zoom">
+<button type="button" id="zoom-out" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+<output id="map-scale" aria-label="Zoom level">100%</output>
+<button type="button" id="zoom-in" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+<button type="button" id="map-fit" aria-label="Fit to screen" title="Fit to screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><rect x="8" y="9" width="8" height="6" rx="1"/></svg></button>
+</div>
+<button id="map-toggle" type="button">Collapse all</button>
+</div>
+</div>
+<div id="map-count" role="status"></div>
+<div class="map-window" role="region" aria-label="Interactive mind map" tabindex="0">
+<div class="map-stage">
+<div class="tree">
+<svg class="wires" aria-hidden="true"></svg>
+<div class="root">Can squirrels beat the backyard maze?</div>
+<div class="branches"></div>
+</div>
+</div>
+</div>
+<noscript><a class="teal" href="https://www.youtube.com/watch?v=hFZFjoX2cGg">Watch the source video on YouTube ↗</a></noscript>
+</div>
+</section>
+<section id="groups" class="wrap section split">
+<div><small>Groups</small><h2>Plan the trip<br><em>together.</em></h2>
+<p>You find a video with rainy-day ideas for Tokyo. Someone else saves an article about Kyoto’s bamboo groves. Share them in your family group so everyone can skim the summaries and decide where to go.</p>
+<p>You can also send a link and its summary to just one person. Your other saves stay private.</p><a class="teal" href="#beta">Request beta access →</a></div>
+<div class="feed panel" aria-label="Example family group feed">
+<div class="tabs"><span>Mine</span><strong>Groups</strong></div>
+<h3>Our family trip to Japan</h3>
+<article><span class="media"><a class="video-cover" href="https://www.youtube.com/watch?v=RudmK_gnea0"><img class="thumb" src="/img/RudmK_gnea0.jpg" alt="Play Travelling to Tokyo with kids" loading="lazy"></a></span>
+<a href="https://www.youtube.com/watch?v=RudmK_gnea0"><small>Mom shared · Video</small><h4>Travelling to Tokyo with kids ▶</h4><p>A family spends six days in Tokyo with a toddler. Their indoor stops include teamLab Planets, the Tokyo Toy Museum and the Asobono playground.</p></a></article>
+<article>
+<a class="media" href="https://www.japan-guide.com/e/e3912.html" data-summary="kyoto-summary" aria-haspopup="dialog"><img class="thumb" src="/img/arashiyama.jpg" width="832" height="468" loading="lazy" alt="Togetsukyo Bridge in autumn, Kyoto"></a>
+<a href="https://www.japan-guide.com/e/e3912.html" data-summary="kyoto-summary" aria-haspopup="dialog"><small>Dad shared · Article · Japan Guide</small><h4>Arashiyama and Sagano</h4><p>From Togetsukyo Bridge, walk to the bamboo groves and Tenryuji Temple. For a quieter outing, rent bikes near the station and ride past fields and temples in Sagano.</p><span class="teal">Read summary</span></a></article>
+</div>
+</section>
+<section class="wrap split section" id="beta">
+<div><small>Private beta</small><h2>Bring your first<br><em>three saves.</em></h2><p>We’re inviting people in small groups. Leave your email to request a spot.</p></div>
+<div><form action="/api/beta" method="post">
+<label for="email">Email address</label>
+<input name="email" type="email" id="email" placeholder="you@example.com" required maxlength="254" autocomplete="email">
+<label hidden>Website<input name="website" autocomplete="off"></label>
+<button class="button">Request beta access <span>→</span></button>
+<p class="fine">We’ll only use your email for beta access. <a href="#privacy">Privacy details</a></p>
+</form><div role="status" id="status"></div></div>
+</section>
+<section class="wrap" id="privacy"><h3>Privacy</h3><p>SendToNote saves are private until you share them. Cloud AI is optional and starts off. You can export your library as Markdown.</p><p>This site stores your beta email and request date in Cloudflare D1 to manage invitations. The form uses your IP address for rate limiting. We don’t add you to a marketing list. The thumbnails load here. Selecting a video loads YouTube’s embedded player.</p></section>
+</main>
+<dialog class="article-reader" id="garage-summary" aria-labelledby="garage-title">
+<form method="dialog"><small>This Old House · Article summary</small><button aria-label="Close article summary">×</button></form>
+<img src="/img/garage.jpg" alt="" loading="lazy">
+<section>
+<h3 id="garage-title">Plan a workbench that fits your garage</h3>
+<h4>Make room first</h4>
+<p>Sort out what you no longer use, then sketch the floor plan before buying storage. Clear bins on open shelves make it easier to spot what you kept.</p>
+<h4>Put the wall to work</h4>
+<p>Try a simple table with shelves on either side. Hang lightweight tools on pegboard above it and keep frequently used screwdrivers on a magnetic strip.</p>
+<h4>Keep the bench mobile</h4>
+<p>Casters let you roll the table out of the way. Account for the extra height when choosing the work surface.</p>
+<a class="teal" href="https://www.thisoldhouse.com/garages/read-this-before-you-organize-your-garage">Read the full article at This Old House ↗</a>
+</section>
+</dialog>
+<dialog class="article-reader" id="kyoto-summary" aria-labelledby="kyoto-title">
+<form method="dialog"><small>Japan Guide · Article summary</small><button aria-label="Close article summary">×</button></form>
+<img src="/img/arashiyama.jpg" alt="" loading="lazy">
+<section>
+<h3 id="kyoto-title">Arashiyama and Sagano</h3>
+<h4>Getting there from Kyoto</h4>
+<p>Take the JR Sagano Line from Kyoto Station to Saga-Arashiyama. Allow about 15 minutes on the train and another 5 to 10 minutes on foot to reach the center.</p>
+<h4>A walk through Arashiyama</h4>
+<p>Start at Togetsukyo Bridge. The shops and restaurants nearby make it a convenient meeting point before visiting Tenryuji Temple and the bamboo groves.</p>
+<h4>A quieter route by bike</h4>
+<p>Rent bikes near the station and head north into Sagano. The route between small temples passes fields and homes at the foot of the mountains.</p>
+<a class="teal" href="https://www.japan-guide.com/e/e3912.html">Read the full article at Japan Guide ↗</a>
+</section>
+</dialog>
+
+<dialog id="chat-source" aria-label="Chat source">
+<form method="dialog"><strong></strong><button aria-label="Close source">×</button></form>
+<div></div>
+</dialog>
+<footer class="wrap"><a class="brand" href="/"><img src="/connected-s.svg" alt="" width="28" height="28">SendToNote</a><a href="#chat">Chat</a><a href="#mind-map">Mind map</a><a href="#groups">Groups</a><a href="#beta">Request beta access</a></footer>
+</body></html>
