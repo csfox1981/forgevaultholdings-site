@@ -197,10 +197,6 @@
       box-shadow: none;
     }
 
-    /* ---- Footer ------------------------------------------------------------
-       Lives outside the engine (plain document flow), so it appears once the
-       flight ends rather than floating over the pinned stage.
-       ---------------------------------------------------------------------- */
     /* ---- About dialog ------------------------------------------------------ */
     html:has(.fv-about[open]) { overflow: hidden; }
     .fv-about {
@@ -211,31 +207,54 @@
       overscroll-behavior: contain;
       font-family: var(--sw-font-body);
       color: #EAF2FF;
-      background: #0B1B3A;
-      border: 1px solid color-mix(in srgb, #2F8FBF 32%, transparent);
+      background: #081630;
+      border: 1px solid #334563;
       border-radius: 18px;
-      padding: 44px clamp(24px, 5vw, 52px) 36px;
-      max-width: 660px; width: calc(100% - 32px);
+      padding: 0; --gutter: clamp(20px, 4vw, 42px);
+      max-width: 910px; width: calc(100% - 32px);
       box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
       position: fixed; inset: 0; margin: auto;
     }
     .fv-about::backdrop { background: rgba(1, 8, 33, .82); backdrop-filter: blur(4px); }
-    .fv-about__eyebrow {
-      margin: 0 0 6px; color: #F08430; font-size: .76rem;
-      font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+    .fv-about__bar {
+      position: sticky; top: 0; z-index: 1;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px 8px var(--gutter); background: #081630;
+      border-bottom: 1px solid #263955;
+    }
+    .fv-about .fv-about__eyebrow {
+      display: flex; align-items: center; gap: 12px; color: var(--fv-bright);
+    }
+    .fv-about__eyebrow::before { content: ''; width: 30px; height: 1px; background: currentColor; }
+    .fv-about__story { display: grid; grid-template-columns: 46% 54%; }
+    .fv-about__note, .fv-about__company { padding: var(--gutter); }
+    .fv-about__note {
+      background: radial-gradient(ellipse at 0 100%, #f084301c, transparent 72%), #101f3a;
+      border-right: 1px solid #263955;
     }
     .fv-about__title {
-      font-family: var(--sw-font-display); margin: 0 0 22px;
-      font-size: clamp(1.5rem, 3.6vw, 2.1rem); line-height: 1.12; letter-spacing: -.01em;
+      font: 700 clamp(2rem, 4.2vw, 3.1rem)/1.04 var(--sw-font-display);
+      letter-spacing: -.05em; margin: 0 0 22px; text-wrap: balance;
     }
-    .fv-about p { margin: 0 0 16px; line-height: 1.62; color: #C3D2E8; font-size: .98rem; }
-    .fv-about strong { color: #EAF2FF; }
-    .fv-about__closing {
-      margin-top: 22px; padding-top: 18px;
-      border-top: 1px solid color-mix(in srgb, #2F8FBF 20%, transparent);
-      color: #EAF2FF !important;
+    .fv-about__title span { color: var(--fv-bright); }
+    .fv-about p { margin: 0; line-height: 1.58; color: #c9d8eb; font-size: 1rem; text-wrap: pretty; }
+    .fv-about__note p { color: #eaf2ff; font-size: 1.06rem; }
+    .fv-about__signature {
+      display: flex; align-items: center; gap: 12px; margin-top: 26px;
+      font: 700 1rem/1.35 var(--sw-font-display);
     }
-    .fv-about__actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .fv-about__signature small { display: block; color: #b7cae3; font: 400 .88rem/1.5 var(--sw-font-body); }
+    .fv-about__company h3 {
+      margin: 0 0 8px; font: 700 1.3rem/1.2 var(--sw-font-display); letter-spacing: -.03em;
+    }
+    .fv-about__company p + h3 { margin-top: 24px; }
+    .fv-about__actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    @media (max-width: 740px) {
+      .fv-about__story { grid-template-columns: 1fr; }
+      .fv-about__note { border: 0; border-bottom: 1px solid #263955; }
+      .fv-about__title { margin-bottom: 14px; }
+      .fv-about__signature { margin-top: 18px; }
+    }
     .fv-about__btn {
       font: inherit; font-weight: 600; font-size: .92rem; cursor: pointer;
       padding: 12px 22px; border-radius: 999px; text-decoration: none;
@@ -245,8 +264,7 @@
     .fv-about__btn--primary { background: #F08430; color: #010821; border-color: #F08430; }
     .fv-about__btn--primary:hover { background: #FCC048; border-color: #FCC048; }
     .fv-about__close {
-      position: absolute; top: 14px; right: 16px;
-      width: 36px; height: 36px; line-height: 1; font-size: 1.5rem; cursor: pointer;
+      width: 44px; height: 44px; line-height: 1; font-size: 1.5rem; cursor: pointer;
       background: transparent; border: 0; color: #8FA6C4; border-radius: 50%;
     }
     .fv-about__close:hover { color: #EAF2FF; background: rgba(255, 255, 255, .06); }
@@ -318,32 +336,40 @@
   <a class="skip" id="reading-mode" href="?motion=off">Read without motion</a>
   <main id="world"></main>
 
-  <!-- Mission / about. A dialog rather than another scene: adding a seventh leg would
-       mean re-rendering the chain from that point on, and this is text, not spectacle.
-       <dialog> gives focus trapping, Escape-to-close, and inertness for free. -->
+  <!-- Shared by Our mission, About us and the #about deep link. -->
   <dialog id="fv-about" class="fv-about" aria-labelledby="fv-about-title">
-    <button class="fv-about__close" data-fv-close aria-label="Close">&times;</button>
-    <p class="fv-about__eyebrow">About us</p>
-    <h2 id="fv-about-title" class="fv-about__title">We’re our own first users.</h2>
-
-    <p>Our mission is to make software that solves problems we know firsthand.
-      We start by using it ourselves, then open it up to people who share the same problem.</p>
-
-    <p>That’s how <strong>BioPrint</strong> started. We wanted to see our bloodwork,
-      medication schedules, sleep, and training side by side. With BioPrint,
-      we can trace what changed between lab visits.</p>
-
-    <p class="fv-about__closing">We own and operate the products we build.
-      We keep using them, and that shapes what we improve next.</p>
-
-    <div class="fv-about__actions">
-      <a class="fv-about__btn fv-about__btn--primary" href="mailto:admin@forgevaultholdings.com">Get in touch</a>
-      <button class="fv-about__btn" data-fv-close>Close</button>
+    <div class="fv-about__bar">
+      <span class="fv-about__eyebrow">Our mission</span>
+      <button type="button" class="fv-about__close" data-fv-close aria-label="Close" autofocus>&times;</button>
+    </div>
+    <div class="fv-about__story">
+      <section class="fv-about__note">
+        <h2 id="fv-about-title" class="fv-about__title">We’re our own <span>first users.</span></h2>
+        <p>I started Forge Vault Holdings to build software I’d use myself.
+          I look for tasks we keep doing by hand. If a tool makes our own
+          routines easier, we share it with others who face the same problem.</p>
+        <div class="fv-about__signature">
+          <img src="assets/icons/favicon.svg" width="40" height="40" alt="">
+          <div>Founder<small>Forge Vault Holdings</small></div>
+        </div>
+      </section>
+      <section class="fv-about__company">
+        <h3>How BioPrint started</h3>
+        <p>Our lab reports showed which numbers had changed. What had we done differently
+          between visits? We built BioPrint to see our bloodwork, medication schedules,
+          sleep, and training on one timeline.</p>
+        <h3>Why we stay involved</h3>
+        <p>We build products we intend to own and run for years. The team that launched
+          BioPrint still uses it, so the small frustrations we notice in daily use
+          shape what we improve next.</p>
+        <div class="fv-about__actions">
+          <a class="fv-about__btn fv-about__btn--primary" href="mailto:admin@forgevaultholdings.com">Get in touch</a>
+          <button class="fv-about__btn" type="button" data-fv-close>Close</button>
+        </div>
+      </section>
     </div>
   </dialog>
 
-  <!-- Sits after the scroll world; the visitor lands here once the flight ends.
-       id="portfolio" is the target of the top-right Portfolio button. -->
   <footer class="fv-footer" id="portfolio">
     <div class="fv-footer__inner">
       <section class="venture" aria-labelledby="venture-name">
@@ -593,9 +619,9 @@
 
       function open(e) {
         if (e) e.preventDefault();
-        dlg.scrollTop = 0;
         if (typeof dlg.showModal === 'function') dlg.showModal();
         else dlg.setAttribute('open', '');           // very old browsers: inline fallback
+        dlg.scrollTop = 0;
         history.replaceState(null, '', '#about');
       }
       function close() {
@@ -631,8 +657,13 @@
         if (location.hash === '#about') history.replaceState(null, '', location.pathname + location.search);
       });
 
-      // deep link: /#about opens it directly
-      if (location.hash === '#about') open();
+      // Handle both a fresh visit and a link opened from the current page.
+      function syncAbout() {
+        if (location.hash === '#about' && !dlg.open) open();
+        else if (location.hash !== '#about' && dlg.open) close();
+      }
+      window.addEventListener('hashchange', syncAbout);
+      syncAbout();
     })();
   </script>
 </body>
