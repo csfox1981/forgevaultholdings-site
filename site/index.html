@@ -118,7 +118,13 @@
        flight ends rather than floating over the pinned stage.
        ---------------------------------------------------------------------- */
     /* ---- About dialog ------------------------------------------------------ */
+    html:has(.fv-about[open]) { overflow: hidden; }
     .fv-about {
+      box-sizing: border-box;
+      max-height: calc(100vh - 32px);
+      max-height: calc(100dvh - 32px);
+      overflow: auto;
+      overscroll-behavior: contain;
       font-family: var(--sw-font-body);
       color: #EAF2FF;
       background: #0B1B3A;
@@ -127,7 +133,7 @@
       padding: 44px clamp(24px, 5vw, 52px) 36px;
       max-width: 660px; width: calc(100% - 32px);
       box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
-      position: relative;
+      position: fixed; inset: 0; margin: auto;
     }
     .fv-about::backdrop { background: rgba(1, 8, 33, .82); backdrop-filter: blur(4px); }
     .fv-about__eyebrow {
@@ -296,7 +302,7 @@
 
   <!-- Bump ?v= whenever scrub-engine.js changes. Without it, browsers and the
        Cloudflare edge keep serving the cached copy and the update never lands. -->
-  <script src="scrub-engine.js?v=7"></script>
+  <script src="scrub-engine.js?v=8"></script>
   <script>
     mountScrollWorld(document.getElementById('world'), {
       brand: { name: 'Forge Vault Holdings', href: '#top' },
@@ -360,7 +366,7 @@
           tags: ['In development'],
         },
         {
-          id: 'hall', label: 'The Portfolio',
+          id: 'hall', label: 'The Portfolio', onNavigate: toFooter,
           still: 'assets/hall.webp',
           clip:  'assets/vid/hall.mp4',
           accent: '#F08430',
@@ -381,59 +387,34 @@
       connectors: [],
     });
 
-    /* ---- "The Portfolio" nav item -> the footer ------------------------------
-       The engine wires every nav item to jumpTo(i), which scrolls to the MIDDLE of
-       that section's scroll segment. For the last section that lands you inside the
-       vault hall with the app cards still below the fold — the room, but nothing to
-       click. Repoint it at the footer, which is what "portfolio" actually means here.
-
-       Safe to replace the node: the engine re-queries nav.querySelectorAll('.sw-nav__item')
-       on every update to set .is-active, so it picks up the replacement by position
-       rather than holding a stale reference. */
-    (function () {
-      const nav = document.querySelector('.sw-nav');
-      const footer = document.getElementById('portfolio');
-      if (!nav || !footer) return;
-      const items = nav.querySelectorAll('.sw-nav__item');
-      const last = items[items.length - 1];
-      if (!last) return;
-
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      /* Eased scroll over a fixed duration. Native behavior:'smooth' is not usable
-         here: its duration is browser-controlled and, over ~11,700px, Chrome either
-         crawls or clamps unpredictably. A rAF animation lets the camera fly the whole
-         film on the way down and the footer rise at the end, at a pace that matches
-         the rest of the site. easeInOutCubic so it starts and lands gently. */
-      function glideTo(targetY, ms) {
-        if (reduce) { window.scrollTo({ top: targetY, behavior: 'auto' }); return; }
-        const startY = window.scrollY || window.pageYOffset;
-        const delta = targetY - startY;
-        if (Math.abs(delta) < 4) return;
-        const t0 = performance.now();
-        const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-        (function step(now) {
-          const t = Math.min(1, (now - t0) / ms);
-          window.scrollTo(0, startY + delta * ease(t));
-          if (t < 1) requestAnimationFrame(step);
-        })(t0);
+    // Desktop navigation and the compact header share the same footer destination.
+    // Scene dots still visit the hall so its own actions remain reachable.
+    const topCta = document.querySelector('.sw-topcta');
+    topCta.addEventListener('click', toFooter);
+    let glideFrame;
+    function cancelGlide() { cancelAnimationFrame(glideFrame); }
+    for (const event of ['wheel', 'touchstart', 'pointerdown', 'keydown', 'resize']) {
+      window.addEventListener(event, cancelGlide, { passive: true });
+    }
+    function toFooter(event) {
+      event.preventDefault();
+      cancelGlide();
+      const start = window.scrollY;
+      const target = document.documentElement.scrollHeight - window.innerHeight;
+      const delta = target - start;
+      if (Math.abs(delta) < 4 || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.scrollTo(0, target);
+        return;
       }
-
-      // cloning drops the engine's jumpTo listener; ours replaces it
-      const fresh = last.cloneNode(true);
-      last.replaceWith(fresh);
-      // scroll past the end of the track so the footer is fully in view, not just
-      // peeking at the bottom edge
-      const toFooter = () => glideTo(document.documentElement.scrollHeight - window.innerHeight, 2000);
-
-      fresh.addEventListener('click', toFooter);
-
-      // The mobile-only top-right button is an <a href="#portfolio"> — a native anchor
-      // jump, which lands instantly. Give it the same glide so both controls feel the
-      // same regardless of which one a given viewport shows.
-      const topCta = document.querySelector('.sw-topcta');
-      if (topCta) topCta.addEventListener('click', (e) => { e.preventDefault(); toFooter(); });
-    })();
+      const duration = Math.min(2000, 450 + Math.abs(delta) * 0.24);
+      const begin = performance.now();
+      function step(now) {
+        const t = Math.max(0, Math.min(1, (now - begin) / duration));
+        window.scrollTo(0, start + delta * t * t * (3 - 2 * t));
+        if (t < 1) glideFrame = requestAnimationFrame(step);
+      }
+      glideFrame = requestAnimationFrame(step);
+    }
 
     /* ---- About dialog wiring -------------------------------------------------
        The engine builds its CTA buttons as plain anchors, so the About buttons are
@@ -445,6 +426,7 @@
 
       function open(e) {
         if (e) e.preventDefault();
+        dlg.scrollTop = 0;
         if (typeof dlg.showModal === 'function') dlg.showModal();
         else dlg.setAttribute('open', '');           // very old browsers: inline fallback
         history.replaceState(null, '', '#about');
@@ -452,7 +434,7 @@
       function close() {
         if (typeof dlg.close === 'function') dlg.close();
         else dlg.removeAttribute('open');
-        if (location.hash === '#about') history.replaceState(null, '', location.pathname);
+        if (location.hash === '#about') history.replaceState(null, '', location.pathname + location.search);
       }
 
       document.addEventListener('click', (e) => {
@@ -479,7 +461,7 @@
         }
       });
       dlg.addEventListener('close', () => {
-        if (location.hash === '#about') history.replaceState(null, '', location.pathname);
+        if (location.hash === '#about') history.replaceState(null, '', location.pathname + location.search);
       });
 
       // deep link: /#about opens it directly
