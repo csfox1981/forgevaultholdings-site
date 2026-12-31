@@ -469,10 +469,10 @@
             <h3 id="sendtonote-card" tabindex="-1"><img src="assets/sendtonote.svg" alt="" width="56" height="56" />SendToNote</h3>
             <p>Save videos, articles, PDFs, and voice notes. Ask your library a question and jump to the moment or passage that answers it.</p>
             <div class="product__actions">
-              <a class="sw-btn sw-btn--primary" href="mailto:admin@forgevaultholdings.com?subject=SendToNote%20beta%20request">Request beta access</a>
+              <a class="sw-btn sw-btn--primary" href="https://sendtonote.com/#beta">Request beta access</a>
               <button class="product__more" type="button" id="note-toggle" aria-controls="note-panel" aria-expanded="false" hidden>Guided demo</button>
             </div>
-            <small>Request an invitation through your email app.</small>
+            <small>Invitations go out in small groups.</small>
           </article>
           <section id="note-panel" aria-label="SendToNote interactive demo" hidden>
             <div class="demo-heading" id="sendtonote-demo" tabindex="-1">
@@ -484,7 +484,7 @@
             <div id="note-app">Loading demo…</div>
             <div class="venture__outro">
               <button type="button" class="close-demo">Back to portfolio ↑</button>
-              <a class="sw-btn sw-btn--primary" href="mailto:admin@forgevaultholdings.com?subject=SendToNote%20beta%20request">Request beta by email</a>
+              <a class="sw-btn sw-btn--primary" href="https://sendtonote.com/#beta">Request beta access</a>
             </div>
           </section>
         </div>
@@ -581,6 +581,10 @@
     function setDestination(hash) {
       if (location.hash !== hash) history.pushState(null, '', hash);
     }
+    // Local registrations stay in the separate marketing preview's local D1.
+    const betaURL = ['localhost','127.0.0.1','[::1]'].includes(location.hostname)
+      ? 'http://127.0.0.1:8797/#beta' : 'https://sendtonote.com/#beta';
+    document.querySelectorAll('a[href="https://sendtonote.com/#beta"]').forEach(link => link.href = betaURL);
     const sceneLinks = ['#top', '#why-we-build', '#bioprint', '#sendtonote', '#hall'];
     const cinema = mountScrollWorld(document.getElementById('world'), {
       readingMode,
@@ -661,7 +665,7 @@
           body: 'We’d save a video or article, then spend ages looking for one detail. We built SendToNote to take us back to the exact moment or passage.',
           cta: {
             primary: { label: 'Try the demo', href: '#sendtonote-demo' },
-            secondary: { label: 'Request beta by email', href: 'mailto:admin@forgevaultholdings.com?subject=SendToNote%20beta%20request' },
+            secondary: { label: 'Request beta access', href: betaURL },
           },
         },
         {
@@ -735,7 +739,7 @@
         toggle.textContent = open ? 'Hide demo' : 'Guided demo';
       }
       if (hash === '#sendtonote-demo') {
-        import('./note-demo.js?v=10c3').then(module => module.mount()).catch(() => {
+        import('./note-demo.js?v=10e').then(module => module.mount(betaURL)).catch(() => {
           document.getElementById('note-app').textContent = 'Demo unavailable. Reload to retry.';
         });
       }

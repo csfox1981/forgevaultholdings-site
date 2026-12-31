@@ -62,7 +62,7 @@ function cover(i) {
   return `<svg class="sn-art" aria-hidden="true" viewBox="0 0 320 180"><defs><linearGradient id="glow${i.id}" x2="1" y2="1"><stop stop-color="#8deddd"/><stop offset="1" stop-color="${palette[i.id]}"/></linearGradient></defs><rect width="320" height="180" fill="url(#glow${i.id})"/>${art[i.id]||`<text x="160" y="104" text-anchor="middle" fill="white" font-size="44">${['Notes','ılıııılıı','◉','USB-C'][i.id-5]}</text>`}</svg>`;
 }
 
-export function mount(){
+export function mount(betaURL){
   const root=document.querySelector('#note-app');
   if(root.dataset.ready) return;
   const style=document.createElement('link');
@@ -108,7 +108,7 @@ export function mount(){
       : steps[step];
     guide.innerHTML=`<div class="tour__copy" aria-live="polite"><strong>${step?step+' / 5 · ':''}${title}</strong><p>${instruction}</p></div>
       <div class="tour__controls">${step?button('exit','Exit tour'):''}${step>1?button('back','Back'):''}
-      ${step===5?'<a href="mailto:admin@forgevaultholdings.com?subject=SendToNote%20beta%20request">Request beta access</a>':''}
+      ${step===5?`<a href="${betaURL}">Request beta access</a>`:''}
       ${next?button('next',next+' →','sn-primary'):''}</div>`;
   }
   const libraryItems=()=>saved?items:items.slice(1);

@@ -22,7 +22,11 @@ export default {
       const email = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : '';
       if (email.length > 254 || !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(email))
         return reply(400, 'Enter a valid email address.');
-      await env.BETA.prepare('INSERT INTO beta_requests (email) VALUES (?) ON CONFLICT(email) DO NOTHING').bind(email).run();
+      const example = body?.example ?? '';
+      if (typeof example !== 'string' || example.length > 180)
+        return reply(400, 'Use 180 characters or fewer for your answer.');
+      await env.BETA.prepare('INSERT INTO beta_requests (email, example) VALUES (?, ?) ON CONFLICT(email) DO NOTHING')
+        .bind(email, example.trim() || null).run();
       return ok();
     } catch {
       return reply(503, 'We couldn’t save your request. Please try again later.');

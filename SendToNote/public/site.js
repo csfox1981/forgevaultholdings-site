@@ -1,10 +1,16 @@
 const form = document.querySelector('#beta form');
 const button = form.querySelector('button');
 const statusBox = document.querySelector('#status');
+const confirmation = document.querySelector('#beta-confirmation');
+if (['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)) {
+  document.querySelector('#local-beta').hidden = false;
+}
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (button.disabled) return;
   button.disabled = true;
+  form.setAttribute('aria-busy','true');
+  statusBox.removeAttribute('data-error');
   statusBox.textContent = 'Saving your request…';
   try {
     const response = await fetch(form.action, {
@@ -17,11 +23,18 @@ form.addEventListener('submit', async event => {
     if (response.ok) {
       form.reset();
       form.hidden = true;
+      statusBox.textContent = '';
+      confirmation.hidden = false;
+      confirmation.querySelector('h3').focus();
+      return;
     }
+    statusBox.dataset.error = 'true';
     statusBox.textContent = result.message;
   } catch {
+    statusBox.dataset.error = 'true';
     statusBox.textContent = 'We couldn’t confirm your request. Please try again.';
   } finally {
+    form.removeAttribute('aria-busy');
     button.disabled = false;
   }
 });

@@ -16,7 +16,7 @@
 <header><nav class="wrap" aria-label="Primary">
 <a class="brand" href="/"><img src="/connected-s.svg" alt="" width="28" height="28">SendToNote</a>
 <a href="#how">How it works</a><a href="#chat">Chat</a><a href="#mind-map">Mind map</a><a href="#groups">Groups</a><a href="#privacy">Privacy</a>
-<a class="open" href="https://sendtonote.app/">Open app ↗</a>
+<a class="open" href="#beta">Private beta →</a>
 </nav></header>
 <main>
 <section class="wrap hero">
@@ -132,17 +132,38 @@
 <a href="https://www.japan-guide.com/e/e3912.html" data-summary="kyoto-summary" aria-haspopup="dialog"><small>Dad shared · Article · Japan Guide</small><h4>Arashiyama and Sagano</h4><p>From Togetsukyo Bridge, walk to the bamboo groves and Tenryuji Temple. For a quieter outing, rent bikes near the station and ride past fields and temples in Sagano.</p><span class="teal">Read summary</span></a></article>
 </div>
 </section>
-<section class="wrap split section" id="beta">
-<div><small>Private beta</small><h2>Bring your first<br><em>three saves.</em></h2><p>We’re inviting people in small groups. Leave your email to request a spot.</p></div>
-<div><form action="/api/beta" method="post">
-<label for="email">Email address</label>
-<input name="email" type="email" id="email" placeholder="you@example.com" required maxlength="254" autocomplete="email">
-<label hidden>Website<input name="website" autocomplete="off"></label>
-<button class="button">Request beta access <span>→</span></button>
-<p class="fine">We’ll only use your email for beta access. <a href="#privacy">Privacy details</a></p>
-</form><div role="status" id="status"></div></div>
+<section class="wrap split section" id="beta" aria-labelledby="beta-title" tabindex="-1">
+  <div>
+    <small class="beta-brand"><img src="/connected-s.svg" alt="" width="24" height="24">SendToNote · Private beta</small>
+    <h2 id="beta-title">Bring your first<br><em>three saves.</em></h2>
+    <p>Pick three videos, articles or PDFs you’ve been meaning to revisit. During the beta, try finding a detail you remember and tell us how it went.</p>
+    <p class="fine"><a href="#how">See how it works</a> · <a href="mailto:admin@forgevaultholdings.com?subject=SendToNote%20beta">Ask a question</a></p>
+  </div>
+  <div class="beta-panel">
+    <p class="fine" id="local-beta" hidden>Local preview · Use a fictional email. No invitation will be sent.</p>
+    <form action="/api/beta" method="post">
+      <h3>Request an invitation</h3>
+      <p>We invite people in small groups. If a spot opens for you, we’ll email an invitation. No account or password needed to request access.</p>
+      <label for="email">Email address</label>
+      <input name="email" type="email" id="email" placeholder="you@example.com" required maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false">
+      <label for="example">What did you last have to find again? <span>Optional</span></label>
+      <input name="example" id="example" maxlength="180" aria-describedby="example-help" placeholder="A battery test in a laptop review" autocomplete="off">
+      <p class="fine" id="example-help">A short description is enough. Leave out links and private details.</p>
+      <label hidden>Website<input name="website" autocomplete="off"></label>
+      <button class="button">Request beta access <span aria-hidden="true">→</span></button>
+      <p class="fine">For beta invitations only. No marketing emails. <a href="#privacy">Privacy details</a></p>
+    </form>
+    <div role="status" id="status"></div>
+    <div id="beta-confirmation" hidden>
+      <h3 tabindex="-1">Request received</h3>
+      <p>We’ll email you if a spot opens up. You don’t need to apply again or look for a confirmation email.</p>
+      <a href="#chat" class="button">Try the sample chat →</a>
+      <a href="#mind-map" class="teal">Explore the mind map</a>
+    </div>
+    <noscript>Enable JavaScript to request access or <a class="teal" href="mailto:admin@forgevaultholdings.com">contact Forge Vault</a>.</noscript>
+  </div>
 </section>
-<section class="wrap" id="privacy"><h3>Privacy</h3><p>SendToNote saves are private until you share them. Cloud AI is optional and starts off. You can export your library as Markdown.</p><p>This site stores your beta email and request date in Cloudflare D1 to manage invitations. The form uses your IP address for rate limiting. We don’t add you to a marketing list. The thumbnails load here. Selecting a video loads YouTube’s embedded player.</p></section>
+<section class="wrap" id="privacy"><h3>Privacy</h3><p>SendToNote saves are private until you share them. Cloud AI is optional and starts off. You can export your library as Markdown.</p><p>This site stores your email, request date, invitation status and optional answer in Cloudflare D1 to manage beta invitations. To withdraw your request, <a class="teal" href="mailto:admin@forgevaultholdings.com?subject=Withdraw%20SendToNote%20request">contact Forge Vault</a>. The form uses your IP address for rate limiting. We don’t add you to a marketing list. The thumbnails load here. Selecting a video loads YouTube’s embedded player.</p></section>
 </main>
 <dialog class="article-reader" id="garage-summary" aria-labelledby="garage-title">
 <form method="dialog"><small>This Old House · Article summary</small><button aria-label="Close article summary">×</button></form>

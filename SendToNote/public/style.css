@@ -269,3 +269,22 @@ h1{font-size:clamp(54px,14vw,82px)}
   .chat-switch button{min-height:44px}
   #chat-covers{flex-shrink:0}
 }
+
+/* Beta requests */
+#beta {scroll-margin-top:12px}
+#beta .beta-brand {display:flex;align-items:center;gap:10px}
+#beta .beta-panel {background:var(--paper);border:1px solid #405552;border-radius:20px;padding:clamp(18px,3vw,34px);box-shadow:0 20px 55px #0002;min-width:0}
+#beta h3 {font-size:clamp(26px,3vw,34px)}
+#beta form>p:not(.fine) {font-size:15px;margin:12px 0 22px}
+#beta label:not([hidden]) {display:block;font-size:15px;font-weight:600}
+#beta label span {color:var(--muted);font-weight:400;font-size:13px}
+#beta input {background:var(--bg);margin:6px 0 16px}
+#beta :focus-visible {outline:2px solid var(--sea);outline-offset:3px}
+#beta #example {margin-bottom:0}
+#beta .button {margin:18px 0 10px}
+#beta #local-beta {color:var(--sea);margin:0 0 16px}
+#beta #status:empty {display:none}
+#beta #status[data-error] {color:#ffc7a2}
+#beta-confirmation {padding:18px 0;text-align:center}
+#beta-confirmation h3 {color:var(--sea)}
+@media(max-width:740px){#beta {gap:22px;padding-block:32px}#beta h2 {font-size:2.6rem}#beta h2 br {display:none}#beta em:before {content:" "}}
