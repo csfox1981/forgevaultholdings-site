@@ -82,8 +82,11 @@ h1{font-size:clamp(54px,14vw,82px)}
 .steps{gap:24px}
 
 .section{padding:48px 0}
-footer .brand{width:100%}
+.footer-owner{width:100%}
 }
+.footer-owner{margin-right:auto}
+.footer-owner p{margin:6px 0 0;font-size:13px;font-weight:400}
+.footer-owner p a{color:var(--sea)}
 @media(max-width:450px){nav a[href="#mind-map"]{order:1;width:100%;text-align:center}}
 @media(max-width:375px){.wrap{width:91%}.brand{font-size:20px}.open{padding:7px}.button{padding:10px 14px}.ask,.answer{margin:10px 0}}
 #mind-map{border-bottom:1px solid var(--line)}
