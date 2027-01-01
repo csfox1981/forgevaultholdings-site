@@ -4,6 +4,8 @@ compatibility_date = "2026-05-01"
 workers_dev = false
 preview_urls = false
 routes = [
+  { pattern = "send2note.com", custom_domain = true },
+  { pattern = "www.send2note.com", custom_domain = true },
   { pattern = "sendtonote.com", custom_domain = true },
   { pattern = "www.sendtonote.com", custom_domain = true },
 ]

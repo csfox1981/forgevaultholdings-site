@@ -5,8 +5,8 @@ const reply = (status, message) => Response.json({message}, {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.hostname === 'www.sendtonote.com' && url.pathname === '/') {
-      return Response.redirect('https://sendtonote.com/' + url.search, 308);
+    if (url.pathname === '/' && ['www.send2note.com', 'sendtonote.com', 'www.sendtonote.com'].includes(url.hostname)) {
+      return Response.redirect('https://send2note.com/' + url.search, 308);
     }
     if (url.pathname !== '/api/beta') return env.ASSETS.fetch(request);
     if (request.method !== 'POST') return reply(405, 'POST required.');

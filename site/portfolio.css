@@ -107,8 +107,8 @@
 .product__more { display:inline-block; cursor:pointer; color:var(--tone); font:600 .94rem var(--sw-font-display); padding:13px 0; text-decoration:none; }
 .product__more:hover { text-decoration:underline; }
 .product small { color:#b2c8df; font-size:.81rem; line-height:1.5; margin-top:12px; }
-.sw-copy:has(a[href="#sendtonote-demo"]) .sw-btn--primary { background:#79d8c7; }
-.sw-copy:has(a[href="#sendtonote-demo"]) .sw-btn--primary:hover { background:#abf6e8; }
+.sw-copy:has(a[href="#send2note-demo"]) .sw-btn--primary { background:#79d8c7; }
+.sw-copy:has(a[href="#send2note-demo"]) .sw-btn--primary:hover { background:#abf6e8; }
 @media(max-width:860px) {
   .venture__intro { grid-template-columns:100%; gap:14px; }
   .product h3 { font-size:clamp(1.85rem,8vw,2.6rem); margin-top:16px; }

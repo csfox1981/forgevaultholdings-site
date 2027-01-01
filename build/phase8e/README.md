@@ -1,6 +1,6 @@
 # Search, sharing and audience metrics
 
-The sitemap lists the homepage and /privacy. Homepage fragment destinations share the homepage social preview. Test #top, #why-we-build, #bioprint, #sendtonote, #workshop (legacy SendToNote link), #hall, #portfolio, #sendtonote-card, #interactive-demo, #sendtonote-demo, #contact and #about in both normal and ?motion=off mode. Explicit navigation updates the address. Scrolling alone leaves the current link unchanged. Each demo copy button deliberately omits query parameters and retains the current host so local testing stays local.
+The sitemap lists the homepage and /privacy. Homepage fragment destinations share the homepage social preview. Test #top, #why-we-build, #bioprint, #send2note, #workshop (legacy link), #sendtonote, #sendtonote-card, #sendtonote-demo, #hall, #portfolio, #send2note-card, #interactive-demo, #send2note-demo, #contact and #about in both normal and ?motion=off mode. Explicit navigation updates the address. Scrolling alone leaves the current link unchanged. Each demo copy button deliberately omits query parameters and retains the current host so local testing stays local.
 
 Run `node build/phase8e/check.mjs` for metadata and endpoint checks. On localhost, filter the browser console for `[preview metric]`. No metrics are sent from preview pages. DNT and Global Privacy Control suppress collection.
 

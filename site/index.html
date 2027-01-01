@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Forge Vault Holdings | Founder-led software company</title>
-  <meta name="description" content="Forge Vault Holdings builds and operates software for problems we know firsthand. Explore BioPrint for health tracking and SendToNote for finding details in saved videos and articles." />
+  <meta name="description" content="Forge Vault Holdings builds and operates software for problems we know firsthand. Explore BioPrint for health tracking and Send2Note for researching saved sources and keeping answers with their citations." />
 
   <meta property="og:site_name" content="Forge Vault Holdings" />
   <meta property="og:title" content="Forge Vault Holdings | Founder-led software company" />
-  <meta property="og:description" content="Forge Vault Holdings builds and operates software for problems we know firsthand. Explore BioPrint for health tracking and SendToNote for finding details in saved videos and articles." />
+  <meta property="og:description" content="Forge Vault Holdings builds and operates software for problems we know firsthand. Explore BioPrint for health tracking and Send2Note for researching saved sources and keeping answers with their citations." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://forgevaultholdings.com/" />
   <!-- Must be an absolute URL and must actually exist — most scrapers do not follow
@@ -20,7 +20,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Forge Vault Holdings | Founder-led software company" />
-  <meta name="twitter:description" content="Forge Vault Holdings builds and operates software for problems we know firsthand. Explore BioPrint for health tracking and SendToNote for finding details in saved videos and articles." />
+  <meta name="twitter:description" content="Forge Vault Holdings builds and operates software for problems we know firsthand. Explore BioPrint for health tracking and Send2Note for researching saved sources and keeping answers with their citations." />
   <meta name="twitter:image" content="https://forgevaultholdings.com/assets/og-v2.jpg" />
   <meta name="twitter:image:alt" content="A glowing anvil under a forge hammer in a dark industrial vault." />
   <script type="application/ld+json">
@@ -110,7 +110,7 @@
     }
     .sw-nav__item { color:#BECFE4; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; white-space:nowrap; gap:7px; }
     .sw-nav__badge { font:600 .66rem var(--sw-font-body); background:#173a3b; color:#93ecda; border-radius:20px; padding:3px 7px; }
-    .sw-nav__item[href="#sendtonote"].is-active { background:#79d8c7; color:#010821; }
+    .sw-nav__item[href="#send2note"].is-active { background:#79d8c7; color:#010821; }
     @media (min-width:861px) and (max-width:1040px) {
       .sw-nav__item { padding-inline:8px; }
       .sw-topbar { padding-inline:2.5vw; }
@@ -359,7 +359,7 @@
       .sw-hint { display: none; }
     }
   </style>
-  <link rel="stylesheet" href="portfolio.css?v=10d" />
+  <link rel="stylesheet" href="portfolio.css?v=11" />
 </head>
 <body>
   <div id="top"></div>
@@ -464,19 +464,19 @@
               <a class="venture__link sw-btn sw-btn--primary" href="https://bioprint.app" target="_blank" rel="noopener noreferrer">Explore BioPrint</a>
             </div>
           </section>
-          <article class="product product--note" aria-labelledby="sendtonote-card">
+          <article class="product product--note" aria-labelledby="send2note-card">
             <p class="venture__label">Personal knowledge <span class="venture__status">Private beta</span></p>
-            <h3 id="sendtonote-card" tabindex="-1"><img src="assets/sendtonote.svg" alt="" width="56" height="56" />SendToNote</h3>
-            <p>Save videos, articles, PDFs, and voice notes. Ask your library a question and jump to the moment or passage that answers it.</p>
+            <h3 id="send2note-card" tabindex="-1"><img src="assets/send2note.svg" alt="" width="56" height="56" />Send2Note</h3>
+            <p>Ask across saved videos, articles, PDFs and recordings. Check the source, then turn your findings into a document.</p>
             <div class="product__actions">
-              <a class="sw-btn sw-btn--primary" href="https://sendtonote.com/#beta">Request beta access</a>
+              <a class="sw-btn sw-btn--primary" href="https://send2note.com/#beta">Request beta access</a>
               <button class="product__more" type="button" id="note-toggle" aria-controls="note-panel" aria-expanded="false" hidden>Guided demo</button>
             </div>
             <small>Invitations go out in small groups.</small>
           </article>
-          <section id="note-panel" aria-label="SendToNote interactive demo" hidden>
-            <div class="demo-heading" id="sendtonote-demo" tabindex="-1">
-              <strong>SendToNote demo</strong><span>Fictional data</span>
+          <section id="note-panel" aria-label="Send2Note interactive demo" hidden>
+            <div class="demo-heading" id="send2note-demo" tabindex="-1">
+              <strong>Send2Note demo</strong><span>Fictional data</span>
               <button type="button" class="copy-demo" aria-live="polite">Copy demo link</button>
               <button type="button" id="note-reset">Reset demo</button>
               <button type="button" class="close-demo">Close ×</button>
@@ -484,7 +484,7 @@
             <div id="note-app">Loading demo…</div>
             <div class="venture__outro">
               <button type="button" class="close-demo">Back to portfolio ↑</button>
-              <a class="sw-btn sw-btn--primary" href="https://sendtonote.com/#beta">Request beta access</a>
+              <a class="sw-btn sw-btn--primary" href="https://send2note.com/#beta">Request beta access</a>
             </div>
           </section>
         </div>
@@ -583,9 +583,9 @@
     }
     // Local registrations stay in the separate marketing preview's local D1.
     const betaURL = ['localhost','127.0.0.1','[::1]'].includes(location.hostname)
-      ? 'http://127.0.0.1:8797/#beta' : 'https://sendtonote.com/#beta';
-    document.querySelectorAll('a[href="https://sendtonote.com/#beta"]').forEach(link => link.href = betaURL);
-    const sceneLinks = ['#top', '#why-we-build', '#bioprint', '#sendtonote', '#hall'];
+      ? 'http://127.0.0.1:8797/#beta' : 'https://send2note.com/#beta';
+    document.querySelectorAll('a[href="https://send2note.com/#beta"]').forEach(link => link.href = betaURL);
+    const sceneLinks = ['#top', '#why-we-build', '#bioprint', '#send2note', '#hall'];
     const cinema = mountScrollWorld(document.getElementById('world'), {
       readingMode,
       navLinks: [...sceneLinks.slice(0, -1), '#portfolio'],
@@ -652,7 +652,7 @@
           },
         },
         {
-          id: 'workshop', label: 'SendToNote', badge: 'Private beta',
+          id: 'workshop', label: 'Send2Note', badge: 'Private beta',
           still: 'assets/workshop.webp',
           readingStill: 'assets/reading/workshop.jpg',
           clip:  'assets/vid/workshop.mp4?v=63e393c5b1712a60',
@@ -660,11 +660,11 @@
           clipPortrait: 'assets/vid/portrait/workshop.mp4?v=1ec7ed7997486a62',
           accent: '#79D8C7',
           copyHold: 0.14,
-          eyebrow: 'SendToNote · Private beta',
+          eyebrow: 'Send2Note · Private beta',
           title: 'Where did I see that?',
-          body: 'We’d save a video or article, then spend ages looking for one detail. We built SendToNote to take us back to the exact moment or passage.',
+          body: 'We kept replaying videos to find one detail. With Send2Note, we can ask our library, jump to the right moment and keep the answer with its source.',
           cta: {
-            primary: { label: 'Try the demo', href: '#sendtonote-demo' },
+            primary: { label: 'Try the demo', href: '#send2note-demo' },
             secondary: { label: 'Request beta access', href: betaURL },
           },
         },
@@ -679,7 +679,7 @@
           scroll: 1.7, linger: 0.5,
           eyebrow: 'Our portfolio',
           title: 'Built from real needs.',
-          body: 'We wanted to understand our health and find the ideas we’d saved. Those everyday needs became BioPrint and SendToNote.',
+          body: 'We wanted to understand our health and find the ideas we’d saved. Those everyday needs became BioPrint and Send2Note.',
           cta: {
             primary:   { label: 'Explore both products', href: '#portfolio' },
             secondary: { label: 'About us',         href: '#about' },
@@ -724,10 +724,10 @@
     // Scene dots still visit the hall so its own actions remain reachable.
     const portfolio = document.getElementById('portfolio');
     const portfolioTitle = document.getElementById('portfolio-title');
-    const noteTitle = document.getElementById('sendtonote-card');
+    const noteTitle = document.getElementById('send2note-card');
     const demos = [
       ['#interactive-demo', 'bio-panel', 'demo-toggle'],
-      ['#sendtonote-demo', 'note-panel', 'note-toggle']
+      ['#send2note-demo', 'note-panel', 'note-toggle']
     ].map(([hash, panel, toggle]) => ({
       hash, panel: document.getElementById(panel), toggle: document.getElementById(toggle)
     }));
@@ -738,8 +738,8 @@
         toggle.setAttribute('aria-expanded', String(open));
         toggle.textContent = open ? 'Hide demo' : 'Guided demo';
       }
-      if (hash === '#sendtonote-demo') {
-        import('./note-demo.js?v=10e').then(module => module.mount(betaURL)).catch(() => {
+      if (hash === '#send2note-demo') {
+        import('./note-demo.js?v=11').then(module => module.mount(betaURL)).catch(() => {
           document.getElementById('note-app').textContent = 'Demo unavailable. Reload to retry.';
         });
       }
@@ -747,8 +747,8 @@
     for (const {hash, panel, toggle} of demos) {
       toggle.hidden = false;
       function closeDemo() {
-        const target = hash === '#sendtonote-demo' && matchMedia('(max-width:860px)').matches
-          ? '#sendtonote-card' : '#portfolio';
+        const target = hash === '#send2note-demo' && matchMedia('(max-width:860px)').matches
+          ? '#send2note-card' : '#portfolio';
         setDestination(target);
         showShowcase(target, true, false);
         toggle.focus({ preventScroll: true });
@@ -781,7 +781,7 @@
     window.addEventListener('scroll', updatePortfolioHeader, { passive: true });
     window.addEventListener('resize', updatePortfolioHeader);
     updatePortfolioHeader();
-    const showcaseLinks = ['#portfolio', '#sendtonote-card', ...demos.map(d => d.hash)];
+    const showcaseLinks = ['#portfolio', '#send2note-card', ...demos.map(d => d.hash)];
     document.querySelectorAll('a[href^="#"]').forEach(link => {
       if (!mainNav.contains(link) && showcaseLinks.includes(link.hash)) link.addEventListener('click', toFooter);
     });
@@ -802,7 +802,7 @@
       expandDemo(hash);
       const start = window.scrollY;
       const focusTarget = demos.some(d => d.hash === hash) ? document.querySelector(hash)
-        : hash === '#sendtonote-card' ? noteTitle : portfolioTitle;
+        : hash === '#send2note-card' ? noteTitle : portfolioTitle;
       const destination = focusTarget === noteTitle ? noteTitle.parentElement : focusTarget;
       const offset = focusTarget === portfolioTitle ? portfolio.getBoundingClientRect().top
         : destination.getBoundingClientRect().top - document.querySelector('.sw-topbar').offsetHeight - 8;
@@ -829,9 +829,10 @@
     // Direct visits and browser history use the same positions as the navigation.
     function restoreDestination() {
       cancelGlide();
-      const hash = location.hash;
+      const hash = location.hash.replace(/^#sendtonote(?=$|-card$|-demo$)/, '#send2note');
+      if (hash !== location.hash) history.replaceState(history.state, '', hash);
       if (!demos.some(d => d.hash === hash)) expandDemo(null);
-      const index = sceneLinks.indexOf(hash === '#workshop' ? '#sendtonote' : hash);
+      const index = sceneLinks.indexOf(hash === '#workshop' ? '#send2note' : hash);
       if (index >= 0 || !hash) {
         cinema.jumpTo(Math.max(0, index), true);
       } else if (showcaseLinks.includes(hash)) showShowcase(hash, true, false);

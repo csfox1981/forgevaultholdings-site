@@ -3,25 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SendToNote — Find the moment you saved it for</title>
-<meta name="description" content="Save videos, articles, PDFs and voice notes. Ask your library a question, jump to the source and share a link with its summary in Groups.">
-<link rel="canonical" href="https://sendtonote.com/">
+<title>Send2Note — Find the answer and keep the source</title>
+<meta name="description" content="Ask questions across saved videos, articles, PDFs and recordings. Jump to the source, save findings and build a document in Send2Note.">
+<link rel="canonical" href="https://send2note.com/">
+<meta property="og:title" content="Send2Note — Where did I see that?">
+<meta property="og:description" content="Ask your saved sources a question. Go straight to the moment or passage and keep it with the answer.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Send2Note">
+<meta property="og:url" content="https://send2note.com/">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="/connected-s.svg" type="image/svg+xml" sizes="any">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=11">
 <script defer src="/map.js"></script>
 <script defer src="/site.js"></script>
-<script defer src="/chat.js"></script>
+<script defer src="/chat.js?v=11"></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Primary">
-<a class="brand" href="/"><img src="/connected-s.svg" alt="" width="28" height="28">SendToNote</a>
-<a href="#how">How it works</a><a href="#chat">Chat</a><a href="#mind-map">Mind map</a><a href="#groups">Groups</a><a href="#privacy">Privacy</a>
+<a class="brand" href="/"><img src="/connected-s.svg" alt="" width="28" height="28">Send2Note</a>
+<a href="#how">How it works</a><a href="#chat">Research</a><a href="#mind-map">Mind map</a><a href="#groups">Groups</a><a href="#privacy">Privacy</a>
 <a class="open" href="#beta">Private beta →</a>
 </nav></header>
 <main>
 <section class="wrap hero">
 <div><h1>Where did I<br><em>see that?</em></h1>
-<p class="pitch">Save articles, PDFs, videos and voice notes. Ask a question later and go straight to the passage or moment you need.</p>
+<p class="pitch">Ask about your saved videos, articles, PDFs and recordings. Jump to the exact moment or passage, then save the answer with its source.</p>
 <div class="actions"><a class="button" href="#beta">Request beta access <span>→</span></a><a href="#how">How it works ↓</a></div>
 </div>
 <div class="demo">
@@ -69,13 +75,13 @@
 </div></div></section>
 <section id="chat" class="wrap section" aria-labelledby="chat-head">
 <div class="chat-intro">
-<small>Interactive chat demo</small>
-<h2 id="chat-head">Ask one item.<br><em>Ask your library.</em></h2>
-<p>Choose a PDF, video or article to ask about one save. Switch to your entire library to connect ideas across all three.</p>
-<p class="fine">Try the sample questions. This demo uses prepared answers from the three saves above.</p>
+<small>Interactive Research demo</small>
+<h2 id="chat-head">Ask your library.<br><em>Keep the sources.</em></h2>
+<p>Ask about one source or compare several. Save a useful reply as a finding, complete with its citations. In Send2Note, you can turn those findings into a document.</p>
+<p class="fine">Try a sample question, then choose Save finding. This demo uses prepared answers and clears your findings on reload.</p>
 </div>
 <div class="panel chat-box">
-<div class="chat-switch" role="group" aria-label="Chat scope">
+<div class="chat-switch" role="group" aria-label="Research scope">
 <button aria-pressed="true" data-scope="pdf">PDF</button>
 <button aria-pressed="false" data-scope="video">Video</button>
 <button aria-pressed="false" data-scope="article">Article</button>
@@ -83,6 +89,10 @@
 </div>
 <div class="chat-context"><span id="chat-covers"></span><strong id="chat-context"></strong><button id="chat-reset">Restart</button></div>
 <div id="chat-thread" role="log" aria-label="Sample conversation" tabindex="0"></div>
+<details id="findings" hidden>
+<summary>Findings (<span id="finding-count">0</span>)</summary>
+<div id="finding-list"></div>
+</details>
 <div class="chat-options"><small id="chat-prompt">Ask a follow-up</small><div id="chat-questions"></div></div>
 </div>
 </section>
@@ -134,10 +144,10 @@
 </section>
 <section class="wrap split section" id="beta" aria-labelledby="beta-title" tabindex="-1">
   <div>
-    <small class="beta-brand"><img src="/connected-s.svg" alt="" width="24" height="24">SendToNote · Private beta</small>
-    <h2 id="beta-title">Bring your first<br><em>three saves.</em></h2>
-    <p>Pick three videos, articles or PDFs you’ve been meaning to revisit. During the beta, try finding a detail you remember and tell us how it went.</p>
-    <p class="fine"><a href="#how">See how it works</a> · <a href="mailto:admin@forgevaultholdings.com?subject=SendToNote%20beta">Ask a question</a></p>
+    <small class="beta-brand"><img src="/connected-s.svg" alt="" width="24" height="24">Send2Note · Private beta</small>
+    <h2 id="beta-title">Try it with<br><em>three saves.</em></h2>
+    <p>Bring three sources on a topic you care about. Ask one question and check where the answer came from.</p>
+    <p class="fine"><a href="#how">See how it works</a> · <a href="mailto:admin@forgevaultholdings.com?subject=Send2Note%20beta">Ask a question</a></p>
   </div>
   <div class="beta-panel">
     <p class="fine" id="local-beta" hidden>Local preview · Use a fictional email. No invitation will be sent.</p>
@@ -157,13 +167,13 @@
     <div id="beta-confirmation" hidden>
       <h3 tabindex="-1">Request received</h3>
       <p>We’ll email you if a spot opens up. You don’t need to apply again or look for a confirmation email.</p>
-      <a href="#chat" class="button">Try the sample chat →</a>
+      <a href="#chat" class="button">Try the Research demo →</a>
       <a href="#mind-map" class="teal">Explore the mind map</a>
     </div>
     <noscript>Enable JavaScript to request access or <a class="teal" href="mailto:admin@forgevaultholdings.com">contact Forge Vault</a>.</noscript>
   </div>
 </section>
-<section class="wrap" id="privacy"><h3>Privacy</h3><p>SendToNote saves are private until you share them. Cloud AI is optional and starts off. You can export your library as Markdown.</p><p>This site stores your email, request date, invitation status and optional answer in Cloudflare D1 to manage beta invitations. To withdraw your request, <a class="teal" href="mailto:admin@forgevaultholdings.com?subject=Withdraw%20SendToNote%20request">contact Forge Vault</a>. The form uses your IP address for rate limiting. We don’t add you to a marketing list. The thumbnails load here. Selecting a video loads YouTube’s embedded player.</p></section>
+<section class="wrap" id="privacy"><h3>Privacy</h3><p>Your saves are private until you share them. We process items on computers we operate. Cloud AI is off by default. If you enable it, items may go to a third-party provider. You can export your library as Markdown.</p><p>This site stores your email, request date, invitation status and optional answer in Cloudflare D1 to manage beta invitations. To withdraw your request, <a class="teal" href="mailto:admin@forgevaultholdings.com?subject=Withdraw%20Send2Note%20request">contact Forge Vault</a>. The form uses your IP address for rate limiting. We don’t add you to a marketing list. The thumbnails load here. Selecting a video loads YouTube’s embedded player.</p></section>
 </main>
 <dialog class="article-reader" id="garage-summary" aria-labelledby="garage-title">
 <form method="dialog"><small>This Old House · Article summary</small><button aria-label="Close article summary">×</button></form>
@@ -194,15 +204,15 @@
 </section>
 </dialog>
 
-<dialog id="chat-source" aria-label="Chat source">
+<dialog id="chat-source" aria-label="Research source">
 <form method="dialog"><strong></strong><button aria-label="Close source">×</button></form>
 <div></div>
 </dialog>
 <footer class="wrap">
 <div class="footer-owner">
-<a class="brand" href="/"><img src="/connected-s.svg" alt="" width="28" height="28">SendToNote</a>
+<a class="brand" href="/"><img src="/connected-s.svg" alt="" width="28" height="28">Send2Note</a>
 <p>Owned by <a href="https://www.forgevaultholdings.com/">Forge Vault Holdings LLC</a></p>
 </div>
-<a href="#chat">Chat</a><a href="#mind-map">Mind map</a><a href="#groups">Groups</a><a href="#beta">Request beta access</a>
+<a href="#chat">Research</a><a href="#mind-map">Mind map</a><a href="#groups">Groups</a><a href="#beta">Request beta access</a>
 </footer>
 </body></html>

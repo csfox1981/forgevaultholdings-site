@@ -1,8 +1,8 @@
-# Stash → SendToNote migration audit
+# Stash → Send2Note migration audit
 
-**Decision requested** — Approve a staged rebrand of the existing product at [sendtonote.app](https://sendtonote.app/), keeping the current application and data stores in place wherever possible. Keep invitations restricted until the checks below pass.
+**Decision requested** — Approve a staged rebrand of the existing product at [send2note.app](https://send2note.app/), keeping the current application and data stores in place wherever possible. Keep invitations restricted until the checks below pass.
 
-**Status** — Planning only. The eight public hostnames serve a temporary holding page. The existing app is still at [stash.foxhq.us](https://stash.foxhq.us/). The marketing site and guided Chat demo are local previews. This document records the earlier read-only review and proposes work for the migration team. Checkboxes indicate work still to do.
+**Status** — Registration is live at sendtonote.com. The Send2Note rebrand is in development. At review, send2note.com and both app domains still served the holding page. The signed-in app at [stash.foxhq.us](https://stash.foxhq.us/) still uses Stash branding.
 
 ## What we know
 
@@ -10,7 +10,7 @@
 |---|---|---|
 | Signed-in browser | The reviewed account displayed 51 personal items and 3 items in Groups. | These are a spot check for one account. Capture fresh counts across accounts at cutover. |
 | Sign-in and Groups | Google sign-in, approved accounts, admin invitations, direct sharing and group membership are in use. | Preserve identity, access rules and invitation history. |
-| Chat screens | Video chat offers transcript timestamps. PDF chat links to the document. Library chat has type and tag filters, saved conversations and new chat. | Verify both scopes and their source links. No live prompt was sent during the review. |
+| Research | Conversations, Findings and Documents now sit under Research. Save finding keeps a reply with its sources. Documents can start with a reply or one or more findings. | Check existing conversation links and source access during the rename. |
 | Capture tools | The bookmarklet sends a URL to `https://stash.foxhq.us/?save=…`. The iPhone shortcut posts audio to `https://stash.foxhq.us/api/audio/shortcut` using a personal token. | Installed copies will continue calling the old host. |
 | Settings and [privacy page](https://stash.foxhq.us/privacy) | The app describes local processing and optional Gemini fallback. The policy mentions `stash_sess`, iOS, Android and a Chrome extension. | Confirm actual processing paths and which clients ship. A policy reference alone does not establish availability. |
 | [Account deletion](https://stash.foxhq.us/account-deletion) and privacy pages | Old branding and placeholder company/contact information remain. | Correct both pages before inviting external users. |
@@ -29,17 +29,17 @@
 
 | Host | Destination after release |
 |---|---|
-| sendtonote.com | Marketing website |
-| www.sendtonote.com | Redirect to sendtonote.com |
-| sendtonote.app | Authenticated web app and application APIs |
-| www.sendtonote.app | Redirect browser visits to sendtonote.app |
-| send2note.com and www.send2note.com | Redirect to sendtonote.com |
-| send2note.app and www.send2note.app | Redirect browser visits to sendtonote.app |
+| send2note.com | Marketing website |
+| www.send2note.com | Redirect to send2note.com |
+| send2note.app | Authenticated web app and application APIs |
+| www.send2note.app | Redirect browser visits to send2note.app |
+| sendtonote.com and www.sendtonote.com | Redirect to send2note.com |
+| sendtonote.app and www.sendtonote.app | Redirect browser visits to send2note.app |
 | stash.foxhq.us | Retain compatible endpoints and old links through the transition |
 
 - [ ] Inventory DNS, Worker bindings, origin, database, media storage, search indexes, queues, scheduled jobs, email, logs, backups and local processing connections. Identify any absolute URLs stored in data.
 - [ ] Rehearse on a restricted staging hostname using isolated accounts and representative test files. Prevent staging from processing production jobs or sending real invitations.
-- [ ] Review `holding/wrangler.toml` before any release. It currently claims all eight hosts. Plan each reassignment and remove transferred hosts from future holding deployments so a redeploy cannot reclaim them.
+- [ ] Verify the four .com hosts are on the marketing Worker after cutover. The local holding configuration now covers only the four .app hosts.
 - [ ] Keep marketing, the application and the unrelated parent company site in separate deployment targets. Verify host-specific TLS, allowed origins, redirects, asset paths and cache behavior.
 - [ ] Preserve approved path, query and fragment formats for library items, invitations, public links, `#item/<id>`, `#chat`, `#chat/<id>`, `#map/<id>` and Insights. Test signed-out users returning to the right destination.
 - [ ] Handle old API uploads on a compatible endpoint. Avoid blanket redirects of authenticated POSTs, tokens or login callbacks. Test legacy shortcuts before retiring old routes.

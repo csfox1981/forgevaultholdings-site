@@ -182,7 +182,7 @@
 #chat-thread p{font-size:16px;line-height:1.5;color:var(--ink);margin:6px 0}
 #chat-thread .chat-user{width:fit-content;max-width:90%;margin:0 0 20px auto;background:#224540;padding:10px 15px;border-radius:15px 15px 3px 15px}
 #chat-thread .chat-reply+.chat-user{margin-top:22px}
-.chat-reply small{background:url(assets/sendtonote.svg) no-repeat left center / 18px;padding-left:24px;line-height:20px}
+.chat-reply small{background:url(assets/send2note.svg) no-repeat left center / 18px;padding-left:24px;line-height:20px}
 #chat .chat-ref{font-size:13px;background:var(--wash);color:var(--sea);border-radius:7px;padding:6px 9px;margin:6px 6px 0 0}
 .chat-options{padding:16px 20px 20px}
 .chat-options small{color:var(--muted)}

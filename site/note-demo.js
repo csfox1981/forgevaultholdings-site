@@ -46,9 +46,9 @@ const steps = [
   ['Take a guided tour','Save a YouTube video, skim the summary, explore the map and ask a question.','Start tour'],
   ['Save a YouTube video','We’ve filled in a sample link. Save the Aero 14 review to your demo library.',''],
   ['Read the summary','Scan the key points or select a chapter to check the review.','Open mind map'],
-  ['Explore the summary','Find “battery” on the map. Tap a timestamp to read the matching excerpt.','Chat with this video'],
+  ['Explore the summary','Find “battery” on the map. Tap a timestamp to read the matching excerpt.','Ask about this video'],
   ['Ask about the video','Choose a question below. Each answer cites the moment it came from.','Ask the library'],
-  ['Compare your saves','See how the Aero compares with another review and your buying checklist.','Finish']
+  ['Compare your saves','Compare the reviews with your checklist. In Send2Note, you can save this answer and its sources as a finding.','Finish']
 ];
 const button = (action,label,cls='') => `<button type="button" data-act="${action}" class="${cls}">${label}</button>`;
 const selected = (action,label,on) => `<button type="button" data-act="${action}" aria-pressed="${on}">${label}</button>`;
@@ -67,9 +67,9 @@ export function mount(betaURL){
   if(root.dataset.ready) return;
   const style=document.createElement('link');
   style.rel='stylesheet';
-  style.href='note-demo.css?v=10c3';
+  style.href='note-demo.css?v=11';
   document.head.append(style);
-  root.innerHTML=`<div class="tour" id="sn-guide"></div><div class="sn" tabindex="-1" aria-label="Fictional SendToNote library" role="region"></div>`;
+  root.innerHTML=`<div class="tour" id="sn-guide"></div><div class="sn" tabindex="-1" aria-label="Fictional Send2Note library" role="region"></div>`;
   const guide=root.firstElementChild, app=root.lastElementChild;
   let saved,step,view,type,tag,query,list,source,origin,chapter,scope,history,disposeMap;
   function reset(){
@@ -104,7 +104,7 @@ export function mount(betaURL){
   }
   function guideBar(){
     const [title,instruction,next]=view==='Source' && step>=4
-      ? ['Check the citation','Review the excerpt, then return to your conversation.','Back to chat']
+      ? ['Check the citation','Review the excerpt, then return to your conversation.','Back to Research']
       : steps[step];
     guide.innerHTML=`<div class="tour__copy" aria-live="polite"><strong>${step?step+' / 5 · ':''}${title}</strong><p>${instruction}</p></div>
       <div class="tour__controls">${step?button('exit','Exit tour'):''}${step>1?button('back','Back'):''}
@@ -149,7 +149,7 @@ export function mount(betaURL){
     const {title,ids,turns}=chats[scope];
     const remaining=turns.map((_,i)=>i).filter(i=>!history[scope].includes(i));
     return `<div id="chat">
-      <div class="chat-switch" role="group" aria-label="Chat scope">
+      <div class="chat-switch" role="group" aria-label="Research scope">
         ${chats.map((c,i)=>selected('scope:'+i,c.label,scope===i)).join('')}
       </div>
       <div class="chat-context"><span id="chat-covers">${ids.map(i=>cover(items[i])).join('')}</span>
@@ -158,7 +158,7 @@ export function mount(betaURL){
         ${history[scope].length?'':`<p>What would you like to know about ${scope===3?'your library':'this '+chats[scope].label.toLowerCase()}?</p>`}
         ${history[scope].map(i=>{
           const [question,answer,refs]=turns[i];
-          return `<p class="chat-user">${question}</p><div class="chat-reply"><small>SendToNote</small>
+          return `<p class="chat-user">${question}</p><div class="chat-reply"><small>Send2Note</small>
             <p>${answer}</p>${refs.map(id=>citation(id,i)).join('')}</div>`;
         }).join('')}
       </div>
@@ -171,7 +171,7 @@ export function mount(betaURL){
   function summary(){
     const [time,,excerpt]=chapters[chapter===false?0:chapter];
     return `<div class="sn-page sn-summary">
-      ${origin==='Chat'?button('return','← Chat'):'<small>✓ Saved to library · YouTube</small>'}<h4>${items[0].title}</h4>
+      ${origin==='Chat'?button('return','← Research'):'<small>✓ Saved to library · YouTube</small>'}<h4>${items[0].title}</h4>
       <p class="sn-abstract"><strong>Summary</strong> Playing the same film at the same brightness, the Aero lasted 3h 34m longer than the Field. Only the Aero beat the 14-hour goal.</p>
       <div class="sn-detail">
         <div class="sn-preview">${cover(items[0])}
@@ -198,9 +198,9 @@ export function mount(betaURL){
     disposeMap?.();
     disposeMap=null;
     guideBar();
-    app.innerHTML=`<div class="sn-bar">${button('Library','SendToNote<i>.</i>','sn-brand')}
+    app.innerHTML=`<div class="sn-bar">${button('Library','Send2Note<i>.</i>','sn-brand')}
       ${view==='Library'?'<input type="search" aria-label="Search your library" placeholder="Search your library" maxlength="80" autocomplete="off">':''}
-      <nav aria-label="Sample library">${(step?[]:['Library','Map','Chat']).map(t=>selected(t,t,t===view)).join('')}</nav></div>
+      <nav aria-label="Sample library">${(step?[]:['Library','Map','Chat']).map(t=>selected(t,t==='Chat'?'Research':t,t===view)).join('')}</nav></div>
       ${view==='Save'?saveVideo():view==='Library'?library():view==='Chat'?chat():view==='Map'?mapHTML:detail()}`;
     if(view==='Map') disposeMap=mountMap(app);
     const thread=app.querySelector('#chat-thread');

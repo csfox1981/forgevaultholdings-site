@@ -1,4 +1,4 @@
-// Adapted from the SendToNote marketing map. Times and excerpts are fictional.
+// Adapted from the Send2Note marketing map. Times and excerpts are fictional.
 const topics = [
   ['Battery tests',522,[
     ['Video loop · 16h 22m',522],

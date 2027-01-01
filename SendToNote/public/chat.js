@@ -78,16 +78,41 @@
   }
 
   let scope = 'pdf';
-  function appendTurn(index) {
-    const [question, answer, ...refs] = chats[scope].turns[index];
-    add(thread, 'p', question, 'chat-user');
-    const reply = add(thread, 'div', '', 'chat-reply');
-    add(reply, 'small', 'SendToNote', '');
+  const findings = new Set();
+  const drawer = document.querySelector('#findings');
+  const list = document.querySelector('#finding-list');
+
+  function showAnswer(parent, turn) {
+    const [question, answer, ...refs] = turn;
+    add(parent, 'p', question, 'chat-user');
+    const reply = add(parent, 'div', '', 'chat-reply');
+    add(reply, 'small', 'Send2Note', '');
     add(reply, 'p', answer, '');
     for (const key of refs) {
       add(reply, 'button', sources[key].label, 'chat-ref').onclick = () => showSource(key);
     }
+    return reply;
+  }
 
+  function appendTurn(index) {
+    const turn = chats[scope].turns[index];
+    const reply = showAnswer(thread, turn);
+    const save = add(reply, 'button', '', 'save-finding');
+    function update() {
+      save.textContent = findings.has(turn) ? '✓ Finding saved' : 'Save finding';
+      save.setAttribute('aria-pressed', String(findings.has(turn)));
+    }
+    update();
+    save.onclick = () => {
+      if (findings.has(turn)) findings.delete(turn);
+      else findings.add(turn);
+      update();
+      list.replaceChildren();
+      for (const finding of findings) showAnswer(list, finding);
+      document.querySelector('#finding-count').textContent = findings.size;
+      drawer.hidden = !findings.size;
+      if (!findings.size) drawer.open = false;
+    };
   }
 
   function prompts() {

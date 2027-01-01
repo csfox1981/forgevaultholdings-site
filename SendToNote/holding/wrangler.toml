@@ -1,0 +1,13 @@
+name = "sendtonote-holding"
+compatibility_date = "2026-05-01"
+workers_dev = false
+preview_urls = false
+routes = [
+  { pattern = "sendtonote.app", custom_domain = true },
+  { pattern = "www.sendtonote.app", custom_domain = true },
+  { pattern = "send2note.app", custom_domain = true },
+  { pattern = "www.send2note.app", custom_domain = true },
+]
+
+[assets]
+directory = "./public"

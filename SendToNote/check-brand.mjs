@@ -1,0 +1,29 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import worker from './worker.mjs';
+
+const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
+const forge = read('../site/index.html');
+const marketing = read('public/index.html');
+for (const source of [forge, marketing, read('public/chat.js'), read('../site/note-demo.js')]) {
+  assert.match(source, /Send2Note/);
+  assert.doesNotMatch(source, /SendToNote|SENDTONOTE|https:\/\/(www\.)?sendtonote\.com/);
+}
+assert.match(marketing, /rel="canonical" href="https:\/\/send2note.com\/"/);
+assert.equal(forge.split('href="https://send2note.com/#beta"').length - 1, 3);
+assert.match(forge, /#send2note-card/);
+assert.match(forge, /#send2note-demo/);
+const config = read('wrangler.toml');
+for (const host of ['sendtonote.com','www.sendtonote.com','www.send2note.com','send2note.com']) {
+  assert.ok(config.includes('pattern = "' + host + '"'));
+  const request = path => new Request('https://' + host + path);
+  const env = {ASSETS: { fetch: () => new Response('site') }};
+  const response = await worker.fetch(request('/?source=forge'), env);
+  if (host === 'send2note.com') assert.equal(await response.text(), 'site');
+  else {
+    assert.equal(response.status, 308);
+    assert.equal(response.headers.get('Location'), 'https://send2note.com/?source=forge');
+  }
+  assert.equal((await worker.fetch(request('/api/beta'),env)).status, 405);
+}
+console.log('Send2Note branding, destinations and legacy domain redirects passed');
