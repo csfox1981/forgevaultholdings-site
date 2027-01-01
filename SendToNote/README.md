@@ -13,15 +13,15 @@ Open http://127.0.0.1:8797/#beta or follow “Request beta access” from the Fo
 
 ## First production release
 
-Check that the intended Cloudflare account holds sendtonote.com and that the apex can be assigned to this Worker. Keep the private beta link until sign-in at https://sendtonote.app/ is available. Create the dedicated database once, or use the existing sendtonote-beta database if already provisioned.
+The production BETA binding points to sendtonote-beta. The D1 console was used to apply and record 0001_beta.sql and 0002_beta_example.sql in d1_migrations. Do not recreate the database or replay these files. For future migrations, check pending files with authorized D1 access before applying them.
 
-    npx wrangler d1 create sendtonote-beta
+1. Run the dry run below from this directory. Verify BETA, SIGNUPS and ASSETS. Review untracked public files before uploading. The four unused design assets are excluded by public/.assetsignore.
+2. On launch approval, transfer only sendtonote.com and www.sendtonote.com from sendtonote-holding to sendtonote-marketing. Check the existing domain assignments before confirming any replacements. Leave the .app and send2note domains unchanged. Remove the transferred names from the holding configuration before redeploying that Worker.
+3. Verify the apex, the www redirect including /#beta, HTTPS and the privacy link. If signup fails, restore both .com hosts to sendtonote-holding and keep D1 intact. Keep the private beta link until sign-in at https://sendtonote.app/ is ready.
 
-Replace the all-zero database_id in wrangler.toml with the production ID. Verify the binding and domain, then run the following on approved release.
-
-    npx wrangler d1 migrations apply BETA --remote
     npx wrangler deploy --dry-run
-    npx wrangler deploy
+
+After launch approval, the release command is `npx wrangler deploy`.
 
 Verify https://sendtonote.com/#beta and test the public form before releasing the Forge Vault links. Check that the signup appears in the private D1 console. The form collects requests only. It does not create accounts or send email.
 

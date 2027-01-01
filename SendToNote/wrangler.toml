@@ -2,17 +2,21 @@ name = "sendtonote-marketing"
 main = "worker.mjs"
 compatibility_date = "2026-05-01"
 workers_dev = false
-routes = [{ pattern = "sendtonote.com", custom_domain = true }]
+preview_urls = false
+routes = [
+  { pattern = "sendtonote.com", custom_domain = true },
+  { pattern = "www.sendtonote.com", custom_domain = true },
+]
 
 [assets]
 directory = "./public"
 binding = "ASSETS"
-run_worker_first = ["/api/*"]
+run_worker_first = ["/", "/api/*"]
 
 [[d1_databases]]
 binding = "BETA"
 database_name = "sendtonote-beta"
-database_id = "00000000-0000-0000-0000-000000000000" # Replace before production
+database_id = "69337726-f8ac-41b4-b8b2-37074c941914"
 
 [[ratelimits]]
 name = "SIGNUPS"
