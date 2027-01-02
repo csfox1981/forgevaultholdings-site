@@ -739,7 +739,7 @@
         toggle.textContent = open ? 'Hide demo' : 'Guided demo';
       }
       if (hash === '#send2note-demo') {
-        import('./note-demo.js?v=11').then(module => module.mount(betaURL)).catch(() => {
+        import('./note-demo.js?v=12').then(module => module.mount(betaURL)).catch(() => {
           document.getElementById('note-app').textContent = 'Demo unavailable. Reload to retry.';
         });
       }
