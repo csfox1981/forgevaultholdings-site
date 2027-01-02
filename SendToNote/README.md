@@ -65,3 +65,17 @@ Open `/#first-save` directly or choose Try your first save under How it works or
 - Choose iPhone → Share → Save to send2note. Uncheck the note, save and verify it is absent.
 - Choose Browser → Copy link → Add → Paste sample link → Save article. Ask about this article should select Article in Research. Save the finding and create a document with the article citation.
 - Local checks covered desktop Chrome and iPhone simulations through Research, document creation, Android API 36 Chrome browser capture through Research and iPhone 17 Simulator Safari layout and route selection. Actual installed integrations and full iOS touch flow remain unverified.
+
+### Phase 11E beta registration
+
+Run local migrations before starting Wrangler. Restart Wrangler after changing bindings. In another terminal run `node beta-report.mjs` from this directory with Node 22.13+ and open http://127.0.0.1:8798/. When using a custom Wrangler state directory pass its path as the first argument, e.g. `node beta-report.mjs /private/tmp/s2n-review/db`. The read-only report uses the local Wrangler SQLite layout and expects exactly one D1 database. It stays outside the deployed assets. Refresh after a test signup. The release will need migration 0003 on the marketing database before enabling analytics.
+
+The daily UTC totals in beta_counts have no visitor or registration key. Each page load counts each client event at most once. A view means half the email field became visible or someone interacted with the form. Starts include attempts to submit a blank form. The first beta link click counts once. The last access link before starting gets credit for registration. A recognized Forge Vault referrer sets the default entry, otherwise direct/other applies. No raw URLs, IPs, email addresses or answers are written to counters. The two IP-based rate limits are independent. DNT and GPC suppress measurement without blocking requests.
+
+Only successful new inserts contribute to the conversion numerator. Repeat requests return the same message. Counts are best effort and can be affected by blocked requests, bots, retries, opt-outs and date boundaries. Use the registration table for actual invitation operations. For aggregate reporting in a deployed D1 console use:
+
+    SELECT day, entry, event, SUM(total) AS events
+    FROM beta_counts WHERE day >= date('now','-6 days')
+    GROUP BY day, entry, event ORDER BY day DESC, entry, event;
+
+Run `node check-beta.mjs` to test with in-memory migrations. The counter-unavailable warning is intentional. In local QA, submit one fictional email twice, verify one new and one repeat, test invalid input, open a demo from confirmation and check the report. Desktop and iPhone 17 simulator Safari layouts and Android Chrome keyboard submission, correction, repeat handling and onboarding were checked locally. Full iOS keyboard submission, assistive speech and production analytics remain untested.

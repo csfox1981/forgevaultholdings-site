@@ -5,25 +5,82 @@ const confirmation = document.querySelector('#beta-confirmation');
 if (['127.0.0.1', 'localhost', '[::1]'].includes(location.hostname)) {
   document.querySelector('#local-beta').hidden = false;
 }
+// No cookies, persistent IDs, query strings or form values in counters.
+const measuring = !navigator.globalPrivacyControl && navigator.doNotTrack !== '1';
+const forgeOrigins = ['https://forgevaultholdings.com','https://www.forgevaultholdings.com'];
+if (location.hostname === '127.0.0.1') forgeOrigins.push('http://127.0.0.1:4325');
+let entry = forgeOrigins.some(origin => document.referrer.startsWith(origin + '/')) ? 'forge' : 'direct';
+const seen = new Set();
+function tally(event, source = entry) {
+  if (!measuring || seen.has(event)) return;
+  seen.add(event);
+  fetch('/api/count', {
+    method:'POST', body:event + '/' + source, keepalive:true, credentials:'omit',
+    referrerPolicy:'origin'
+  }).catch(() => {});
+}
+
+tally('page');
+for (const link of document.querySelectorAll('[data-beta]')) {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !confirmation.hidden) return;
+    if (!seen.has('start')) entry = link.dataset.beta;
+    tally('click',link.dataset.beta);
+  });
+}
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(([item]) => {
+    if (item.isIntersecting && item.intersectionRatio >= 0.5) {
+      tally('view');
+      observer.disconnect();
+    }
+  }, {threshold:0.5});
+  observer.observe(form.querySelector('#email'));
+}
+form.addEventListener('input', () => { tally('view'); tally('start'); });
+confirmation.addEventListener('click', event => {
+  if (event.target.closest('button,a')) tally('demo');
+});
+
+const email = form.elements.email;
+const emailError = document.querySelector('#email-error');
+form.noValidate = true;
+email.addEventListener('input', () => {
+  email.removeAttribute('aria-invalid');
+  emailError.textContent = '';
+  if (!button.disabled) statusBox.textContent = '';
+});
+const submitText = button.textContent;
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (button.disabled) return;
+  tally('view');
+  tally('start');
+  if (!email.validity.valid || !/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(email.value)) {
+    tally('invalid');
+    emailError.textContent = 'Enter an email address like you@example.com.';
+    email.setAttribute('aria-invalid','true');
+    email.focus();
+    return;
+  }
   button.disabled = true;
+  button.textContent = 'Requesting…';
   form.setAttribute('aria-busy','true');
   statusBox.removeAttribute('data-error');
-  statusBox.textContent = 'Saving your request…';
+  statusBox.textContent = '';
   try {
+    const headers = {'Content-Type':'application/json'};
+    if (measuring) headers['X-Beta-Entry'] = entry;
     const response = await fetch(form.action, {
-      method: 'POST', headers: {'Content-Type': 'application/json'},
-      body: JSON.stringify(Object.fromEntries(new FormData(form))),
-      signal: AbortSignal.timeout(15000)
+      method:'POST', headers,
+      body:JSON.stringify(Object.fromEntries(new FormData(form))),
+      signal:AbortSignal.timeout(15000)
     });
     const result = await response.json();
     if (!result.message) throw new Error();
     if (response.ok) {
       form.reset();
       form.hidden = true;
-      statusBox.textContent = '';
       confirmation.hidden = false;
       confirmation.querySelector('h3').focus();
       return;
@@ -31,11 +88,13 @@ form.addEventListener('submit', async event => {
     statusBox.dataset.error = 'true';
     statusBox.textContent = result.message;
   } catch {
+    tally('network_error');
     statusBox.dataset.error = 'true';
-    statusBox.textContent = 'We couldn’t confirm your request. Please try again.';
+    statusBox.textContent = 'We couldn’t confirm your request. Check your connection and try again.';
   } finally {
-    form.removeAttribute('aria-busy');
     button.disabled = false;
+    button.textContent = submitText;
+    form.removeAttribute('aria-busy');
   }
 });
 

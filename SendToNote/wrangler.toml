@@ -24,3 +24,9 @@ database_id = "69337726-f8ac-41b4-b8b2-37074c941914"
 name = "SIGNUPS"
 namespace_id = "70125"
 simple = { limit = 8, period = 60 }
+
+# Analytics traffic must not consume registration attempts.
+[[ratelimits]]
+name = "COUNTERS"
+namespace_id = "70126"
+simple = { limit = 90, period = 60 }

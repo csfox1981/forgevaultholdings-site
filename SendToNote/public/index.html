@@ -13,9 +13,9 @@
 <meta property="og:url" content="https://send2note.com/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/connected-s.svg" type="image/svg+xml" sizes="any">
-<link rel="stylesheet" href="/style.css?v=15">
+<link rel="stylesheet" href="/style.css?v=16">
 <script defer src="/map.js?v=13"></script>
-<script defer src="/site.js"></script>
+<script defer src="/site.js?v=16"></script>
 <script defer src="/chat.js?v=14"></script>
 <script defer src="/capture.js?v=1"></script>
 </head>
@@ -24,13 +24,13 @@
 <a class="brand" href="/"><img class="wordmark" src="/send2note.svg" alt="send2note" width="136" height="26"></a>
 <a href="#how">How it works</a><a href="#chat">Research</a><a href="#mind-map">Mind map</a><a href="#groups">Groups</a><a href="#privacy">Privacy</a>
 <a class="member" href="https://send2note.app/">Open app ↗</a>
-<a class="open" href="#beta">Private beta →</a>
+<a class="open" data-beta="header" href="#beta">Private beta →</a>
 </nav></header>
 <main>
 <section class="wrap hero">
 <div><h1>Where did I<br><em>see that?</em></h1>
 <p class="pitch">Save videos, articles, PDFs and recordings. Ask a question across your library, check the exact moment or passage and build a document with your sources attached.</p>
-<div class="actions"><a class="button" href="#beta">Request beta access <span>→</span></a><a href="#how">How it works ↓</a></div>
+<div class="actions"><a class="button" data-beta="hero" href="#beta">Request beta access <span>→</span></a><a href="#how">How it works ↓</a></div>
 </div>
 <div class="demo">
 <span class="photo media"><a class="video-cover" href="https://www.youtube.com/watch?v=RvjrodC-EMo&amp;t=47s"><img class="thumb" src="/img/RvjrodC-EMo.jpg" width="480" height="270" fetchpriority="high" alt="Watch Jamie Oliver’s roast potato tip at 47 seconds"></a></span>
@@ -95,6 +95,7 @@
 <h2 id="chat-head">Ask your library.<br><em>Keep the sources.</em></h2>
 <p>Ask about one source or compare several. Save the answers you need, then turn them into a workshop plan. Each finding keeps its original sources.</p>
 <p class="fine">Choose Save finding or create a plan from prepared examples. Your work stays in this tab until you reload.</p>
+<a class="teal" data-beta="research" href="#beta">Request beta access →</a>
 </div>
 <div class="panel chat-box">
 <div class="chat-switch" role="group" aria-label="Research scope">
@@ -160,11 +161,12 @@
 </div>
 <noscript><a class="teal" href="https://www.youtube.com/watch?v=hFZFjoX2cGg">Watch the source video on YouTube ↗</a></noscript>
 </div>
+<div class="map-invite">Want to map your own library? <a class="teal" data-beta="map" href="#beta">Request beta access →</a></div>
 </section>
 <section id="groups" class="wrap section split">
 <div><small>Groups</small><h2>Plan the trip<br><em>together.</em></h2>
 <p>You find a video with rainy-day ideas for Tokyo. Someone else saves an article about Kyoto’s bamboo groves. Share them in your family group so everyone can skim the summaries and decide where to go.</p>
-<p>You can also send a link and its summary to just one person. Your other saves stay private.</p><a class="teal" href="#beta">Request beta access →</a></div>
+<p>You can also send a link and its summary to just one person. Your other saves stay private.</p><a class="teal" data-beta="groups" href="#beta">Request beta access →</a></div>
 <div class="feed panel" aria-label="Example family group feed">
 <div class="tabs"><span>Mine</span><strong>Groups</strong></div>
 <h3>Our family trip to Japan</h3>
@@ -178,28 +180,31 @@
 <section class="wrap split section" id="beta" aria-labelledby="beta-title" tabindex="-1">
   <div>
     <small class="beta-brand"><img class="wordmark" src="/send2note.svg" alt="send2note" width="136" height="26"> Private beta</small>
-    <h2 id="beta-title">Try it with<br><em>three saves.</em></h2>
-    <p>Bring three sources on a topic you care about. Ask one question and check where the answer came from.</p>
+    <h2 id="beta-title">Join the <em>waitlist.</em></h2>
+    <p>We’re inviting people in small groups. We’ll email you if a spot opens up.</p>
     <p class="fine"><button class="capture-launch" aria-haspopup="dialog" hidden>Try your first save</button> · <a href="mailto:admin@forgevaultholdings.com?subject=send2note%20beta">Ask a question</a></p>
   </div>
   <div class="beta-panel">
-    <p class="fine" id="local-beta" hidden>Local preview · Use a fictional email. No invitation will be sent.</p>
+    <p class="fine" id="local-beta" hidden>Local preview · Use a fictional email.</p>
     <form action="/api/beta" method="post">
-      <h3>Request an invitation</h3>
-      <p>We invite people in small groups. If a spot opens for you, we’ll email an invitation. No account or password needed to request access.</p>
+      <h3>Where can we reach you?</h3>
       <label for="email">Email address</label>
-      <input name="email" type="email" id="email" placeholder="you@example.com" required maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false">
-      <label for="example">What did you last have to find again? <span>Optional</span></label>
+      <input name="email" type="email" id="email" aria-describedby="email-error" enterkeyhint="go" placeholder="you@example.com" required maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false">
+      <p id="email-error" role="alert"></p>
+      <details id="beta-extra">
+      <summary>Share an example <span>Optional</span></summary>
+      <label for="example">What did you last have to find again?</label>
       <input name="example" id="example" maxlength="180" aria-describedby="example-help" placeholder="A battery test in a laptop review" autocomplete="off">
       <p class="fine" id="example-help">A short description is enough. Leave out links and private details.</p>
+      </details>
       <label hidden>Website<input name="website" autocomplete="off"></label>
-      <button class="button">Request beta access <span aria-hidden="true">→</span></button>
-      <p class="fine">For beta invitations only. No marketing emails. <a href="#privacy">Privacy details</a></p>
+      <button class="button" type="submit">Request an invitation →</button>
+      <p class="fine">No account needed. No marketing emails. <a href="#privacy">Privacy</a></p>
     </form>
     <div role="status" id="status"></div>
     <div id="beta-confirmation" hidden>
       <h3 tabindex="-1">Request received</h3>
-      <p>We’ll email you if a spot opens up. You don’t need to apply again or look for a confirmation email.</p>
+      <p>You’re on the waitlist. No need to sign up again. Try saving your first article while you wait.</p>
       <button class="button capture-launch" aria-haspopup="dialog" hidden>Try your first save →</button>
       <a href="#chat" class="teal">Research demo</a> ·
       <a href="#mind-map" class="teal">Explore the mind map</a>
@@ -210,7 +215,7 @@
 <section class="wrap" id="privacy"><div><h3>Your research is personal.</h3>
 <p>Your saves stay private until you choose to share them. We process them on infrastructure we operate. Third-party cloud AI is off by default. If you turn it on, content may go to an outside provider.</p>
 <p>You can export your library as Markdown. <a class="teal" href="https://send2note.app/privacy">Read the app privacy policy ↗</a></p></div>
-<div><strong>Beta registration and this site</strong><p>This site stores your email, request date, invitation status and optional answer in Cloudflare D1 to manage beta invitations. To withdraw your request, <a class="teal" href="mailto:admin@forgevaultholdings.com?subject=Withdraw%20send2note%20request">contact Forge Vault</a>. The form uses your IP address for rate limiting. We don’t add you to a marketing list. The thumbnails load here. Selecting a video loads YouTube’s embedded player.</p></div></section>
+<div><strong>Beta registration and this site</strong><p>This site stores your email, request date, invitation status and optional answer in Cloudflare D1 to manage beta invitations. To withdraw your request, <a class="teal" href="mailto:admin@forgevaultholdings.com?subject=Withdraw%20send2note%20request">contact Forge Vault</a>. The form uses your IP address for rate limiting. We don’t add you to a marketing list. </p><p>We count daily page loads, clicks, form activity and request outcomes, including visits from Forge Vault. Counts are separate from signups and contain no email, answer or visitor ID. We honor Do Not Track and Global Privacy Control.</p><p>The thumbnails load here. Selecting a video loads YouTube’s embedded player.</p></div></section>
 </main>
 <dialog class="article-reader" id="garage-summary" aria-labelledby="garage-title">
 <form method="dialog"><small>This Old House · Article summary</small><button aria-label="Close article summary">×</button></form>
@@ -250,7 +255,7 @@
 <a class="brand" href="/"><img class="wordmark" src="/send2note.svg" alt="send2note" width="136" height="26"></a>
 <p>Owned by <a href="https://www.forgevaultholdings.com/">Forge Vault Holdings LLC</a></p>
 </div>
-<a href="#chat">Research</a><a href="#mind-map">Mind map</a><a href="#groups">Groups</a><a href="#beta">Request beta access</a>
+<a href="#chat">Research</a><a href="#mind-map">Mind map</a><a href="#groups">Groups</a><a data-beta="footer" href="#beta">Request beta access</a>
 <a class="member" href="https://send2note.app/">Open app ↗</a>
 </footer>
 </body></html>
