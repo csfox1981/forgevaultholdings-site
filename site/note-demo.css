@@ -8,9 +8,9 @@
 #note-app button.sn-primary:hover { background:#aff3e8; }
 .sn-bar,.sn-bar nav,.sn-row,.sn-prompt,.sn-switch { display:flex; gap:8px; align-items:center; }
 .sn-bar { padding:10px 24px; border-bottom:1px solid var(--line); gap:16px; }
-.sn-bar .sn-brand,.sn h4 { font:700 1.8rem/1.2 Georgia,serif; padding:0; background:none; border:0; margin:0; color:#f6f3ea; }
-.sn-bar .sn-brand { font-size:1.45rem; min-width:19%; }
-.sn-brand i { color:var(--mint); }
+.sn h4 { font:700 1.8rem/1.2 Georgia,serif; padding:0; background:none; border:0; margin:0; color:#f6f3ea; }
+.sn-bar .sn-brand { padding:0; border:0; min-height:44px; min-width:19%; }
+.sn-brand img { display:block; width:clamp(124px,15vw,156px); max-width:100%; height:auto; }
 .sn-bar input { flex:1; height:40px; }
 .sn-bar nav { margin-left:auto; }
 .sn-bar button,.sn-switch button,.sn aside button { background:none; border-color:transparent; }
@@ -188,7 +188,7 @@
 #chat-thread p{font-size:16px;line-height:1.5;color:var(--ink);margin:6px 0}
 #chat-thread .chat-user{width:fit-content;max-width:90%;margin:0 0 20px auto;background:#224540;padding:10px 15px;border-radius:15px 15px 3px 15px}
 #chat-thread .chat-reply+.chat-user{margin-top:22px}
-.chat-reply small{background:url(assets/send2note.svg) no-repeat left center / 18px;padding-left:24px;line-height:20px}
+.chat-reply img{display:block;width:104px;height:auto;margin-bottom:8px}
 #chat .chat-ref{font-size:13px;background:var(--wash);color:var(--sea);border-radius:7px;padding:6px 9px;margin:6px 6px 0 0}
 .chat-options{padding:16px 20px 20px}
 .chat-options small{color:var(--muted)}
@@ -243,7 +243,6 @@
 /* Library and research workspace */
 .sn { font-family:InterDemo,Inter,system-ui,sans-serif; background:#161719; color:#ebe7e0; }
 .sn-bar { padding-block:10px; gap:10px; }
-.sn-bar .sn-brand { font-size:1.58rem; letter-spacing:-.025em; }
 .sn-bar input { background:#1c1f24 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' stroke='%239b9fa7' stroke-width='1.5' viewBox='0 0 20 20'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 5 5'/%3E%3C/svg%3E") 12px center/16px no-repeat; padding-left:36px; border:1px solid #2c3037; border-radius:10px; }
 .sn-bar input::placeholder { color:#b1b4bc; }
 .sn-bar nav { gap:2px; }
@@ -277,7 +276,6 @@
 .sn-paper .sn-primary,.sn .chat-reply button[data-act^="keep"] { display:block; margin-top:15px; }
 @media(max-width:860px){
   .sn-bar { gap:6px; }
-  .sn-bar .sn-brand { font-size:1.4rem; }
   .sn-library aside div { margin-bottom:3px; }
   .sn-tabs { gap:0; }
   .sn-tabs button,.sn-bar nav button { font-size:.8rem; padding:10px 7px; }

@@ -100,6 +100,8 @@
 .product .venture__status { margin:0; }
 .product h3 { display:flex; align-items:center; gap:.26em; margin:24px 0 12px; font:700 clamp(1.8rem,4vw,3.4rem)/1.1 var(--sw-font-display); letter-spacing:-.055em; }
 .product h3 img { width:1em; height:1em; }
+.product--note h3 img { width:min(100%,5.2em); height:auto; }
+.sw-copy:has(a[href="#send2note-demo"]) .sw-copy__eyebrow { text-transform:none; }
 .product > p:not(.venture__label) { color:#ccdbef; line-height:1.55; margin:0 0 22px; }
 .product__actions { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 22px; margin-top:auto; position:relative; }
 .product .sw-btn { background:var(--tone); padding:13px 17px; }

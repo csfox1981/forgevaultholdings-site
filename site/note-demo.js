@@ -77,9 +77,10 @@ export function mount(betaURL){
   if(root.dataset.ready) return;
   const style=document.createElement('link');
   style.rel='stylesheet';
-  style.href='note-demo.css?v=12';
+  style.href='note-demo.css?v=13';
   document.head.append(style);
-  root.innerHTML=`<div class="tour" id="sn-guide"></div><div class="sn" tabindex="-1" aria-label="Fictional Send2Note library" role="region"></div>`;
+  root.innerHTML=`<div class="tour" id="sn-guide"></div><div class="sn" tabindex="-1" aria-label="Fictional send2note library" role="region"></div>`;
+  const wordmark='<img src="assets/send2note-wordmark.svg" alt="send2note" width="136" height="26">';
   const guide=root.firstElementChild, app=root.lastElementChild;
   let saved,step,view,type,tag,query,list,source,origin,chapter,scope,history,disposeMap;
   let pinned,tab,filters,topicsOpen,more,findings,documentReady;
@@ -226,7 +227,7 @@ export function mount(betaURL){
         ${history[scope].length?'':`<p>What would you like to know about ${scope===3?'your library':'this '+chats[scope].label.toLowerCase()}?</p>`}
         ${history[scope].map(i=>{
           const [question,answer,refs]=turns[i];
-          return `<p class="chat-user">${question}</p><div class="chat-reply"><small>Send2Note</small>
+          return `<p class="chat-user">${question}</p><div class="chat-reply">${wordmark}
             <p>${answer}</p>${refs.map(id=>citation(id,i)).join('')}
             ${step?'':button('keep:'+scope+':'+i,findings.has(scope+':'+i)?'✓ View finding':'Save finding')}</div>`;
         }).join('')}
@@ -267,8 +268,8 @@ export function mount(betaURL){
     disposeMap?.();
     disposeMap=null;
     guideBar();
-    app.innerHTML=`<div class="sn-bar">${button('Library','send2note<i>.</i>','sn-brand')}
-      ${view==='Library'?`<input type="search" aria-label="Search saves and findings" placeholder="Search saves and findings" maxlength="80" autocomplete="off">
+    app.innerHTML=`<div class="sn-bar">${button('Library',wordmark,'sn-brand')}
+      ${view==='Library'?`<input type="search" aria-label="Search your library" placeholder="Search saves and findings" maxlength="80" autocomplete="off">
       ${button('begin','+ Add','sn-primary')}<nav aria-label="Sample library">${selected('Library','Mine',tab!=='Groups')}${selected('tab:Groups','Groups',tab==='Groups')}${selected('more','More '+icon('M5 8l5 5 5-5'),more)}</nav>`:button('Library','← Library')+(!step?button('Chat','Research'):'')}</div>
       ${view==='Library'&&more?`<div class="sn-tabs">${button('Map','Mind map')}${button('Findings','Findings')}${button('Documents','Documents')}</div>`:''}
       ${view==='Save'?saveVideo():view==='Library'?library():view==='Source'?detail():view==='Map'?mapHTML:research()}`;

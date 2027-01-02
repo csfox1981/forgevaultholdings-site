@@ -41,3 +41,18 @@ Development review against 5bd994c on January 1, 2027 used the live marketing si
 | iPhone 17 Simulator, iOS 26.3 Safari | Compared both sites, including the old and new scene links, guided demo entry, Research and beta layout. The direct scene link showed the fingerprint backdrop on iOS in both builds. Check motion on hardware separately. |
 | Android 16 emulator, Chrome 152 | Compared both sites, saved a PDF finding, changed to Video and retrieved the original page 4 citation. Followed the scene link, used the keyboard and submitted one fictional request to local D1. |
 | Limits | No iOS keyboard submission, physical devices, assistive speech, rotation or production changes tested. The marketing sites have no standalone app build. No native app, installed Stash or live account mutations were in scope. |
+
+### Phase 11C local demo checks
+
+The Research demo assembles one editable workshop plan from prepared sections in memory. Reloading clears it. The library map groups the same three sample sources by topic. Neither demo needs an account or model call.
+
+1. Open `/#chat`. Save a PDF answer, switch to Entire library, save a comparison and choose Create document. Only saved findings should be checked initially. Deselect all and verify submission is disabled.
+2. Select one or more findings and rename the plan. Verify the section text, distinct source count and citations. Open page 4 and return. Close and reopen the document, then edit it. Changing saved findings alone should leave the created plan intact.
+3. Reload and create a plan directly. Three sample findings should be preselected.
+4. Open `/#mind-map`. Search for “magnetic” and expect two details from different sources. Open the article and return. Switch to One video and search for “walnut” (two details). Switching back should restore “magnetic”. Check a nonsense query, clear it and test the branch controls.
+
+Local coverage against 529bd6f included desktop creation, editing, reopening, citations and both searches, Android API 36 Chrome selection, PDF preview and keyboard search, and iPhone 17 Simulator iOS 26.3 Safari layout checks. Full iOS interaction, hardware, screen reader output and external video playback were not verified.
+
+### Wordmark review
+
+Use lowercase `send2note` in interface text and metadata. The connected-S wordmark in `public/send2note.svg` also ships as `../site/assets/send2note-wordmark.svg` so the Forge Vault tour works independently. Run `node SendToNote/check-brand.mjs` from the repository root after changing either copy. The local check covered the desktop tour through document creation and compared both mobile headers and beta branding on iPhone 17 Safari and Android API 36 Chrome.

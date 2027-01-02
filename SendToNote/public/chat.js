@@ -86,7 +86,10 @@
     const [question, answer, ...refs] = turn;
     add(parent, 'p', question, 'chat-user');
     const reply = add(parent, 'div', '', 'chat-reply');
-    add(reply, 'small', 'Send2Note', '');
+    const logo = new Image(104, 20);
+    logo.alt = 'send2note';
+    logo.src = '/send2note.svg';
+    reply.append(logo);
     add(reply, 'p', answer, '');
     for (const key of refs) {
       add(reply, 'button', sources[key].label, 'chat-ref').onclick = () => showSource(key);
@@ -107,6 +110,7 @@
       if (findings.has(turn)) findings.delete(turn);
       else findings.add(turn);
       update();
+      if (!snapshot) build.textContent = findings.size ? 'Create document (' + findings.size + ') →' : 'Create document →';
       list.replaceChildren();
       for (const finding of findings) showAnswer(list, finding);
       document.querySelector('#finding-count').textContent = findings.size;
@@ -114,6 +118,99 @@
       if (!findings.size) drawer.open = false;
     };
   }
+
+  // Keep the created document independent of later changes to saved answers.
+  const build = document.querySelector('#build-plan');
+  const reopen = document.querySelector('#open-plan');
+  const plan = document.querySelector('#plan');
+  const heading = plan.querySelector('h3');
+  const form = plan.querySelector('form');
+  const choices = plan.querySelector('#choices');
+  const title = plan.querySelector('#plan-title');
+  const result = plan.querySelector('#plan-result');
+  const generate = plan.querySelector('#generate');
+  // Prepared plan sections use the citations on the exact turn selected.
+  const sections = new Map([
+    [chats.article.turns[0], ['Sketch the layout', 'Clear out unused items and sketch a floor plan before buying storage. Use clear bins on open shelves.']],
+    [chats.pdf.turns[0], ['Measure the footprint', 'Reserve 6 ft 6¼ in of width and 4 ft of depth for the open bench. Use the drawing on page 4 for precise measurements.']],
+    [chats.pdf.turns[1], ['Check side clearance', 'Centering the bench in a seven-foot gap leaves just under 3 inches on each side.']],
+    [chats.pdf.turns[2], ['Mark the working height', 'The plan places the work surface 34⅜ inches above the floor.']],
+    [chats.library.turns[0], ['Set up the work area', 'Leave 6 ft 6¼ in across for the bench and hang light tools on pegboard above it.']],
+    [chats.article.turns[2], ['Plan for mobility', 'Consider casters so the bench can roll out of the way. Include the wheels when choosing a comfortable height.']],
+    [chats.article.turns[1], ['Free up the worktop', 'Hang light tools on pegboard, keep screwdrivers on a magnetic strip and add shelves on either side of the bench.']],
+    [chats.library.turns[2], ['Keep tools within reach', 'Pair a magnetic strip for everyday screwdrivers with movable labels on steel drawers.']],
+    [chats.video.turns[0], ['Label the drawers', 'Use magnetic toolbox labels like the ones shown at 3:18 to mark steel drawers.']],
+    [chats.video.turns[1], ['Make labels movable', 'When two steel drawers swap contents, swap their magnetic labels too.']],
+    [chats.video.turns[2], ['Adapt labels for wood', 'One adaptation of the video idea is to add steel strips to wooden drawers so magnetic labels can grip them.']],
+    [chats.library.turns[1], ['Reorganize with less fuss', 'Move magnetic labels with tools when rearranging steel drawers.']]
+  ]);
+  const samples = [chats.pdf.turns[0], chats.article.turns[1], chats.video.turns[0]];
+  let snapshot;
+  let selection;
+
+  function display(editing) {
+    form.hidden = !editing;
+    result.hidden = editing;
+    if (!plan.open) plan.showModal();
+    heading.focus({preventScroll:true});
+    plan.scrollTop = 0;
+  }
+
+  function compose() {
+    heading.textContent = snapshot ? 'Edit document' : 'Create document';
+    title.value = snapshot?.title ?? title.defaultValue;
+    selection = new Set(snapshot?.turns ?? (findings.size ? findings : samples));
+    choices.replaceChildren();
+    for (const turn of new Set([...findings, ...selection, ...samples])) {
+      const row = add(choices, 'label', '', '');
+      const box = add(row, 'input', '', '');
+      box.type = 'checkbox';
+      box.checked = selection.has(turn);
+      const copy = add(row, 'span', turn[0], '');
+      add(copy, 'small', findings.has(turn) ? 'Saved finding' : samples.includes(turn) ? 'Sample finding' : 'In document', '');
+      box.onchange = () => {
+        if (box.checked) selection.add(turn);
+        else selection.delete(turn);
+        generate.disabled = !selection.size;
+      };
+    }
+    generate.textContent = snapshot ? 'Update document' : 'Create document';
+    generate.disabled = false;
+    display(true);
+  }
+
+  function readPlan() {
+    heading.textContent = snapshot.title;
+    result.replaceChildren();
+    const refs = new Set(snapshot.turns.flatMap(turn => turn.slice(2)));
+    add(result, 'small', [ [snapshot.turns.length,'finding'], [refs.size,'source'] ]
+      .map(([n,label]) => n + ' ' + label + (n === 1 ? '' : 's')).join(' · '), '');
+    for (const [turn, [label, text]] of sections) {
+      if (!snapshot.turns.includes(turn)) continue;
+      const keys = turn.slice(2);
+      const section = add(result, 'section', '', '');
+      add(section, 'strong', label, '');
+      add(section, 'p', text, '');
+      for (const key of keys) add(section, 'button', sources[key].label, 'chat-ref').onclick = () => showSource(key);
+    }
+    add(result, 'button', 'Edit document', 'button').onclick = compose;
+    display(false);
+  }
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (!selection.size || !title.value.trim()) return;
+    snapshot = {title:title.value.trim(), turns:[...selection]};
+    reopen.hidden = false;
+    build.textContent = 'Edit document →';
+    readPlan();
+  };
+  build.onclick = compose;
+  reopen.onclick = readPlan;
+  plan.querySelector('#close-doc').onclick = () => plan.close();
+  document.querySelector('.tree').addEventListener('click', event => {
+    const source = event.target.closest('[data-source]');
+    if (source) showSource(source.dataset.source);
+  });
 
   function prompts() {
     questions.replaceChildren();

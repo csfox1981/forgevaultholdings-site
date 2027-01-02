@@ -1,5 +1,5 @@
 // Timings from the video transcript, grouped by topic.
-const topics = [
+const videoTopics = [
   ['Building the course', 189, [
     ['Why walnuts make a good prize', 249],
     ['Eight obstacles between the squirrels and the feeder', 261],
@@ -21,8 +21,30 @@ const topics = [
     ['Can a plastic shield stop them?', 123]
   ]]
 ];
-const detailCount = topics.reduce((sum, topic) => sum + topic[2].length, 0);
-
+const libraryTopics = [
+  ['Work surface', null, [
+    ['Allow 6 ft 6¼ in of width', 'pdf'],
+    ['Keep the top clear with pegboard', 'article']
+  ]],
+  ['Tool storage', null, [
+    ['Hang screwdrivers on a magnetic strip', 'article'],
+    ['Mark drawers with magnetic labels', 'video']
+  ]],
+  ['Flexible layout', null, [
+    ['Consider casters for the bench', 'article'],
+    ['Check the 34⅜ in working height', 'pdf']
+  ]],
+  ['Plan the space', null, [
+    ['Sketch a floor plan first', 'article'],
+    ['Reserve 4 ft of depth for the bench', 'pdf']
+  ]]
+];
+const sourceNames = {pdf:'PDF · p. 4', article:'Article', video:'Video · 3:18'};
+const modes = document.querySelectorAll('[data-map]');
+const videoTitle = document.querySelector('.map-source');
+const videoRoot = document.querySelector('.root').textContent;
+let branches, backstory, detailCount, mode;
+const states = {};
 const tree = document.querySelector('.tree');
 const wires = tree.querySelector('.wires');
 const root = tree.querySelector('.root');
@@ -37,20 +59,46 @@ function timestamp(label, seconds) {
     aria-label="Watch ${label} at ${time} on this page">▶ ${time}</a>`;
 }
 
-tree.querySelector('.branches').innerHTML = topics.map(([title, seconds, details], index) => `
-  <div class="branch">
-    <div class="topic">${timestamp(title, seconds)}
-      <button type="button" aria-expanded="true" aria-controls="details-${index}">${title}</button>
-    </div>
-    <ul id="details-${index}">${details.map(([label, t]) =>
-      `<li>${timestamp(label,t)}<span>${label}</span></li>`).join('')}</ul>
-  </div>`).join('');
-
-const branches = [...tree.querySelectorAll('.branch')];
-// Keep the three related topics together opposite the backstory.
-const backstory = branches.at(-1);
-backstory.classList.add('backstory');
-tree.append(backstory);
+function switchMap(next) {
+  if (next === mode) return;
+  if (mode) {
+    states[mode].term = query.value;
+    if (videoTitle.querySelector('.video-player')) stopVideo();
+    backstory.remove();
+  }
+  mode = next;
+  const library = mode === 'library';
+  const topics = library ? libraryTopics : videoTopics;
+  detailCount = topics.reduce((sum, topic) => sum + topic[2].length, 0);
+  for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.map === mode));
+  videoTitle.hidden = library;
+  document.querySelector('#library-heading').hidden = !library;
+  document.querySelector('#map-help').textContent = library
+    ? 'Explore a topic across three workshop saves. Select a detail to check its source.'
+    : 'Explore the maze or search for a detail. Select a timestamp to play that moment here.';
+  root.textContent = library ? 'Garage workshop' : videoRoot;
+  tree.querySelector('.branches').innerHTML = topics.map(([title, seconds, details], index) => `
+    <div class="branch">
+      <div class="topic">${library ? '' : timestamp(title, seconds)}
+        <button type="button" aria-expanded="true" aria-controls="details-${index}">${title}</button>
+      </div>
+      <ul id="details-${index}">${details.map(([label, t]) => library
+        ? `<li><button type="button" data-source="${t}"><span>${sourceNames[t]}</span> ${label}</button></li>`
+        : `<li>${timestamp(label,t)}<span>${label}</span></li>`).join('')}</ul>
+    </div>`).join('');
+  branches = [...tree.querySelectorAll('.branch')];
+  backstory = branches.at(-1);
+  backstory.classList.add('backstory');
+  states[mode] ??= {term:'', mobile:new Set(library ? [branches.length-1] : []), desktop:new Set(branches.keys())};
+  query.value = states[mode].term;
+  for (const branch of branches) {
+    branch.querySelector('.topic button').onclick = () => {
+      setTopic(branch, branch.querySelector('ul').hidden);
+      update();
+    };
+  }
+  syncMapMode();
+}
 
 function expand(branch, value) {
   branch.querySelector('ul').hidden = !value;
@@ -95,8 +143,8 @@ const level = document.querySelector('#map-scale');
 let scale = 1;
 let fitting = true;
 const compactMap = matchMedia('(max-width: 679px), (max-width: 960px) and (max-height: 500px)');
-const expandedTopics = { mobile: new Set(), desktop: new Set(branches) };
-const openTopics = () => expandedTopics[compactMap.matches ? 'mobile' : 'desktop'];
+
+const openTopics = () => states[mode][compactMap.matches ? 'mobile' : 'desktop'];
 
 // Only deliberate drags pan a zoomed map. Wheel scrolling stays with the page.
 let pan = null;
@@ -189,18 +237,12 @@ function update() {
 }
 function setTopic(branch, open) {
   if (!query.value.trim()) {
-    if (open) openTopics().add(branch);
-    else openTopics().delete(branch);
+    if (open) openTopics().add(branches.indexOf(branch));
+    else openTopics().delete(branches.indexOf(branch));
   }
   expand(branch, open);
 }
 
-for (const branch of branches) {
-  branch.querySelector('button').onclick = () => {
-    setTopic(branch, branch.querySelector('ul').hidden);
-    update();
-  };
-}
 toggleAll.onclick = () => {
   const open = toggleAll.textContent === 'Expand all';
   branches.filter(b => !b.hidden).forEach(b => setTopic(b,open));
@@ -219,10 +261,10 @@ function filterTopics() {
       if (!leaf.hidden) total++;
     }
     branch.hidden = leaves.every(li => li.hidden);
-    expand(branch, Boolean(term) || openTopics().has(branch));
+    expand(branch, Boolean(term) || openTopics().has(branches.indexOf(branch)));
   }
   tree.hidden = !total;
-  count.textContent = !term ? '' : total ? `Showing ${total} of ${detailCount} details` : 'No matches. Try “walnut” or “landing”.';
+  count.textContent = !term ? '' : total ? `Showing ${total} of ${detailCount} details` : mode === 'library' ? 'No matches. Try “bench” or “magnetic”.' : 'No matches. Try “walnut” or “landing”.';
   update();
 }
 query.oninput = filterTopics;
@@ -250,4 +292,5 @@ observer.observe(atlas.querySelector('.map-top'));
 observer.observe(viewport);
 window.addEventListener('resize', () => layout());
 document.fonts.ready.then(() => layout());
-syncMapMode();
+for (const button of modes) button.onclick = () => switchMap(button.dataset.map);
+switchMap('library');

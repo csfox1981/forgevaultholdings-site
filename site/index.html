@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Forge Vault Holdings | Founder-led software company</title>
-  <meta name="description" content="Forge Vault Holdings builds and operates software for problems we know firsthand. Explore BioPrint for health tracking and Send2Note for researching saved sources and keeping answers with their citations." />
+  <meta name="description" content="Forge Vault Holdings builds and operates software for problems we know firsthand. Explore BioPrint for health tracking and send2note for researching saved sources and keeping answers with their citations." />
 
   <meta property="og:site_name" content="Forge Vault Holdings" />
   <meta property="og:title" content="Forge Vault Holdings | Founder-led software company" />
-  <meta property="og:description" content="Forge Vault Holdings builds and operates software for problems we know firsthand. Explore BioPrint for health tracking and Send2Note for researching saved sources and keeping answers with their citations." />
+  <meta property="og:description" content="Forge Vault Holdings builds and operates software for problems we know firsthand. Explore BioPrint for health tracking and send2note for researching saved sources and keeping answers with their citations." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://forgevaultholdings.com/" />
   <!-- Must be an absolute URL and must actually exist — most scrapers do not follow
@@ -20,7 +20,7 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Forge Vault Holdings | Founder-led software company" />
-  <meta name="twitter:description" content="Forge Vault Holdings builds and operates software for problems we know firsthand. Explore BioPrint for health tracking and Send2Note for researching saved sources and keeping answers with their citations." />
+  <meta name="twitter:description" content="Forge Vault Holdings builds and operates software for problems we know firsthand. Explore BioPrint for health tracking and send2note for researching saved sources and keeping answers with their citations." />
   <meta name="twitter:image" content="https://forgevaultholdings.com/assets/og-v2.jpg" />
   <meta name="twitter:image:alt" content="A glowing anvil under a forge hammer in a dark industrial vault." />
   <script type="application/ld+json">
@@ -359,7 +359,7 @@
       .sw-hint { display: none; }
     }
   </style>
-  <link rel="stylesheet" href="portfolio.css?v=11" />
+  <link rel="stylesheet" href="portfolio.css?v=12" />
 </head>
 <body>
   <div id="top"></div>
@@ -466,7 +466,7 @@
           </section>
           <article class="product product--note" aria-labelledby="send2note-card">
             <p class="venture__label">Personal knowledge <span class="venture__status">Private beta</span></p>
-            <h3 id="send2note-card" tabindex="-1"><img src="assets/send2note.svg" alt="" width="56" height="56" />Send2Note</h3>
+            <h3 id="send2note-card" tabindex="-1"><img src="assets/send2note-wordmark.svg" alt="send2note" width="136" height="26"></h3>
             <p>Ask across saved videos, articles, PDFs and recordings. Check the source, then turn your findings into a document.</p>
             <div class="product__actions">
               <a class="sw-btn sw-btn--primary" href="https://send2note.com/#beta">Request beta access</a>
@@ -474,9 +474,9 @@
             </div>
             <small>Invitations go out in small groups.</small>
           </article>
-          <section id="note-panel" aria-label="Send2Note interactive demo" hidden>
+          <section id="note-panel" aria-label="send2note interactive demo" hidden>
             <div class="demo-heading" id="send2note-demo" tabindex="-1">
-              <strong>Send2Note demo</strong><span>Fictional data</span>
+              <strong>send2note demo</strong><span>Fictional data</span>
               <button type="button" class="copy-demo" aria-live="polite">Copy demo link</button>
               <button type="button" id="note-reset">Reset demo</button>
               <button type="button" class="close-demo">Close ×</button>
@@ -652,7 +652,7 @@
           },
         },
         {
-          id: 'workshop', label: 'Send2Note', badge: 'Private beta',
+          id: 'workshop', label: 'send2note', badge: 'Private beta',
           still: 'assets/workshop.webp',
           readingStill: 'assets/reading/workshop.jpg',
           clip:  'assets/vid/workshop.mp4?v=63e393c5b1712a60',
@@ -660,9 +660,9 @@
           clipPortrait: 'assets/vid/portrait/workshop.mp4?v=1ec7ed7997486a62',
           accent: '#79D8C7',
           copyHold: 0.14,
-          eyebrow: 'Send2Note · Private beta',
+          eyebrow: 'send2note · Private beta',
           title: 'Where did I see that?',
-          body: 'We kept replaying videos to find one detail. With Send2Note, we can ask our library, jump to the right moment and keep the answer with its source.',
+          body: 'We kept replaying videos to find one detail. With send2note, we can ask our library, jump to the right moment and keep the answer with its source.',
           cta: {
             primary: { label: 'Try the demo', href: '#send2note-demo' },
             secondary: { label: 'Request beta access', href: betaURL },
@@ -679,7 +679,7 @@
           scroll: 1.7, linger: 0.5,
           eyebrow: 'Our portfolio',
           title: 'Built from real needs.',
-          body: 'We wanted to understand our health and find the ideas we’d saved. Those everyday needs became BioPrint and Send2Note.',
+          body: 'We wanted to understand our health and find the ideas we’d saved. Those everyday needs became BioPrint and send2note.',
           cta: {
             primary:   { label: 'Explore both products', href: '#portfolio' },
             secondary: { label: 'About us',         href: '#about' },
@@ -739,7 +739,7 @@
         toggle.textContent = open ? 'Hide demo' : 'Guided demo';
       }
       if (hash === '#send2note-demo') {
-        import('./note-demo.js?v=12').then(module => module.mount(betaURL)).catch(() => {
+        import('./note-demo.js?v=13').then(module => module.mount(betaURL)).catch(() => {
           document.getElementById('note-app').textContent = 'Demo unavailable. Reload to retry.';
         });
       }

@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Send2Note — Find the answer and keep the source</title>
-<meta name="description" content="Ask questions across saved videos, articles, PDFs and recordings. Jump to the source, save findings and build a document in Send2Note.">
+<title>send2note — Find the answer and keep the source</title>
+<meta name="description" content="Ask questions across saved videos, articles, PDFs and recordings. Jump to the source, save findings and build a document in send2note.">
 <link rel="canonical" href="https://send2note.com/">
-<meta property="og:title" content="Send2Note — Where did I see that?">
+<meta property="og:title" content="send2note — Where did I see that?">
 <meta property="og:description" content="Ask your saved sources a question. Go straight to the moment or passage and keep it with the answer.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Send2Note">
+<meta property="og:site_name" content="send2note">
 <meta property="og:url" content="https://send2note.com/">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="/connected-s.svg" type="image/svg+xml" sizes="any">
-<link rel="stylesheet" href="/style.css?v=12">
-<script defer src="/map.js"></script>
+<link rel="stylesheet" href="/style.css?v=14">
+<script defer src="/map.js?v=13"></script>
 <script defer src="/site.js"></script>
-<script defer src="/chat.js?v=11"></script>
+<script defer src="/chat.js?v=14"></script>
 </head>
 <body>
 <header><nav class="wrap" aria-label="Primary">
-<a class="brand" href="/"><img class="wordmark" src="/send2note.svg" alt="Send2Note" width="136" height="26"></a>
+<a class="brand" href="/"><img class="wordmark" src="/send2note.svg" alt="send2note" width="136" height="26"></a>
 <a href="#how">How it works</a><a href="#chat">Research</a><a href="#mind-map">Mind map</a><a href="#groups">Groups</a><a href="#privacy">Privacy</a>
 <a class="member" href="https://send2note.app/">Open app ↗</a>
 <a class="open" href="#beta">Private beta →</a>
@@ -78,8 +78,8 @@
 <div class="chat-intro">
 <small>Interactive Research demo</small>
 <h2 id="chat-head">Ask your library.<br><em>Keep the sources.</em></h2>
-<p>Ask about one source or compare several. Save a useful reply as a finding, complete with its citations. In Send2Note, you can turn those findings into a document.</p>
-<p class="fine">Try a sample question, then choose Save finding. This demo uses prepared answers and clears your findings on reload.</p>
+<p>Ask about one source or compare several. Save the answers you need, then turn them into a workshop plan. Each finding keeps its original sources.</p>
+<p class="fine">Choose Save finding or create a plan from prepared examples. Your work stays in this tab until you reload.</p>
 </div>
 <div class="panel chat-box">
 <div class="chat-switch" role="group" aria-label="Research scope">
@@ -90,6 +90,8 @@
 </div>
 <div class="chat-context"><span id="chat-covers"></span><strong id="chat-context"></strong><button id="chat-reset">Restart</button></div>
 <div id="chat-thread" role="log" aria-label="Sample conversation" tabindex="0"></div>
+<div class="doc-tools"><button id="build-plan" aria-haspopup="dialog">Create document →</button>
+<button id="open-plan" aria-haspopup="dialog" hidden>View document</button></div>
 <details id="findings" hidden>
 <summary>Findings (<span id="finding-count">0</span>)</summary>
 <div id="finding-list"></div>
@@ -97,13 +99,28 @@
 <div class="chat-options"><small id="chat-prompt">Ask a follow-up</small><div id="chat-questions"></div></div>
 </div>
 </section>
+<dialog id="plan" aria-labelledby="plan-heading">
+<header><small>Research / Documents</small><button aria-label="Close document" id="close-doc">×</button></header>
+<h3 id="plan-heading" tabindex="-1">Create document</h3>
+<form id="plan-form">
+<label for="plan-title">Document title</label>
+<input id="plan-title" maxlength="80" required pattern=".*\S.*" value="My garage workshop">
+<fieldset><legend>Choose findings</legend><div id="choices"></div></fieldset>
+<button class="button" id="generate">Create document</button>
+</form>
+<div id="plan-result" hidden></div>
+</dialog>
 <section class="wrap section" id="mind-map" aria-labelledby="map-head">
 <small>Interactive mind map</small>
-<h2 id="map-head">See the video <em>at a glance.</em></h2>
-<p>Explore a branch or search for a detail. Select a timestamp to play that moment right here.</p>
+<h2 id="map-head">See how your <em>ideas connect.</em></h2>
+<div class="map-modes" role="group" aria-label="Map scope">
+<button aria-pressed="true" data-map="library">Entire library</button><button aria-pressed="false" data-map="video">One video</button>
+</div>
+<p id="map-help">Explore a topic across three workshop saves. Select a detail to check its source.</p>
 <div class="atlas">
 <div class="map-top">
-<h3 class="map-source"><span class="map-cover media"><a class="video-cover" href="https://www.youtube.com/watch?v=hFZFjoX2cGg"><img class="thumb" src="/img/hFZFjoX2cGg.jpg" width="480" height="270" loading="lazy" alt="A squirrel leaping across a backyard obstacle course"></a></span>
+<h3 id="library-heading"><small>Sample library · 3 saves</small>Garage workshop</h3>
+<h3 class="map-source" hidden><span class="map-cover media"><a class="video-cover" href="https://www.youtube.com/watch?v=hFZFjoX2cGg"><img class="thumb" src="/img/hFZFjoX2cGg.jpg" width="480" height="270" loading="lazy" alt="A squirrel leaping across a backyard obstacle course"></a></span>
 <a href="https://www.youtube.com/watch?v=hFZFjoX2cGg"><small>Mark Rober · Video</small>Backyard Squirrel Maze 1.0 – Ninja Warrior Course</a></h3>
 <div class="map-tools">
 <input id="map-query" type="search" aria-label="Find in map" placeholder="Find in map">
@@ -145,10 +162,10 @@
 </section>
 <section class="wrap split section" id="beta" aria-labelledby="beta-title" tabindex="-1">
   <div>
-    <small class="beta-brand"><img class="wordmark" src="/send2note.svg" alt="Send2Note" width="136" height="26"> Private beta</small>
+    <small class="beta-brand"><img class="wordmark" src="/send2note.svg" alt="send2note" width="136" height="26"> Private beta</small>
     <h2 id="beta-title">Try it with<br><em>three saves.</em></h2>
     <p>Bring three sources on a topic you care about. Ask one question and check where the answer came from.</p>
-    <p class="fine"><a href="#how">See how it works</a> · <a href="mailto:admin@forgevaultholdings.com?subject=Send2Note%20beta">Ask a question</a></p>
+    <p class="fine"><a href="#how">See how it works</a> · <a href="mailto:admin@forgevaultholdings.com?subject=send2note%20beta">Ask a question</a></p>
   </div>
   <div class="beta-panel">
     <p class="fine" id="local-beta" hidden>Local preview · Use a fictional email. No invitation will be sent.</p>
@@ -177,7 +194,7 @@
 <section class="wrap" id="privacy"><div><h3>Your research is personal.</h3>
 <p>Your saves stay private until you choose to share them. We process them on infrastructure we operate. Third-party cloud AI is off by default. If you turn it on, content may go to an outside provider.</p>
 <p>You can export your library as Markdown. <a class="teal" href="https://send2note.app/privacy">Read the app privacy policy ↗</a></p></div>
-<div><strong>Beta registration and this site</strong><p>This site stores your email, request date, invitation status and optional answer in Cloudflare D1 to manage beta invitations. To withdraw your request, <a class="teal" href="mailto:admin@forgevaultholdings.com?subject=Withdraw%20Send2Note%20request">contact Forge Vault</a>. The form uses your IP address for rate limiting. We don’t add you to a marketing list. The thumbnails load here. Selecting a video loads YouTube’s embedded player.</p></div></section>
+<div><strong>Beta registration and this site</strong><p>This site stores your email, request date, invitation status and optional answer in Cloudflare D1 to manage beta invitations. To withdraw your request, <a class="teal" href="mailto:admin@forgevaultholdings.com?subject=Withdraw%20send2note%20request">contact Forge Vault</a>. The form uses your IP address for rate limiting. We don’t add you to a marketing list. The thumbnails load here. Selecting a video loads YouTube’s embedded player.</p></div></section>
 </main>
 <dialog class="article-reader" id="garage-summary" aria-labelledby="garage-title">
 <form method="dialog"><small>This Old House · Article summary</small><button aria-label="Close article summary">×</button></form>
@@ -214,7 +231,7 @@
 </dialog>
 <footer class="wrap">
 <div class="footer-owner">
-<a class="brand" href="/"><img class="wordmark" src="/send2note.svg" alt="Send2Note" width="136" height="26"></a>
+<a class="brand" href="/"><img class="wordmark" src="/send2note.svg" alt="send2note" width="136" height="26"></a>
 <p>Owned by <a href="https://www.forgevaultholdings.com/">Forge Vault Holdings LLC</a></p>
 </div>
 <a href="#chat">Research</a><a href="#mind-map">Mind map</a><a href="#groups">Groups</a><a href="#beta">Request beta access</a>
