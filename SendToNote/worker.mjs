@@ -23,7 +23,10 @@ export default {
     const ok = () => reply(200, 'Request received. We’ll email you if a spot opens up.');
     const entry = optedOut(request) ? null : request.headers.get('X-Beta-Entry');
     function outcome(event, response) {
-      if (entry) count(env,ctx,event,entry);
+      if (entry) {
+        count(env,ctx,event,entry);
+        if (event === 'new') count(env,ctx,'assisted',request.headers.get('X-Beta-Demo'));
+      }
       return response;
     }
     try {

@@ -30,3 +30,7 @@ simple = { limit = 8, period = 60 }
 name = "COUNTERS"
 namespace_id = "70126"
 simple = { limit = 90, period = 60 }
+
+# Keep the local request origin intact when testing cross-site demo events.
+[dev]
+host = "127.0.0.1"

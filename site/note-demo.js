@@ -95,6 +95,7 @@ export function mount(betaURL){
   }
   function tour(n){
     step=n;
+    if (n===1 || n===7) document.dispatchEvent(new Event(n===1?'note-tour-start':'note-tour-end'));
     if(n===1){
       view='Save';
     }

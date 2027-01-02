@@ -3,6 +3,7 @@ import {createServer} from 'node:http';
 import {production,local,reportSource} from './beta-source.mjs';
 
 const live = process.argv[2] === '--production';
+const port = !live && process.env.BETA_PREVIEW === '1' ? 8801 : 8798;
 const source = live ? 'Production D1' : 'Local test data';
 const report = live ? reportSource(production) : reportSource(await local(process.argv[2]),0);
 const labels = {direct:'Direct / other',forge:'Forge Vault',hero:'Hero',header:'Navigation',research:'Research',map:'Mind map',groups:'Groups',footer:'Footer'};
@@ -11,6 +12,8 @@ function render(days,{summary,rows,start,today,registrations}) {
     n + (row.event === event && (!entry || entry === row.entry) ? row.n : 0), 0);
   const percent = (n,d) => d ? (100*n/d).toFixed(1)+'%' : '—';
   const stages = [['page','Page loads'],['view','Form views'],['start','Form starts'],['new','Tracked signups']];
+  const demos = [['video','send2note video'],['save','First save'],['forge_video','Forge Vault video'],['forge_tour','Forge Vault tour']];
+  const activationDays = rows.filter(row=>row.event==='activated' && row.entry==='app').length;
   const peak = Math.max(1,...stages.map(([event]) => count(event)));
   return `<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -42,6 +45,19 @@ table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:
 <p>${start===today?today:start+' to '+today} UTC · Signups include everyone. Conversion rates use only tracked events.</p>
 <section class="grid"><div>${stages.map(([event,label])=>`<div class="row">${label}<i><span style="width:${100*count(event)/peak}%"></span></i><b>${count(event)}</b></div>`).join('')}</div>
 <div><small>Form conversion</small><strong>${percent(count('new'),count('view'))}</strong><p>${count('view')?'Tracked new signups divided by form views. Repeat requests are excluded.':'No tracked form views in this period.'}</p></div></section>
+<section><h2>Demo engagement</h2>
+<table><thead><tr><th>Demo</th><th>Starts</th><th>Ends</th><th>End rate</th><th>New</th></tr></thead><tbody>
+${demos.map(([key,label])=>{
+  const starts = count('demo_start',key), ends = count('demo_end',key);
+  return `<tr><th>${label}</th><td>${starts}</td><td>${ends}</td><td>${percent(ends,starts)}</td><td><b>${count('assisted',key)}</b></td></tr>`;
+}).join('')}</tbody></table>
+<p>Each demo counts once per page load. Ends count reaching the end of a video, saving the sample review or reaching step 7 of the tour.</p>
+<p>New counts signups credited to the last demo started before filling out the form. Forge Vault links carry that credit across sites. These signups are already included in tracked conversions.</p>
+</section>
+<section><h2>Invitation follow-through</h2>
+<div class="grid"><div>Invited to date <b>${summary.registered-summary.waiting}</b></div>
+<div>First sign-ins <b>${activationDays ? count('activated','app') : 'Unavailable'}</b></div></div>
+<p>${activationDays ? 'Verified by the app for '+activationDays+' of '+days+' days in this period.' : 'No activation report from the app for this period. Only a confirmed first sign-in by an invited member counts.'}</p></section>
 <section><h2>Tracked activity by entry point</h2>
 <table><thead><tr><th>Entry</th><th>Clicks</th><th>Views</th><th>Starts</th><th>New</th></tr></thead><tbody>
 ${Object.entries(labels).map(([key,label])=>`<tr><th>${label}</th>${['click','view','start','new'].map(ev=>`<td>${['direct','forge'].includes(key)&&ev==='click'?'—':count(ev,key)}</td>`).join('')}</tr>`).join('')}</tbody></table>
@@ -52,9 +68,9 @@ ${[['repeat','Repeat requests'],['invalid','Email corrections needed'],['rejecte
 }
 
 createServer(async (req,res) => {
-  if (req.headers.host !== '127.0.0.1:8798' || req.method !== 'GET') return res.writeHead(403).end();
+  if (req.headers.host !== '127.0.0.1:'+port || req.method !== 'GET') return res.writeHead(403).end();
   if (!req.url.startsWith('/') || (req.headers['sec-fetch-site'] === 'cross-site' && req.headers['sec-fetch-mode'] !== 'navigate')) return res.writeHead(403).end();
-  const url = new URL('http://127.0.0.1:8798'+req.url);
+  const url = new URL('http://127.0.0.1:'+port+req.url);
   if (url.pathname !== '/') return res.writeHead(404).end();
   const requested = Number(url.searchParams.get('days'));
   const days = [1,7,30].includes(requested) ? requested : 7;
@@ -72,4 +88,4 @@ createServer(async (req,res) => {
       <p>Check ${live?'your network and Wrangler D1 access':'the local database'}. Retrying in one minute.</p>
       <a href="?days=${days}&amp;refresh=1">Retry now</a>`);
   }
-}).listen(8798,'127.0.0.1',()=>console.log(source+' report http://127.0.0.1:8798/'));
+}).listen(port,'127.0.0.1',()=>console.log(source+' report http://127.0.0.1:'+port+'/'));

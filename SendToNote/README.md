@@ -83,3 +83,12 @@ Only successful new inserts contribute to the conversion numerator. Repeat reque
     GROUP BY day, entry, event ORDER BY day DESC, entry, event;
 
 Run `node check-beta.mjs` to test with in-memory migrations. The counter-unavailable warning is intentional. In local QA, submit one fictional email twice, verify one new and one repeat, test invalid input, open a demo from confirmation and check the report. Desktop and iPhone 17 simulator Safari layouts and Android Chrome keyboard submission, correction, repeat handling and onboarding were checked locally. Production registration, repeat submission and event counting were verified with a temporary synthetic registration and the test data was removed. Full iOS keyboard submission and assistive speech remain untested.
+
+### Demo conversion reporting
+
+For a second local report alongside production, run `BETA_PREVIEW=1 node beta-report.mjs /private/tmp/s2n-review/db` from SendToNote with the same test state directory as Wrangler. Open http://127.0.0.1:8801/. Keep the local Forge Vault and marketing origins on 127.0.0.1 ports 4325 and 8797. Wrangler's dev host setting prevents rewriting requests to the production domain during origin checks.
+
+- Count the first playing and ended events per video per page. Seeking to the end can trigger an end. The first-save example counts the capture action and saving the sample. The guided tour counts entering steps 1 and 7.
+- The last demo started before form input gets credit for a successful new insertion. Forge Vault appends a fixed via label to its beta links. Shared links, blocked events and UTC boundaries can separate starts from signups. Demo credit and entry point credit describe the same registrations. Never sum them.
+- Recheck by playing each video through its ending, trying the save flow and reaching step 7 on Forge Vault. Follow the access links using distinct example.invalid addresses. Each journey should add one start, one end and one credited new signup. A repeat email should add no new signup. DNT or GPC should suppress the counters.
+- Activation requires the app backend to supply verified totals. Reserve one beta_counts row per UTC day with event activated and entry app. The trusted producer must count each invited account on its first successful sign-in only, including across sign-in providers. Replace the day's total on retry. Supply a zero for a verified empty day and omit unknown days. The public endpoint rejects activation events. The report shows coverage and never infers sign-ins from invitations or link clicks.

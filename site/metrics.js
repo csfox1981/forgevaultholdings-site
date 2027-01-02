@@ -18,6 +18,36 @@
       referrerPolicy:'no-referrer', mode:'same-origin' }).catch(() => {});
   }
 
+  // Only fixed milestones go to the separate send2note aggregate report.
+  const endpoint = local ? 'http://127.0.0.1:8797/api/count' : 'https://send2note.com/api/count';
+  function milestone(event, demo) {
+    const key = event + '/' + demo;
+    if (seen.has(key)) return;
+    seen.add(key);
+    fetch(endpoint, {method:'POST', body:key, mode:'no-cors', keepalive:true,
+      credentials:'omit', referrerPolicy:'origin'}).catch(() => {});
+  }
+  let lastDemo;
+  function begin(demo) {
+    lastDemo = demo;
+    milestone('demo_start',demo);
+    for (const link of document.querySelectorAll('a[href$="#beta"]')) {
+      const url = new URL(link.href);
+      if (url.origin !== new URL(endpoint).origin) continue;
+      url.searchParams.set('via',demo);
+      link.href = url.href;
+    }
+  }
+  const promo = document.querySelector('#promo video');
+  promo.addEventListener('playing',()=>begin('forge_video'));
+  promo.addEventListener('ended',()=>milestone('demo_end','forge_video'));
+  document.addEventListener('note-tour-start',()=>begin('forge_tour'));
+  document.addEventListener('note-tour-end',()=>milestone('demo_end','forge_tour'));
+  // The tour creates its final access link dynamically.
+  document.addEventListener('click',e=>{
+    if (lastDemo && e.target.closest('#sn-guide a')) begin(lastDemo);
+  },true);
+
   const sections = [...document.querySelectorAll('.sw-copy'), document.querySelector('.venture__intro .product'),
     document.querySelector('.tour'), document.querySelector('.closing')];
   const names = ['home','why','bioprint','workshop','hall','portfolio','demo','contact'];

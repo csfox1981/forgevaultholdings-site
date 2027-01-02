@@ -12,14 +12,30 @@ if (location.hostname === '127.0.0.1') forgeOrigins.push('http://127.0.0.1:4325'
 let entry = forgeOrigins.some(origin => document.referrer.startsWith(origin + '/')) ? 'forge' : 'direct';
 const seen = new Set();
 function tally(event, source = entry) {
-  if (!measuring || seen.has(event)) return;
-  seen.add(event);
+  const key = event.startsWith('demo_') ? event + '/' + source : event;
+  if (!measuring || seen.has(key)) return;
+  seen.add(key);
   fetch('/api/count', {
     method:'POST', body:event + '/' + source, keepalive:true, credentials:'omit',
     referrerPolicy:'origin'
   }).catch(() => {});
 }
 
+// Attribute at most one demo to each new signup. Freeze at the first form input.
+const via = new URLSearchParams(location.search).get('via');
+let lastDemo = ['forge_video','forge_tour'].includes(via) ? via : null;
+if (lastDemo) entry = 'forge';
+function beginDemo(name) {
+  if (!seen.has('start')) lastDemo = name;
+  tally('demo_start', name);
+}
+const promoVideo = document.querySelector('#promo video');
+promoVideo.addEventListener('playing',()=>beginDemo('video'));
+promoVideo.addEventListener('ended',()=>tally('demo_end','video'));
+document.querySelector('#capture').addEventListener('click',event=>{
+  if (event.target.closest('[data-action="capture"]')) beginDemo('save');
+  if (event.target.closest('[data-action="save"]')) tally('demo_end','save');
+});
 tally('page');
 for (const link of document.querySelectorAll('[data-beta]')) {
   link.addEventListener('click', event => {
@@ -71,6 +87,7 @@ form.addEventListener('submit', async event => {
   try {
     const headers = {'Content-Type':'application/json'};
     if (measuring) headers['X-Beta-Entry'] = entry;
+    if (measuring && lastDemo) headers['X-Beta-Demo'] = lastDemo;
     const response = await fetch(form.action, {
       method:'POST', headers,
       body:JSON.stringify(Object.fromEntries(new FormData(form))),
