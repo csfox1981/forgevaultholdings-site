@@ -13,7 +13,7 @@
     <img src="/img/garage.jpg" alt="Tools organized above a workbench">
     <div><small>This Old House · Article</small><strong>Read This Before You Organize Your Garage</strong></div>
   </div>`;
-  const icon = '<img src="/connected-s.svg" width="22" height="22" alt="">';
+  const icon = '<img src="/bookmark-icon.svg" width="22" height="22" alt="">';
   const note = 'Find labels I can move when I rearrange the drawers.';
   let route = /iPhone|iPod/.test(navigator.userAgent) ? 'iphone'
     : /Android|iPad/.test(navigator.userAgent) || matchMedia('(pointer: coarse)').matches ? 'browser' : 'chrome';
