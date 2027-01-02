@@ -8,7 +8,11 @@ nav,footer,.actions,.types,.types span,.brand,.button,.ask,.citation,.tabs{displ
 nav,footer{padding:22px 0;gap:clamp(20px,3vw,50px);font-weight:550;font-size:14px}
 header{border-bottom:1px solid var(--line)}
 h1,h2,h3,.brand{font:normal 32px/1.08 Georgia,serif;letter-spacing:-.045em;margin:0}
-.brand{margin-right:auto;font-size:28px;font-weight:bold;gap:8px}
+.brand{margin-right:auto;min-height:44px;width:fit-content}
+.wordmark{display:block;width:168px;height:auto}
+.beta-brand .wordmark{width:130px}
+@media(max-width:960px){.brand .wordmark{width:clamp(130px,39vw,150px)}}
+@media(max-width:375px){.beta-brand .wordmark{width:115px}}
 .brand:hover{text-decoration:none}
 .open,.button{padding:11px 20px;border:1px solid var(--sea);border-radius:10px;color:var(--sea)}
 .button{background:var(--sea);color:var(--bg);font:inherit;font-weight:650;justify-content:center;cursor:pointer;min-height:50px}
