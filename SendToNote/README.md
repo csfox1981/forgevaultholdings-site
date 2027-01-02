@@ -56,3 +56,12 @@ Local coverage against 529bd6f included desktop creation, editing, reopening, ci
 ### Wordmark review
 
 Use lowercase `send2note` in interface text and metadata. The connected-S wordmark in `public/send2note.svg` also ships as `../site/assets/send2note-wordmark.svg` so the Forge Vault tour works independently. Run `node SendToNote/check-brand.mjs` from the repository root after changing either copy. The local check covered the desktop tour through document creation and compared both mobile headers and beta branding on iPhone 17 Safari and Android API 36 Chrome.
+
+### Phase 11D first-save demo
+
+Open `/#first-save` directly or choose Try your first save under How it works or Private beta. The simulated routes use one sample article, no clipboard access, account, extension installation or device shortcut. The saved sample lasts until reload.
+
+- Check Chrome extension → Open extension → Save article. Close the dialog and reopen from the beta panel. The note should still appear.
+- Choose iPhone → Share → Save to send2note. Uncheck the note, save and verify it is absent.
+- Choose Browser → Copy link → Add → Paste sample link → Save article. Ask about this article should select Article in Research. Save the finding and create a document with the article citation.
+- Local checks covered desktop Chrome and iPhone simulations through Research, document creation, Android API 36 Chrome browser capture through Research and iPhone 17 Simulator Safari layout and route selection. Actual installed integrations and full iOS touch flow remain unverified.

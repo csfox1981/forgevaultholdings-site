@@ -5,7 +5,7 @@ import worker from './worker.mjs';
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8');
 const forge = read('../site/index.html');
 const marketing = read('public/index.html');
-for (const source of [forge, marketing, read('public/chat.js'), read('../site/note-demo.js')]) {
+for (const source of [forge, marketing, read('public/chat.js'), read('public/capture.js'), read('../site/note-demo.js')]) {
   assert.match(source, /send2note/);
   assert.doesNotMatch(source, /Send2Note|SEND2NOTE/);
   assert.doesNotMatch(source, /SendToNote|SENDTONOTE|https:\/\/(www\.)?sendtonote\.com/);
