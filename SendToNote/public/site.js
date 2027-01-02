@@ -126,7 +126,7 @@ closeVideo.onclick = () => {
 document.addEventListener('click', event => {
   const link = event.target.closest('a[href^="https://www.youtube.com/watch"]');
   if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-  const media = link.closest('article, .demo, #mind-map')?.querySelector('.media');
+  const media = link.closest('article, .recipe, #mind-map')?.querySelector('.media');
   if (!media) return;
   const params = new URL(link.href).searchParams;
   const video = params.get('v');
@@ -210,3 +210,6 @@ for (const link of document.querySelectorAll('[data-summary]')) {
     summary.scrollTop = 0;
   });
 }
+
+// The poster and the text action open the same on-demand player.
+document.querySelector('.laptop-film').onclick = () => document.querySelector('#watch-promo').click();

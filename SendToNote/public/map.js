@@ -39,7 +39,13 @@ const libraryTopics = [
     ['Reserve 4 ft of depth for the bench', 'pdf']
   ]]
 ];
-const sourceNames = {pdf:'PDF · p. 4', article:'Article', video:'Video · 3:18'};
+const laptopTopics = [
+  ['Test conditions', null, [['Display set to 200 nits','aero'],['Same film on repeat','field']]],
+  ['Flight time', null, [['2h 22m to spare','aero'],['1h 12m short','field']]],
+  ['Buying priorities', null, [['14 hours of playback','goal'],['Compact charger','goal']]],
+  ['Battery life', null, [['16h 22m of playback','aero'],['12h 48m of playback','field']]]
+];
+const sourceNames = {aero:'Aero 14 · 8:42',field:'Field 13 · 5:18',goal:'Checklist',pdf:'PDF · p. 4', article:'Article', video:'Video · 3:18'};
 const modes = document.querySelectorAll('[data-map]');
 const videoTitle = document.querySelector('.map-source');
 const videoRoot = document.querySelector('.root').textContent;
@@ -67,16 +73,22 @@ function switchMap(next) {
     backstory.remove();
   }
   mode = next;
-  const library = mode === 'library';
-  const topics = library ? libraryTopics : videoTopics;
+  const laptops = mode === 'laptops';
+  const library = mode !== 'video';
+  const topics = laptops ? laptopTopics : library ? libraryTopics : videoTopics;
   detailCount = topics.reduce((sum, topic) => sum + topic[2].length, 0);
   for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.map === mode));
   videoTitle.hidden = library;
   document.querySelector('#library-heading').hidden = !library;
-  document.querySelector('#map-help').textContent = library
+  document.querySelector('#library-heading').lastChild.textContent = laptops ? 'Laptop comparison' : 'Garage workshop';
+  const compare = document.querySelector('.map-invite [data-project]');
+  compare.hidden = !laptops;
+  document.querySelector('#map-help').textContent = laptops
+    ? 'Explore two fictional video reviews and a buying checklist. Select a result to read the original excerpt.'
+    : library
     ? 'Explore a topic across three workshop saves. Select a detail to check its source.'
     : 'Explore the maze or search for a detail. Select a timestamp to play that moment here.';
-  root.textContent = library ? 'Garage workshop' : videoRoot;
+  root.textContent = laptops ? 'Which laptop lasts the flight?' : library ? 'Garage workshop' : videoRoot;
   tree.querySelector('.branches').innerHTML = topics.map(([title, seconds, details], index) => `
     <div class="branch">
       <div class="topic">${library ? '' : timestamp(title, seconds)}
@@ -264,7 +276,7 @@ function filterTopics() {
     expand(branch, Boolean(term) || openTopics().has(branches.indexOf(branch)));
   }
   tree.hidden = !total;
-  count.textContent = !term ? '' : total ? `Showing ${total} of ${detailCount} details` : mode === 'library' ? 'No matches. Try “bench” or “magnetic”.' : 'No matches. Try “walnut” or “landing”.';
+  count.textContent = !term ? '' : total ? `Showing ${total} of ${detailCount} details` : mode === 'laptops' ? 'No matches. Try “battery” or “flight”.' : mode === 'library' ? 'No matches. Try “bench” or “magnetic”.' : 'No matches. Try “walnut” or “landing”.';
   update();
 }
 query.oninput = filterTopics;
@@ -293,4 +305,5 @@ observer.observe(viewport);
 window.addEventListener('resize', () => layout());
 document.fonts.ready.then(() => layout());
 for (const button of modes) button.onclick = () => switchMap(button.dataset.map);
-switchMap('library');
+for (const link of document.querySelectorAll('[data-map-link]')) link.onclick = () => switchMap('laptops');
+switchMap('laptops');

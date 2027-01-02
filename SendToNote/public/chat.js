@@ -1,11 +1,22 @@
-// Guided conversations use the same public examples as How it works.
+// Fictional laptop comparison and separate workshop sources.
 (() => {
   const sources = {
+    aero: {label:'Aero 14 · 8:42',cover:'laptop-reviews.webp',excerpt:'With the screen set to 200 nits, we ran the same film on a loop. The Aero lasted 16 hours and 22 minutes.'},
+    field: {label:'Field 13 · 5:18',excerpt:'At 200 nits the Field finished the same video loop in 12 hours and 48 minutes.'},
+    goal: {label:'Buying checklist',excerpt:'I want at least 14 hours of playback for the flight and a compact charger. Compare the tests at the same brightness.'},
     pdf: { label: 'Workbench plans · p. 4', cover: 'workbench.png' },
     article: { label: 'This Old House · Article', cover: 'garage.jpg' },
     video: { label: '▶ Toolbox labels · 3:18', cover: 'DD67yJbQZtU.jpg' }
   };
   const chats = {
+    laptops: {
+      title:'Two reviews + checklist',
+      turns:[
+        ['Which laptop lasts a 14-hour flight?', 'The Aero 14 lasts 16h 22m. The Field 13 lasts 12h 48m. Only the Aero meets your 14-hour playback goal.', 'aero','field','goal'],
+        ['How much time would I have left?', 'The Aero has 2h 22m to spare. The Field would run out 1h 12m before landing.', 'aero','field','goal'],
+        ['Were the tests comparable?', 'Yes. Both reviewers played the same film on repeat at 200 nits. A day of work or gaming could give different results.', 'aero','field']
+      ]
+    },
     pdf: {
       title: 'Folding workbench · PDF',
       turns: [
@@ -48,6 +59,14 @@
   viewer.onclose = () => content.replaceChildren();
 
   function showSource(key) {
+    if (sources[key].excerpt) {
+      viewer.querySelector('strong').textContent = sources[key].label;
+      content.replaceChildren();
+      add(content, 'small', key === 'goal' ? 'Sample note' : 'Fictional review · Transcript excerpt', '');
+      add(content, 'blockquote', sources[key].excerpt, '');
+      viewer.showModal();
+      return;
+    }
     if (key === 'article') {
       const article = document.querySelector('#garage-summary');
       article.showModal();
@@ -77,8 +96,9 @@
     return el;
   }
 
-  let scope = 'pdf';
-  const findings = new Set();
+  let scope = 'laptops';
+  const projects = {laptops:{findings:new Set()},workshop:{findings:new Set()}};
+  let findings;
   const drawer = document.querySelector('#findings');
   const list = document.querySelector('#finding-list');
 
@@ -131,6 +151,9 @@
   const generate = plan.querySelector('#generate');
   // Prepared plan sections use the citations on the exact turn selected.
   const sections = new Map([
+    [chats.laptops.turns[0], ['Recommendation','Choose the Aero 14 for the flight. Its 16h 22m playback result clears the 14-hour target. The Field 13 ran for 12h 48m.']],
+    [chats.laptops.turns[1], ['Battery margin','The Aero clears the target by 2h 22m. The Field falls short by 1h 12m.']],
+    [chats.laptops.turns[2], ['Test conditions','Both reviews used the same video loop at 200 nits. Playback results may differ from everyday use.']],
     [chats.article.turns[0], ['Sketch the layout', 'Clear out unused items and sketch a floor plan before buying storage. Use clear bins on open shelves.']],
     [chats.pdf.turns[0], ['Measure the footprint', 'Reserve 6 ft 6¼ in of width and 4 ft of depth for the open bench. Use the drawing on page 4 for precise measurements.']],
     [chats.pdf.turns[1], ['Check side clearance', 'Centering the bench in a seven-foot gap leaves just under 3 inches on each side.']],
@@ -144,8 +167,8 @@
     [chats.video.turns[2], ['Adapt labels for wood', 'One adaptation of the video idea is to add steel strips to wooden drawers so magnetic labels can grip them.']],
     [chats.library.turns[1], ['Reorganize with less fuss', 'Move magnetic labels with tools when rearranging steel drawers.']]
   ]);
-  const samples = [chats.pdf.turns[0], chats.article.turns[1], chats.video.turns[0]];
-  let snapshot;
+  const workshopSamples = [chats.pdf.turns[0], chats.article.turns[1], chats.video.turns[0]];
+  let snapshot, samples, project;
   let selection;
 
   function display(editing) {
@@ -199,7 +222,7 @@
   form.onsubmit = event => {
     event.preventDefault();
     if (!selection.size || !title.value.trim()) return;
-    snapshot = {title:title.value.trim(), turns:[...selection]};
+    snapshot = project.snapshot = {title:title.value.trim(), turns:[...selection]};
     reopen.hidden = false;
     build.textContent = 'Edit document →';
     readPlan();
@@ -239,11 +262,28 @@
 
   function select(key) {
     scope = key;
+    const laptops = scope === 'laptops';
+    project = laptops ? projects.laptops : projects.workshop;
+    samples = laptops ? chats.laptops.turns : workshopSamples;
+    title.defaultValue = laptops ? 'Laptop buying recommendation' : 'My garage workshop';
+    document.querySelector('.chat-intro p').textContent = laptops
+      ? laptopIntro : 'Explore a garage article, a video and a PDF. Save findings from any of these sources to build a workshop plan.';
+    if (findings !== project.findings) {
+      findings = project.findings;
+      snapshot = project.snapshot;
+      reopen.hidden = !snapshot;
+      build.textContent = snapshot ? 'Edit document →' : findings.size ? 'Create document (' + findings.size + ') →' : 'Create document →';
+      list.replaceChildren();
+      for (const finding of findings) showAnswer(list, finding);
+      document.querySelector('#finding-count').textContent = findings.size;
+      drawer.hidden = !findings.size;
+      drawer.open = false;
+    }
     for (const button of switches) button.setAttribute('aria-pressed', String(button.dataset.scope === scope));
     document.querySelector('#chat-context').textContent = chats[scope].title;
     const covers = document.querySelector('#chat-covers');
     covers.replaceChildren();
-    for (const source of scope === 'library' ? Object.keys(sources) : [scope]) {
+    for (const source of laptops ? ['aero'] : scope === 'library' ? ['pdf','article','video'] : [scope]) {
       const img = new Image();
       img.alt = '';
       img.src = '/img/' + sources[source].cover;
@@ -255,6 +295,9 @@
     thread.scrollTop = thread.scrollHeight;
     prompts();
   }
+  const laptopIntro = document.querySelector('.chat-intro p').textContent;
+  for (const button of document.querySelectorAll('.test-links [data-source]')) button.onclick = () => showSource(button.dataset.source);
+  for (const link of document.querySelectorAll('[data-project]')) link.onclick = () => select(link.dataset.project);
   for (const button of switches) button.onclick = () => select(button.dataset.scope);
   reset.onclick = () => { chats[scope].history = [0]; select(scope); };
   select(scope);

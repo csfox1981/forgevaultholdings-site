@@ -415,3 +415,25 @@ h1{font-size:clamp(54px,14vw,82px)}
   #beta h3 {font-size:23px;margin-bottom:12px}
   #beta .beta-panel {padding:16px}
 }
+
+/* Laptop comparison */
+.laptop-film{padding:0;background:var(--paper);cursor:pointer;color:var(--ink)}
+.laptop-film span{position:absolute;bottom:14px;left:14px;background:#091719de;border:1px solid #ffffff38;border-radius:30px;padding:9px 15px;font:600 14px system-ui}
+.laptop-film:hover span{background:var(--sea);color:var(--bg)}
+.test-links{display:flex;flex-wrap:wrap;gap:9px}
+.test-links button{border:1px solid #305751;background:var(--wash);color:var(--sea);border-radius:9px;font:600 14px system-ui;padding:10px;cursor:pointer;min-height:44px}
+.test-links button:hover{border-color:var(--sea)}
+.journey article>div{height:100%;display:flex;flex-direction:column;align-items:flex-start}
+.journey article p{margin-bottom:16px}
+.journey article :is(a,.button){margin-top:auto;display:flex;align-items:center;min-height:48px}
+#more-examples{background:#192426}
+.recipe{margin-top:20px}
+.recipe summary{cursor:pointer;color:var(--sea);padding:12px 0}
+.recipe .media{max-width:460px}
+#chat-source div:has(blockquote){padding:24px;border-top:1px solid var(--line)}
+#chat-source blockquote{margin:16px 0;font:normal clamp(20px,3vw,30px)/1.45 Georgia,serif}
+#beta form #signin-help{font-size:14px;margin:5px 0 10px}
+#beta .beta-devices{font-size:15px}
+@media(min-width:491px){.chat-switch{grid-template-columns:1.2fr .8fr .9fr 1fr 1.4fr}}
+@media(max-width:540px){.test-links button{flex:1;padding:7px;font-size:13px}.demo{min-width:0;width:100%}.map-invite a{display:block;padding:10px 0;white-space:normal}}
+@media(max-width:490px){.chat-switch button:first-child{grid-column:1/-1}}

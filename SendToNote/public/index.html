@@ -20,11 +20,11 @@
 <meta name="twitter:image" content="https://send2note.com/img/send2note-share-v1.png">
 <meta name="twitter:image:alt" content="send2note — Where did I see that? Ask your library. Find the source. A saved video, article and recording sit beside the bookmark icon.">
 <link rel="icon" href="/bookmark-icon.svg" type="image/svg+xml" sizes="any">
-<link rel="stylesheet" href="/style.css?v=16">
-<script defer src="/map.js?v=13"></script>
-<script defer src="/site.js?v=17"></script>
-<script defer src="/chat.js?v=14"></script>
-<script defer src="/capture.js?v=2"></script>
+<link rel="stylesheet" href="/style.css?v=12ab">
+<script defer src="/map.js?v=12ab"></script>
+<script defer src="/site.js?v=12ab"></script>
+<script defer src="/chat.js?v=12ab"></script>
+<script defer src="/capture.js?v=12ab"></script>
 <link rel="stylesheet" href="/promo/player.css">
 <script defer src="/promo/player.js"></script>
 </head>
@@ -41,21 +41,24 @@
 </dialog>
 <header><nav class="wrap" aria-label="Primary">
 <a class="brand" href="/"><img class="wordmark" src="/send2note.svg" alt="send2note" width="136" height="26"></a>
-<a href="#how">How it works</a><a href="#chat">Research</a><a href="#mind-map">Mind map</a><a href="#groups">Groups</a><a href="#privacy">Privacy</a>
-<a class="member" href="https://send2note.app/">Open app ↗</a>
+<a href="#how">How it works</a><a href="#mind-map">Mind map</a><a href="#chat">Research</a><a href="#groups">Groups</a><a href="#privacy">Privacy</a>
+<a class="member" href="https://send2note.app/">Sign in ↗</a>
 <a class="open" data-beta="header" href="#beta">Private beta →</a>
 </nav></header>
 <main>
 <section class="wrap hero">
 <div><h1>Where did I<br><em>see that?</em></h1>
-<p class="pitch">Save videos, articles, PDFs and recordings. Ask a question across your library, check the exact moment or passage and build a document with your sources attached.</p>
+<p class="pitch">Save videos, articles and PDFs. Ask a question across your library and jump straight to the moment or passage behind the answer.</p>
 <div class="actions"><a class="button" data-beta="hero" href="#beta">Request beta access <span>→</span></a><button type="button" id="watch-promo" aria-haspopup="dialog" aria-controls="promo" hidden>Watch demo <span>0:26</span></button></div>
 </div>
 <div class="demo">
-<span class="photo media"><a class="video-cover" href="https://www.youtube.com/watch?v=RvjrodC-EMo&amp;t=47s"><img class="thumb" src="/img/RvjrodC-EMo.jpg" width="480" height="270" fetchpriority="high" alt="Watch Jamie Oliver’s roast potato tip at 47 seconds"></a></span>
-<div class="ask panel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>How does Jamie get his roast potatoes so crispy?</div>
-<div class="answer panel"><small>✦ &nbsp; From your library</small><p>He lets the potatoes steam in a colander after draining them. The <mark>fluffy edges crisp up</mark> in the oven.</p>
-<a class="citation" href="https://www.youtube.com/watch?v=RvjrodC-EMo&amp;t=47s"><span>▶ &nbsp;0:47</span> Perfect Roast Potato Recipes &amp; Ideas | Jamie Oliver</a></div>
+<button type="button" class="photo laptop-film" aria-label="Watch the 26-second laptop comparison demo" aria-haspopup="dialog">
+<img class="thumb" src="/img/laptop-reviews.webp" width="1080" height="608" fetchpriority="high" alt="Two laptops on a desk">
+<span>▶ &nbsp; 0:26</span></button>
+<div class="ask panel"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>Which laptop lasts a 14-hour flight?</div>
+<div class="answer panel"><small>From your library · Sample answer</small>
+<p>Only the <mark>Aero 14</mark> made it. It played video for 16h 22m. The Field 13 stopped at 12h 48m.</p>
+<div class="test-links"><button data-source="aero">Aero 14 &nbsp; 8:42</button><button data-source="field">Field 13 &nbsp; 5:18</button></div></div>
 </div>
 </section>
 <div class="wrap types">
@@ -66,39 +69,20 @@
 <span><svg viewBox="0 0 24 24"><path d="M13 4H4v17h16v-9M9 16l1-4L20 2l3 3-10 10Z"/></svg>Notes</span>
 </div>
 <section id="how"><div class="wrap section">
-<small>How it works</small><h2>Pick up where you left off.</h2>
-<div class="steps">
-<article>
-<a class="media source-preview" href="https://www.thisoldhouse.com/garages/read-this-before-you-organize-your-garage" data-summary="garage-summary" aria-haspopup="dialog"><img class="thumb" src="/img/garage.jpg" width="1200" height="630" loading="lazy" alt="Wall-mounted tools in an organized garage"><span>Read summary · This Old House</span></a>
-<div><small>01 &nbsp; Save</small><h3>Keep the article.</h3><p>Try the Chrome extension, an iPhone shortcut or a browser link. See how this garage guide gets into your library.</p>
-<button id="first-save" class="button capture-launch" aria-haspopup="dialog" hidden>Try your first save →</button></div>
-</article>
-<article>
-<span class="media"><a class="video-cover" href="https://www.youtube.com/watch?v=DD67yJbQZtU&amp;t=198s"><img class="thumb" src="/img/DD67yJbQZtU.jpg" alt="What do 3D Printing Businesses Actually Sell?" loading="lazy"></a></span>
-<div><small>02 &nbsp; Ask</small><h3>Ask your library.</h3><p>“What were those removable labels I saw?” Find the magnetic toolbox labels in a video you saved.</p>
-<a class="teal" href="https://www.youtube.com/watch?v=DD67yJbQZtU&amp;t=198s">Play at 3:18 ▶</a></div>
-</article>
-<article>
-<section class="plan" aria-label="Workbench PDF">
-<a class="media source-preview" id="plan-cover" href="https://craft.camp/wp-content/uploads/2024/Free%20plans/Free-6x4%20Folding-Workbench-Plans_WORKB12.pdf" aria-label="Open workbench plans on this page"><img class="thumb" src="/img/workbench.png" width="510" height="720" loading="lazy" alt="First page of Craftcamp’s folding workbench plan"><span>PDF</span></a>
-<dialog id="reader" aria-label="Craftcamp folding workbench plans">
-<button id="previous-page" aria-label="Previous page">‹</button>
-<img id="plan-page" alt="">
-<button id="next-page" aria-label="Next page">›</button>
-<button id="close-plan" aria-label="Close plans">×</button>
-<output id="page-number" aria-live="polite"></output>
-<button id="expand-plan">Enlarge</button>
-</dialog>
-</section>
-<div><small>03 &nbsp; Check</small><h3>Check the plans.</h3><p>“Will this folding workbench fit in a six-foot space?” Check the measurements in Craftcamp’s PDF.</p>
-<details id="plan-answer"><summary>See the answer</summary><p>No. The open workbench measures 6 feet 6¼ inches across. That’s 6¼ inches too wide.</p><a class="teal" id="dimensions" href="https://craft.camp/wp-content/uploads/2024/Free%20plans/Free-6x4%20Folding-Workbench-Plans_WORKB12.pdf#page=4">View dimensions on page 4</a></details></div>
-</article>
+<small>How it works · Fictional reviews</small><h2>Two reviews. One long flight.</h2>
+<div class="steps journey">
+<article><div><small>01 &nbsp; Save</small><h3>Save a review.</h3><p>Try adding the Aero 14 video to a library that already has the Field 13 review and your buying checklist.</p>
+<button id="first-save" class="button capture-launch" aria-haspopup="dialog" hidden>Try your first save →</button></div></article>
+<article><div><small>02 &nbsp; Explore</small><h3>Check the tests.</h3><p>Open the battery branch on the map. Check the timestamps to see what each reviewer measured.</p>
+<a href="#mind-map" class="teal" data-map-link>Explore the map →</a></div></article>
+<article><div><small>03 &nbsp; Decide</small><h3>Make your pick.</h3><p>Compare the results with your 14-hour goal. Turn the answer into a recommendation with its sources attached.</p>
+<a class="teal" href="#chat" data-project="laptops">Compare reviews →</a></div></article>
 </div></div></section>
 <dialog id="capture" aria-labelledby="capture-title">
 <header><img src="/send2note.svg" width="126" height="24" alt="send2note"><button id="capture-close" aria-label="Close first save demo">×</button></header>
 <div class="capture-body">
-<small>First save · Interactive demo</small>
-<h3 id="capture-title" tabindex="-1">Save a garage guide</h3>
+<small>First save · Fictional review</small>
+<h3 id="capture-title" tabindex="-1">Save a laptop review</h3>
 <div class="capture-modes" role="group" aria-label="How to save">
 <button data-route="chrome">Chrome extension</button>
 <button data-route="iphone">iPhone</button>
@@ -108,53 +92,16 @@
 <p class="capture-fine">Simulation only. No installation or sign-in. Your sample save clears on reload.</p>
 </div>
 </dialog>
-<section id="chat" class="wrap section" aria-labelledby="chat-head">
-<div class="chat-intro">
-<small>Interactive Research demo</small>
-<h2 id="chat-head">Ask your library.<br><em>Keep the sources.</em></h2>
-<p>Ask about one source or compare several. Save the answers you need, then turn them into a workshop plan. Each finding keeps its original sources.</p>
-<p class="fine">Choose Save finding or create a plan from prepared examples. Your work stays in this tab until you reload.</p>
-<a class="teal" data-beta="research" href="#beta">Request beta access →</a>
-</div>
-<div class="panel chat-box">
-<div class="chat-switch" role="group" aria-label="Research scope">
-<button aria-pressed="true" data-scope="pdf">PDF</button>
-<button aria-pressed="false" data-scope="video">Video</button>
-<button aria-pressed="false" data-scope="article">Article</button>
-<button aria-pressed="false" data-scope="library">Entire library</button>
-</div>
-<div class="chat-context"><span id="chat-covers"></span><strong id="chat-context"></strong><button id="chat-reset">Restart</button></div>
-<div id="chat-thread" role="log" aria-label="Sample conversation" tabindex="0"></div>
-<div class="doc-tools"><button id="build-plan" aria-haspopup="dialog">Create document →</button>
-<button id="open-plan" aria-haspopup="dialog" hidden>View document</button></div>
-<details id="findings" hidden>
-<summary>Findings (<span id="finding-count">0</span>)</summary>
-<div id="finding-list"></div>
-</details>
-<div class="chat-options"><small id="chat-prompt">Ask a follow-up</small><div id="chat-questions"></div></div>
-</div>
-</section>
-<dialog id="plan" aria-labelledby="plan-heading">
-<header><small>Research / Documents</small><button aria-label="Close document" id="close-doc">×</button></header>
-<h3 id="plan-heading" tabindex="-1">Create document</h3>
-<form id="plan-form">
-<label for="plan-title">Document title</label>
-<input id="plan-title" maxlength="80" required pattern=".*\S.*" value="My garage workshop">
-<fieldset><legend>Choose findings</legend><div id="choices"></div></fieldset>
-<button class="button" id="generate">Create document</button>
-</form>
-<div id="plan-result" hidden></div>
-</dialog>
 <section class="wrap section" id="mind-map" aria-labelledby="map-head">
 <small>Interactive mind map</small>
 <h2 id="map-head">See how your <em>ideas connect.</em></h2>
 <div class="map-modes" role="group" aria-label="Map scope">
-<button aria-pressed="true" data-map="library">Entire library</button><button aria-pressed="false" data-map="video">One video</button>
+<button aria-pressed="true" data-map="laptops">Laptop reviews</button><button aria-pressed="false" data-map="library">Workshop</button><button aria-pressed="false" data-map="video">One video</button>
 </div>
-<p id="map-help">Explore a topic across three workshop saves. Select a detail to check its source.</p>
+<p id="map-help">Explore the laptop reviews and buying checklist. Select a detail to check its source.</p>
 <div class="atlas">
 <div class="map-top">
-<h3 id="library-heading"><small>Sample library · 3 saves</small>Garage workshop</h3>
+<h3 id="library-heading"><small>Sample library · 3 saves</small>Laptop comparison</h3>
 <h3 class="map-source" hidden><span class="map-cover media"><a class="video-cover" href="https://www.youtube.com/watch?v=hFZFjoX2cGg"><img class="thumb" src="/img/hFZFjoX2cGg.jpg" width="480" height="270" loading="lazy" alt="A squirrel leaping across a backyard obstacle course"></a></span>
 <a href="https://www.youtube.com/watch?v=hFZFjoX2cGg"><small>Mark Rober · Video</small>Backyard Squirrel Maze 1.0 – Ninja Warrior Course</a></h3>
 <div class="map-tools">
@@ -180,8 +127,79 @@
 </div>
 <noscript><a class="teal" href="https://www.youtube.com/watch?v=hFZFjoX2cGg">Watch the source video on YouTube ↗</a></noscript>
 </div>
-<div class="map-invite">Want to map your own library? <a class="teal" data-beta="map" href="#beta">Request beta access →</a></div>
+<div class="map-invite"><a href="#chat" class="teal" data-project="laptops">Compare reviews in Research →</a> &nbsp;  <a class="teal" data-beta="map" href="#beta">Request beta access →</a></div>
 </section>
+<section id="chat" class="wrap section" aria-labelledby="chat-head">
+<div class="chat-intro">
+<small>Interactive Research demo</small>
+<h2 id="chat-head">Ask your library.<br><em>Keep the sources.</em></h2>
+<p>Which laptop will still be playing when you land? Compare the two reviews, check the test conditions and save the answer with its timestamps.</p>
+<p class="fine">Choose Save finding or create a document from sample findings. Your work stays in this tab until you reload.</p>
+<a class="teal" data-beta="research" href="#beta">Request beta access →</a>
+</div>
+<div class="panel chat-box">
+<div class="chat-switch" role="group" aria-label="Research scope">
+<button aria-pressed="true" data-scope="laptops">Laptops</button>
+<button aria-pressed="false" data-scope="pdf">PDF</button>
+<button aria-pressed="false" data-scope="video">Video</button>
+<button aria-pressed="false" data-scope="article">Article</button>
+<button aria-pressed="false" data-scope="library">Workshop</button>
+</div>
+<div class="chat-context"><span id="chat-covers"></span><strong id="chat-context"></strong><button id="chat-reset">Restart</button></div>
+<div id="chat-thread" role="log" aria-label="Sample conversation" tabindex="0"></div>
+<div class="doc-tools"><button id="build-plan" aria-haspopup="dialog">Create document →</button>
+<button id="open-plan" aria-haspopup="dialog" hidden>View document</button></div>
+<details id="findings" hidden>
+<summary>Findings (<span id="finding-count">0</span>)</summary>
+<div id="finding-list"></div>
+</details>
+<div class="chat-options"><small id="chat-prompt">Ask a follow-up</small><div id="chat-questions"></div></div>
+</div>
+</section>
+<dialog id="plan" aria-labelledby="plan-heading">
+<header><small>Research / Documents</small><button aria-label="Close document" id="close-doc">×</button></header>
+<h3 id="plan-heading" tabindex="-1">Create document</h3>
+<form id="plan-form">
+<label for="plan-title">Document title</label>
+<input id="plan-title" maxlength="80" required pattern=".*\S.*" value="Laptop buying recommendation">
+<fieldset><legend>Choose findings</legend><div id="choices"></div></fieldset>
+<button class="button" id="generate">Create document</button>
+</form>
+<div id="plan-result" hidden></div>
+</dialog>
+<section id="more-examples"><div class="wrap section">
+<small>More examples</small><h2>Beyond laptop reviews.</h2>
+<div class="steps">
+<article>
+<a class="media source-preview" href="https://www.thisoldhouse.com/garages/read-this-before-you-organize-your-garage" data-summary="garage-summary" aria-haspopup="dialog"><img class="thumb" src="/img/garage.jpg" width="1200" height="630" loading="lazy" alt="Wall-mounted tools in an organized garage"><span>Read summary · This Old House</span></a>
+<div><small>Article</small><h3>Keep the article.</h3><p>See how a garage guide, a video and a set of plans come together in one workshop project.</p>
+<a class="teal" href="#chat" data-project="library">Explore the workshop →</a></div>
+</article>
+<article>
+<span class="media"><a class="video-cover" href="https://www.youtube.com/watch?v=DD67yJbQZtU&amp;t=198s"><img class="thumb" src="/img/DD67yJbQZtU.jpg" alt="What do 3D Printing Businesses Actually Sell?" loading="lazy"></a></span>
+<div><small>Video</small><h3>Ask your library.</h3><p>“What were those removable labels I saw?” Find the magnetic toolbox labels in a video you saved.</p>
+<a class="teal" href="https://www.youtube.com/watch?v=DD67yJbQZtU&amp;t=198s">Play at 3:18 ▶</a></div>
+</article>
+<article>
+<section class="plan" aria-label="Workbench PDF">
+<a class="media source-preview" id="plan-cover" href="https://craft.camp/wp-content/uploads/2024/Free%20plans/Free-6x4%20Folding-Workbench-Plans_WORKB12.pdf" aria-label="Open workbench plans on this page"><img class="thumb" src="/img/workbench.png" width="510" height="720" loading="lazy" alt="First page of Craftcamp’s folding workbench plan"><span>PDF</span></a>
+<dialog id="reader" aria-label="Craftcamp folding workbench plans">
+<button id="previous-page" aria-label="Previous page">‹</button>
+<img id="plan-page" alt="">
+<button id="next-page" aria-label="Next page">›</button>
+<button id="close-plan" aria-label="Close plans">×</button>
+<output id="page-number" aria-live="polite"></output>
+<button id="expand-plan">Enlarge</button>
+</dialog>
+</section>
+<div><small>PDF</small><h3>Check the plans.</h3><p>“Will this folding workbench fit in a six-foot space?” Check the measurements in Craftcamp’s PDF.</p>
+<details id="plan-answer"><summary>See the answer</summary><p>No. The open workbench measures 6 feet 6¼ inches across. That’s 6¼ inches too wide.</p><a class="teal" id="dimensions" href="https://craft.camp/wp-content/uploads/2024/Free%20plans/Free-6x4%20Folding-Workbench-Plans_WORKB12.pdf#page=4">View dimensions on page 4</a></details></div>
+</article>
+</div>
+<details class="recipe"><summary>Cooking · How does Jamie Oliver get his roast potatoes so crispy?</summary>
+<div class="media"><a class="video-cover" href="https://www.youtube.com/watch?v=RvjrodC-EMo&amp;t=47s"><img class="thumb" src="/img/RvjrodC-EMo.jpg" loading="lazy" alt="Watch the roast potato tip at 0:47"></a></div>
+<p>He lets the potatoes steam dry after draining them. The fluffy edges crisp up in the oven.</p></details>
+</div></section>
 <section id="groups" class="wrap section split">
 <div><small>Groups</small><h2>Plan the trip<br><em>together.</em></h2>
 <p>You find a video with rainy-day ideas for Tokyo. Someone else saves an article about Kyoto’s bamboo groves. Share them in your family group so everyone can skim the summaries and decide where to go.</p>
@@ -200,15 +218,17 @@
   <div>
     <small class="beta-brand"><img class="wordmark" src="/send2note.svg" alt="send2note" width="136" height="26"> Private beta</small>
     <h2 id="beta-title">Join the <em>waitlist.</em></h2>
-    <p>We’re inviting people in small groups. We’ll email you if a spot opens up.</p>
+    <p>Try send2note with your own videos, articles and PDFs. We invite people in small groups and email you when a spot opens up.</p>
+<p class="beta-devices">Paste a link in your browser on desktop or Android, use the Chrome extension, or share from Safari with an iPhone shortcut.</p>
     <p class="fine"><button class="capture-launch" aria-haspopup="dialog" hidden>Try your first save</button> · <a href="mailto:admin@forgevaultholdings.com?subject=send2note%20beta">Ask a question</a></p>
   </div>
   <div class="beta-panel">
     <p class="fine" id="local-beta" hidden>Local preview · Use a fictional email.</p>
     <form action="/api/beta" method="post">
-      <h3>Where can we reach you?</h3>
+      <h3>Request an invitation</h3>
       <label for="email">Email address</label>
-      <input name="email" type="email" id="email" aria-describedby="email-error" enterkeyhint="go" placeholder="you@example.com" required maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false">
+      <input name="email" type="email" id="email" aria-describedby="signin-help email-error" enterkeyhint="go" placeholder="you@example.com" required maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false">
+      <p id="signin-help">Use your Google account email so you can sign in when invited. Sign in with Apple is planned. No separate username or password needed.</p>
       <p id="email-error" role="alert"></p>
       <details id="beta-extra">
       <summary>Share an example <span>Optional</span></summary>
@@ -217,13 +237,13 @@
       <p class="fine" id="example-help">A short description is enough. Leave out links and private details.</p>
       </details>
       <label hidden>Website<input name="website" autocomplete="off"></label>
-      <button class="button" type="submit">Request an invitation →</button>
-      <p class="fine">No account needed. No marketing emails. <a href="#privacy">Privacy</a></p>
+      <button class="button" type="submit">Join the waitlist →</button>
+      <p class="fine">No sign-in to join the waitlist. No marketing emails. <a href="#privacy">Privacy</a></p>
     </form>
     <div role="status" id="status"></div>
     <div id="beta-confirmation" hidden>
       <h3 tabindex="-1">Request received</h3>
-      <p>You’re on the waitlist. No need to sign up again. Try saving your first article while you wait.</p>
+      <p>You’re on the waitlist. Look for an invitation by email, then sign in with the same address. Try saving a sample laptop review while you wait.</p>
       <button class="button capture-launch" aria-haspopup="dialog" hidden>Try your first save →</button>
       <a href="#chat" class="teal">Research demo</a> ·
       <a href="#mind-map" class="teal">Explore the mind map</a>
@@ -234,7 +254,7 @@
 <section class="wrap" id="privacy"><div><h3>Your research is personal.</h3>
 <p>Your saves stay private until you choose to share them. We process them on infrastructure we operate. Third-party cloud AI is off by default. If you turn it on, content may go to an outside provider.</p>
 <p>You can export your library as Markdown. <a class="teal" href="https://send2note.app/privacy">Read the app privacy policy ↗</a></p></div>
-<div><strong>Beta registration and this site</strong><p>This site stores your email, request date, invitation status and optional answer in Cloudflare D1 to manage beta invitations. To withdraw your request, <a class="teal" href="mailto:admin@forgevaultholdings.com?subject=Withdraw%20send2note%20request">contact Forge Vault</a>. The form uses your IP address for rate limiting. We don’t add you to a marketing list. </p><p>We count daily page loads, clicks, form activity and request outcomes, including visits from Forge Vault. Counts are separate from signups and contain no email, answer or visitor ID. We honor Do Not Track and Global Privacy Control.</p><p>The thumbnails load here. Selecting a video loads YouTube’s embedded player.</p></div></section>
+<div><strong>Beta registration and this site</strong><p>This site stores your email, request date, invitation status and optional answer in Cloudflare D1 to manage beta invitations. To withdraw your request, <a class="teal" href="mailto:admin@forgevaultholdings.com?subject=Withdraw%20send2note%20request">contact Forge Vault</a>. The form uses your IP address for rate limiting. We don’t add you to a marketing list. </p><p>We count daily page loads, clicks, form activity and request outcomes, including visits from Forge Vault. Counts are separate from signups and contain no email, answer or visitor ID. We honor Do Not Track and Global Privacy Control.</p><p>The thumbnails load here. The laptop demo plays here. Selecting an external YouTube example loads YouTube’s embedded player.</p></div></section>
 </main>
 <dialog class="article-reader" id="garage-summary" aria-labelledby="garage-title">
 <form method="dialog"><small>This Old House · Article summary</small><button aria-label="Close article summary">×</button></form>
@@ -274,7 +294,7 @@
 <a class="brand" href="/"><img class="wordmark" src="/send2note.svg" alt="send2note" width="136" height="26"></a>
 <p>Owned by <a href="https://www.forgevaultholdings.com/">Forge Vault Holdings LLC</a></p>
 </div>
-<a href="#how">How it works</a><a href="#chat">Research</a><a href="#mind-map">Mind map</a><a href="#groups">Groups</a><a data-beta="footer" href="#beta">Request beta access</a>
-<a class="member" href="https://send2note.app/">Open app ↗</a>
+<a href="#how">How it works</a><a href="#mind-map">Mind map</a><a href="#chat">Research</a><a href="#groups">Groups</a><a data-beta="footer" href="#beta">Request beta access</a>
+<a class="member" href="https://send2note.app/">Sign in ↗</a>
 </footer>
 </body></html>
