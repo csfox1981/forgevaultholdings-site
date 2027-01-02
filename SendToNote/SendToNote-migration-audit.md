@@ -20,7 +20,7 @@
 
 ## 1. Decisions and ownership
 
-- [ ] **Founders** — Approve the name, connected-S logo, 28 px header mark, operating entity and who owns support and privacy requests.
+- [ ] **Founders** — Approve the name, bookmark 2 wordmark, light and dark variants, favicon, operating entity and who owns support and privacy requests.
 - [ ] **Engineering** — Locate the app and client repositories, production revision, deployment pipeline and owners of hosting, Google sign-in, DNS and AI services. Record configuration names without copying secrets.
 - [ ] **Product** — Confirm the initial invitation policy, capacity, support process and success criteria. Decide how long existing clients must work on the old domain.
 - [ ] **Release lead** — Assign a cutover owner, rollback owner, maintenance window and contact for incidents. Record sign-off against each release gate.

@@ -1,0 +1,47 @@
+#watch-promo {
+  align-items:center; gap:8px; min-height:44px; padding:0; border:0;
+  font:inherit; font-weight:600; background:none; color:inherit; cursor:pointer;
+}
+#watch-promo:not([hidden]) { display:inline-flex; }
+#watch-promo::before {
+  content:""; width:0; height:0; border:6px solid transparent;
+  border-right:0; border-left:9px solid #79d8c7;
+}
+#watch-promo span { font:500 .82em system-ui; color:#9cc8c5; }
+#watch-promo:hover { color:#79d8c7; }
+.product #watch-promo { color:var(--tone); font:600 .94rem var(--sw-font-display); }
+.product #watch-promo:hover { text-decoration:underline; }
+.hero .actions { gap:6px 18px; }
+@media(max-width:440px) {
+  .hero .actions { column-gap:12px; }
+  .hero #watch-promo span { display:none; }
+}
+html:has(#promo[open]) { overflow:hidden; }
+#promo {
+  background:#10191c; color:#f7f3e9; font:500 15px/1.35 system-ui,sans-serif;
+  border:1px solid #84c7bd55; border-radius:16px; padding:0; margin:auto;
+  width:fit-content; max-width:96vw; max-height:96dvh; box-shadow:0 24px 96px #0009;
+}
+#promo::backdrop { background:#02090ee8; }
+#promo video {
+  display:block; position:static; width:min(94vw,1100px,calc((96dvh - 64px) * 16 / 9));
+  height:auto; aspect-ratio:16/9; background:black; object-fit:contain;
+}
+#promo video.portrait {
+  aspect-ratio:9/16; width:min(94vw,calc((96dvh - 64px) * 9 / 16));
+}
+#promo .promo-bar {
+  display:flex; align-items:center; justify-content:space-between; gap:6px; padding:6px 8px 6px 18px;
+}
+#promo button {
+  border:0; padding:0; background:#233235; border-radius:50%; color:inherit;
+  cursor:pointer; font:24px/1 system-ui; width:44px; height:44px; flex:none;
+}
+#promo a { color:#79d8c7; text-decoration:none; }
+#promo a:hover { text-decoration:underline; }
+#promo button:hover { background:#415353; }
+#promo p { max-width:30ch; margin:12px auto; padding-inline:12px; }
+#promo :focus-visible, #watch-promo:focus-visible { outline:2px solid #79d8c7; outline-offset:2px; }
+@media (orientation:landscape) {
+  #promo:has(video.portrait) video { width:min(94vw,600px); height:calc(96dvh - 64px); }
+}

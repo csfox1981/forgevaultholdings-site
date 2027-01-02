@@ -11,15 +11,34 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="send2note">
 <meta property="og:url" content="https://send2note.com/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://send2note.com/img/send2note-share-v1.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="send2note — Where did I see that? Ask your library. Find the source. A saved video, article and recording sit beside the bookmark icon.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://send2note.com/img/send2note-share-v1.png">
+<meta name="twitter:image:alt" content="send2note — Where did I see that? Ask your library. Find the source. A saved video, article and recording sit beside the bookmark icon.">
 <link rel="icon" href="/bookmark-icon.svg" type="image/svg+xml" sizes="any">
 <link rel="stylesheet" href="/style.css?v=16">
 <script defer src="/map.js?v=13"></script>
-<script defer src="/site.js?v=16"></script>
+<script defer src="/site.js?v=17"></script>
 <script defer src="/chat.js?v=14"></script>
 <script defer src="/capture.js?v=2"></script>
+<link rel="stylesheet" href="/promo/player.css">
+<script defer src="/promo/player.js"></script>
 </head>
 <body>
+<dialog id="promo" aria-label="send2note video demo">
+  <div class="promo-bar">
+    <a data-beta="hero" href="#beta">Request beta access →</a>
+    <button type="button" autofocus aria-label="Close video">×</button>
+  </div>
+  <video controls playsinline preload="none" aria-label="Comparing laptop reviews in send2note">
+    <track kind="captions" label="English" srclang="en" src="/promo/en.vtt">
+  </video>
+  <p role="status" hidden>Video unavailable. Close and reopen to try again.</p>
+</dialog>
 <header><nav class="wrap" aria-label="Primary">
 <a class="brand" href="/"><img class="wordmark" src="/send2note.svg" alt="send2note" width="136" height="26"></a>
 <a href="#how">How it works</a><a href="#chat">Research</a><a href="#mind-map">Mind map</a><a href="#groups">Groups</a><a href="#privacy">Privacy</a>
@@ -30,7 +49,7 @@
 <section class="wrap hero">
 <div><h1>Where did I<br><em>see that?</em></h1>
 <p class="pitch">Save videos, articles, PDFs and recordings. Ask a question across your library, check the exact moment or passage and build a document with your sources attached.</p>
-<div class="actions"><a class="button" data-beta="hero" href="#beta">Request beta access <span>→</span></a><a href="#how">How it works ↓</a></div>
+<div class="actions"><a class="button" data-beta="hero" href="#beta">Request beta access <span>→</span></a><button type="button" id="watch-promo" aria-haspopup="dialog" aria-controls="promo" hidden>Watch demo <span>0:26</span></button></div>
 </div>
 <div class="demo">
 <span class="photo media"><a class="video-cover" href="https://www.youtube.com/watch?v=RvjrodC-EMo&amp;t=47s"><img class="thumb" src="/img/RvjrodC-EMo.jpg" width="480" height="270" fetchpriority="high" alt="Watch Jamie Oliver’s roast potato tip at 47 seconds"></a></span>
@@ -255,7 +274,7 @@
 <a class="brand" href="/"><img class="wordmark" src="/send2note.svg" alt="send2note" width="136" height="26"></a>
 <p>Owned by <a href="https://www.forgevaultholdings.com/">Forge Vault Holdings LLC</a></p>
 </div>
-<a href="#chat">Research</a><a href="#mind-map">Mind map</a><a href="#groups">Groups</a><a data-beta="footer" href="#beta">Request beta access</a>
+<a href="#how">How it works</a><a href="#chat">Research</a><a href="#mind-map">Mind map</a><a href="#groups">Groups</a><a data-beta="footer" href="#beta">Request beta access</a>
 <a class="member" href="https://send2note.app/">Open app ↗</a>
 </footer>
 </body></html>

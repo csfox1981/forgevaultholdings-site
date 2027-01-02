@@ -55,7 +55,7 @@ Local coverage against 529bd6f included desktop creation, editing, reopening, ci
 
 ### Wordmark review
 
-Use lowercase `send2note` in interface text and metadata. The connected-S wordmark in `public/send2note.svg` also ships as `../site/assets/send2note-wordmark.svg` so the Forge Vault tour works independently. Run `node SendToNote/check-brand.mjs` from the repository root after changing either copy. The local check covered the desktop tour through document creation and compared both mobile headers and beta branding on iPhone 17 Safari and Android API 36 Chrome.
+Use lowercase `send2note` in interface text and metadata. Use the bookmark 2 for the favicon and in-app icon. The legacy connected-s.svg URLs serve the same icon for old tabs. The bookmark wordmark in `public/send2note.svg` also ships as `../site/assets/send2note-wordmark.svg` so the Forge Vault tour works independently. Run `node SendToNote/check-brand.mjs` from the repository root after changing either copy. The local check covered the desktop tour through document creation and compared both mobile headers and beta branding on iPhone 17 Safari and Android API 36 Chrome.
 
 ### Phase 11D first-save demo
 

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>send2note · Promo review</title>
+<style>
+*{box-sizing:border-box}body{background:#0c1416;color:#f7f3e9;font:16px "Avenir Next",sans-serif;margin:0}
+main{width:min(92%,1250px);margin:4vh auto}
+header,figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{border-bottom:1px solid #324347;padding-bottom:18px;color:#bdcece}
+h1{font:normal clamp(32px,4vw,54px) Georgia;margin:3vh 0 10px}
+p{color:#bdcece;margin:0 0 3vh;line-height:1.55}
+section{display:grid;grid-template-columns:2.55fr 1fr;gap:3vw}
+figure{margin:0}
+video{display:block;width:100%;background:#10191c;border-radius:14px;outline:1px solid #324347}
+figcaption{margin:14px 0;font-size:15px}a{color:#79d8c7;text-underline-offset:4px}
+@media(max-width:760px){section{display:block}figure+figure{margin:32px auto;width:min(100%,340px)}header{font-size:13px}}
+button{font:inherit;color:#bdcece;background:transparent;border:1px solid #426261;cursor:pointer;padding:8px 16px;border-radius:32px;margin:0 6px 20px 0}
+button[aria-pressed=true]{color:#10191c;background:#79d8c7}
+</style>
+<main>
+<header><img src="/send2note.svg" width="143" alt="send2note"> <span>11F &nbsp; / &nbsp; <a href="/share">Social sharing</a></span></header>
+<h1>Which laptop lasts?</h1>
+<p>26 seconds · Laptop opening · Fictional product demo</p>
+<div role="group" aria-label="Compare soundtracks">
+<button aria-pressed="true" data-prefix="mix-">Voiceover + music</button>
+<button aria-pressed="false" data-prefix="">Silent</button>
+</div>
+<section>
+<figure><video aria-label="Landscape promo" controls playsinline preload="metadata" width="1920" style="aspect-ratio:16/9" poster="/wide.png" src="/mix-wide.mp4"></video>
+<figcaption>Landscape · 16:9 <a download="send2note-mix-wide.mp4" href="/mix-wide.mp4">Download MP4</a></figcaption></figure>
+<figure><video aria-label="Portrait promo" controls playsinline preload="metadata" width="1080" style="aspect-ratio:9/16" poster="/portrait.png" src="/mix-portrait.mp4"></video>
+<figcaption>Portrait · 9:16 <a download="send2note-mix-portrait.mp4" href="/mix-portrait.mp4">Download MP4</a></figcaption></figure>
+</section>
+</main>
+<script>
+const players = document.querySelectorAll('video')
+for (const player of players) player.onplay = () => {
+  for (const other of players) if (other !== player) other.pause()
+}
+const buttons = document.querySelectorAll('button')
+for (const button of buttons) button.onclick = () => {
+  if (button.getAttribute('aria-pressed') === 'true') return
+  for (const option of buttons) option.setAttribute('aria-pressed', String(option === button))
+  players.forEach((video,i) => {
+    const name = button.dataset.prefix + (i ? 'portrait' : 'wide')
+    video.pause()
+    video.src = '/' + name + '.mp4'
+    const link = video.parentNode.querySelector('a')
+    link.href = video.src
+    link.download = 'send2note-' + name + '.mp4'
+  })
+}
+</script>
+</html>

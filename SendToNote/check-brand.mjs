@@ -11,7 +11,7 @@ for (const source of [forge, marketing, read('public/chat.js'), read('public/cap
   assert.doesNotMatch(source, /SendToNote|SENDTONOTE|https:\/\/(www\.)?sendtonote\.com/);
 }
 assert.match(marketing, /rel="canonical" href="https:\/\/send2note.com\/"/);
-assert.equal(forge.split('href="https://send2note.com/#beta"').length - 1, 3);
+assert.equal(forge.split('href="https://send2note.com/#beta"').length - 1, 4);
 assert.match(forge, /#send2note-card/);
 assert.match(forge, /#send2note-demo/);
 assert.equal(read('public/send2note.svg'), read('../site/assets/send2note-wordmark.svg'));
@@ -22,6 +22,12 @@ assert.ok(forge.includes('rel="icon" href="assets/icons/favicon.svg"'));
 assert.match(forge, /assets\/send2note-wordmark.svg/);
 assert.match(read('../site/note-demo.js'), /assets\/send2note-wordmark.svg/);
 assert.match(marketing, /src="\/send2note.svg" alt="send2note"/);
+for (const file of ['public/connected-s.svg', 'holding/public/connected-s.svg', 'holding/public/bookmark-icon.svg']) {
+  assert.equal(read(file), read('public/bookmark-icon.svg'), file);
+}
+assert.equal(read('holding/public/send2note.svg'), read('public/send2note.svg'));
+assert.ok(read('holding/public/index.html').includes('href="/bookmark-icon.svg"'));
+assert.ok(read('holding/public/index.html').includes('src="/send2note.svg"'));
 const config = read('wrangler.toml');
 for (const host of ['sendtonote.com','www.sendtonote.com','www.send2note.com','send2note.com']) {
   assert.ok(config.includes('pattern = "' + host + '"'));

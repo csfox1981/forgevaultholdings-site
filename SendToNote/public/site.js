@@ -114,6 +114,9 @@ function stopVideo() {
   selected?.removeAttribute('aria-current');
 }
 
+// Avoid overlapping the example video's audio with the narrated demo.
+document.getElementById('watch-promo').addEventListener('click', stopVideo);
+
 closeVideo.onclick = () => {
   const cover = player.parentElement.querySelector('a');
   stopVideo();

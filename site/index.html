@@ -360,8 +360,20 @@
     }
   </style>
   <link rel="stylesheet" href="portfolio.css?v=12" />
+<link rel="stylesheet" href="/promo/player.css">
+<script defer src="/promo/player.js"></script>
 </head>
 <body>
+<dialog id="promo" aria-label="send2note video demo">
+  <div class="promo-bar">
+    <a href="https://send2note.com/#beta">Request beta access →</a>
+    <button type="button" autofocus aria-label="Close video">×</button>
+  </div>
+  <video controls playsinline preload="none" aria-label="Comparing laptop reviews in send2note">
+    <track kind="captions" label="English" srclang="en" src="/promo/en.vtt">
+  </video>
+  <p role="status" hidden>Video unavailable. Close and reopen to try again.</p>
+</dialog>
   <div id="top"></div>
 
   <!-- The engine renders every section title as an <h2>, so the document had no <h1>
@@ -471,6 +483,7 @@
             <div class="product__actions">
               <a class="sw-btn sw-btn--primary" href="https://send2note.com/#beta">Request beta access</a>
               <button class="product__more" type="button" id="note-toggle" aria-controls="note-panel" aria-expanded="false" hidden>Guided demo</button>
+              <button type="button" id="watch-promo" aria-haspopup="dialog" aria-controls="promo" hidden>Watch video <span>0:26</span></button>
             </div>
             <small>Invitations go out in small groups.</small>
           </article>

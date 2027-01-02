@@ -1,3 +1,4 @@
+import { serveVideo } from '../serve-video.mjs';
 import {count, optedOut, record} from './counts.mjs';
 const reply = (status, message) => Response.json({message}, {
   status, headers: {'Cache-Control': 'no-store'}
@@ -9,6 +10,7 @@ export default {
     if (url.pathname === '/' && ['www.send2note.com', 'sendtonote.com', 'www.sendtonote.com'].includes(url.hostname)) {
       return Response.redirect('https://send2note.com/' + url.search, 308);
     }
+    if (url.pathname.startsWith('/promo/') && url.pathname.endsWith('.mp4')) return serveVideo(request, env, ctx);
     if (url.pathname === '/api/count') return record(request, env, ctx);
     if (url.pathname !== '/api/beta') return env.ASSETS.fetch(request);
     if (request.method !== 'POST') return reply(405, 'POST required.');

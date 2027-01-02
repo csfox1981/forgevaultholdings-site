@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>send2note · Social sharing review</title>
+<style>
+*{box-sizing:border-box}body{background:#0c1416;color:#f7f3e9;font:16px/1.5 "Avenir Next",system-ui;margin:0}
+main{width:min(92%,1200px);margin:4vh auto}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #324347;padding-bottom:18px}
+a{color:#79d8c7;text-underline-offset:4px}
+h1{font:normal clamp(32px,4vw,54px) Georgia;margin:3vh 0 10px}
+p{color:#bdcece;margin:0 0 24px}
+section{display:flex;flex-wrap:wrap;align-items:start;gap:32px}
+figure{max-width:100%;margin:0}
+figcaption{margin-bottom:10px;color:#bdcece}
+article{background:white;color:#16191c;font:15px/1.35 system-ui;overflow:hidden;border-radius:14px}
+article img{display:block;width:100%;height:auto}
+article div{padding:14px 18px}
+small{color:#58616a;text-transform:uppercase;font-size:12px}
+strong{display:block;font-size:18px;margin:4px 0}
+article span{color:#505a61}
+.phone{width:360px}.desktop{width:580px}
+.phone article{background:#1c252b;color:white;border:1px solid #3c494e}
+.phone small{color:#bcc8ce}
+.phone strong{font-size:16px}
+</style>
+<main>
+<header><img src="/send2note.svg" width="150" alt="send2note"><a href="/">Video review</a></header>
+<h1>Social sharing</h1>
+<p>Local link previews · <a href="{{path}}">View full image (1200 × 630)</a></p>
+<section>
+<figure class="desktop"><figcaption>Wide card</figcaption>
+<article><img src="{{path}}" alt="{{alt}}"><div><small>send2note.com</small><strong>{{title}}</strong><span>{{description}}</span></div></article></figure>
+<figure class="phone"><figcaption>Compact card</figcaption>
+<article><img src="{{path}}" alt="{{alt}}"><div><small>send2note.com</small><strong>{{title}}</strong></div></article></figure>
+</section>
+</main>
+</html>
